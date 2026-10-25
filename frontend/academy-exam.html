@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-tertiary-fixed": "#00201c",
+          "secondary": "#795649",
+          "on-tertiary-container": "#f4fffb",
+          "on-secondary-fixed-variant": "#5f3f33",
+          "on-tertiary-fixed-variant": "#224e47",
+          "primary-container": "#d23284",
+          "surface-tint": "#b4136d",
+          "tertiary-fixed": "#bdece2",
+          "on-secondary-container": "#7a574a",
+          "surface-container": "#ffe8ee",
+          "on-primary-fixed": "#3e0022",
+          "outline-variant": "#debec8",
+          "primary-fixed": "#ffd9e4",
+          "surface-dim": "#f1d2dc",
+          "error-container": "#ffdad6",
+          "background": "#fff8f8",
+          "surface-container-highest": "#fadae4",
+          "outline": "#8b7079",
+          "tertiary": "#38645c",
+          "on-secondary-fixed": "#2d150b",
+          "on-primary": "#ffffff",
+          "error": "#ba1a1a",
+          "on-secondary": "#ffffff",
+          "surface": "#fff8f8",
+          "inverse-on-surface": "#ffecf1",
+          "on-background": "#28161d",
+          "surface-container-high": "#ffe0ea",
+          "on-primary-fixed-variant": "#8c0053",
+          "on-error": "#ffffff",
+          "surface-variant": "#fadae4",
+          "on-primary-container": "#fffbff",
+          "secondary-fixed": "#ffdbce",
+          "primary-fixed-dim": "#ffb0cd",
+          "secondary-container": "#ffd0bf",
+          "tertiary-fixed-dim": "#a2d0c6",
+          "on-surface": "#28161d",
+          "primary": "#b10e6b",
+          "tertiary-container": "#517d75",
+          "surface-container-lowest": "#ffffff",
+          "on-surface-variant": "#574048",
+          "on-tertiary": "#ffffff",
+          "secondary-fixed-dim": "#eabdac",
+          "surface-container-low": "#fff0f3",
+          "inverse-surface": "#3f2b32",
+          "inverse-primary": "#ffb0cd",
+          "surface-bright": "#fff8f8",
+          "on-error-container": "#93000a"
+        },
+        "borderRadius": {
+          "DEFAULT": "1rem",
+          "lg": "2rem",
+          "xl": "3rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-xs": "0.375rem",
+          "gutter-mobile": "1rem",
+          "space-lg": "2rem",
+          "gutter": "1.5rem",
+          "space-xl": "3rem",
+          "space-md": "1.25rem",
+          "space-sm": "0.75rem",
+          "margin": "3rem",
+          "margin-mobile": "1.25rem"
+        },
+        "fontFamily": {
+          "headline-md": [
+            "Plus Jakarta Sans"
+          ],
+          "label-sm": [
+            "Be Vietnam Pro"
+          ],
+          "body-md": [
+            "Be Vietnam Pro"
+          ],
+          "headline-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-xl-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "body-sm": [
+            "Be Vietnam Pro"
+          ],
+          "label-md": [
+            "Be Vietnam Pro"
+          ],
+          "body-lg": [
+            "Be Vietnam Pro"
+          ],
+          "headline-xl": [
+            "Plus Jakarta Sans"
+          ],
+          "display-lg-mobile": [
+            "Plus Jakarta Sans"
+          ],
+          "label-lg": [
+            "Be Vietnam Pro"
+          ],
+          "display-lg": [
+            "Plus Jakarta Sans"
+          ]
+        },
+        "fontSize": {
+          "headline-md": [
+            "22px",
+            {
+              "lineHeight": "1.7",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "1.7",
+              "fontWeight": "500"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "1.7",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "28px",
+            {
+              "lineHeight": "1.7",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-sm": [
+            "18px",
+            {
+              "lineHeight": "1.7",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl-mobile": [
+            "26px",
+            {
+              "lineHeight": "1.7",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "1.7",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "1.7",
+              "fontWeight": "500"
+            }
+          ],
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "1.7",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-xl": [
+            "36px",
+            {
+              "lineHeight": "1.7",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg-mobile": [
+            "32px",
+            {
+              "lineHeight": "1.7",
+              "fontWeight": "700"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "1.7",
+              "fontWeight": "600"
+            }
+          ],
+          "display-lg": [
+            "48px",
+            {
+              "lineHeight": "1.7",
+              "fontWeight": "700"
+            }
+          ]
+        }
+      },
+    },
+  }</script>
+  <!-- Enterprise Security & Meta Tags -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="src/css/theme.css" />
+  <script type="module" src="src/js/main.js"></script>
+  <script type="module" src="src/js/navigator.js"></script>
+</head><body class="bg-background font-body-md text-on-surface"><aside class="fixed right-0 top-0 h-full w-72 bg-surface-container-lowest/80 backdrop-blur-xl z-50 flex flex-col pt-space-lg pb-space-lg shadow-[0_12px_36px_-4px_rgba(236,72,153,0.08)]"><div class="px-space-md mb-space-lg flex items-center gap-space-sm"><div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary shadow-[0_8px_24px_rgba(236,72,153,0.25)]"><span class="material-symbols-outlined text-[20px]">auto_awesome</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface">گلَس دریم</span><span class="font-label-sm text-label-sm text-outline">آکادمی تخصصی زیبایی</span></div></div><div class="px-space-md mb-space-md"><div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between"><span class="font-label-sm text-label-sm text-on-surface-variant">وضعیت هنرجو</span><span class="px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">VIP طلایی</span></div></div><nav class="flex-1 px-space-md space-y-space-xs flex flex-col" data-active-classes="bg-primary-container text-on-primary-container font-label-lg rounded-full"><a aria-current="page" class="flex items-center px-space-md py-space-sm transition-all gap-space-sm bg-primary-container text-on-primary-container font-label-lg rounded-full" data-path="courses-and-workshops" href="academy-player.html"><span class="material-symbols-outlined text-[20px]">local_florist</span>دوره‌ها و کارگاه‌ها</a><a class="flex items-center px-space-md py-space-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md gap-space-sm" data-path="user-panel" href="vip-club.html"><span class="material-symbols-outlined text-[20px]">grid_view</span>پنل کاربری</a><a class="flex items-center px-space-md py-space-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md gap-space-sm" data-path="certificates" href="academy-exam.html"><span class="material-symbols-outlined text-[20px]">workspace_premium</span>گواهینامه‌ها</a><a class="flex items-center px-space-md py-space-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-md text-label-md gap-space-sm" data-path="support" href="vip-club.html"><span class="material-symbols-outlined text-[20px]">support_agent</span>پشتیبانی</a></nav><div class="px-space-md pt-space-md mt-auto"><div class="p-space-sm rounded-lg bg-surface-container flex items-center gap-space-sm"><div class="w-9 h-9 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container"><span class="material-symbols-outlined text-[18px]">spa</span></div><div class="flex flex-col"><span class="font-label-md text-label-md text-on-surface">مسترکلاس آرایش دائم</span><span class="font-label-sm text-label-sm text-outline">جلسه بعدی: فردا ۱۰:۰۰</span></div></div></div></aside><div class="pr-72"><header class="fixed top-0 right-72 left-0 h-20 bg-surface-container-lowest/75 backdrop-blur-xl z-40 shadow-[0_4px_20px_-2px_rgba(236,72,153,0.06)]"><div class="h-20 w-full px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-md"><span class="font-headline-sm text-headline-sm text-on-surface">گلَس دریم آکادمی</span><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-primary text-on-primary font-label-lg rounded-full"><a aria-current="page" class="px-space-md py-space-xs transition-all bg-primary text-on-primary font-label-lg rounded-full" data-path="courses-and-workshops" href="academy-player.html">دوره‌ها و کارگاه‌ها</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="user-panel" href="vip-club.html">پنل کاربری</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="certificates" href="academy-exam.html">گواهینامه‌ها</a><a class="px-space-md py-space-xs rounded-full font-label-md text-label-md text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all" data-path="support" href="vip-club.html">پشتیبانی</a></nav></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="w-10 h-10 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-all relative"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span></button><div class="flex items-center gap-space-sm bg-surface-container-low px-space-sm py-space-xs rounded-full"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden sm:flex flex-col text-right"><span class="font-label-md text-label-md text-on-surface leading-tight">هنرجوی ممتاز</span><span class="font-label-sm text-label-sm text-primary leading-tight">سطح تخصصی ۲</span></div></div></div></div></header><main class="relative pt-20 bg-background min-h-screen"><div class="flex flex-col w-full">
+<!-- Glowing Background Ambience Layer (Contained) -->
+<div class="relative w-full overflow-hidden px-space-md lg:px-space-lg pb-space-xl">
+<div class="absolute -top-24 right-1/4 w-96 h-96 rounded-full bg-primary-fixed/40 blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-96 left-10 w-80 h-80 rounded-full bg-secondary-container/30 blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute bottom-40 right-10 w-96 h-96 rounded-full bg-tertiary-fixed/30 blur-3xl pointer-events-none -z-10"></div>
+<!-- 1. BREADCRUMB & CONGRATULATIONS HEADER -->
+<header class="w-full pt-space-md mb-space-lg">
+<!-- Breadcrumb Navigation -->
+<nav aria-label="مسیر صفحه" class="flex items-center flex-wrap gap-space-xs text-on-surface-variant font-label-md text-label-md mb-space-md">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">grid_view</span>
+<span>پنل کاربری</span>
+</a>
+<span class="text-outline-variant font-label-sm">/</span>
+<a class="hover:text-primary transition-colors" href="#">دوره‌های من</a>
+<span class="text-outline-variant font-label-sm">/</span>
+<a class="hover:text-primary transition-colors" href="#">مسترکلاس تخصصی کراتین، بوتاکس و پروتئین</a>
+<span class="text-outline-variant font-label-sm">/</span>
+<span class="text-primary font-label-lg font-semibold bg-surface-container-high px-space-sm py-0.5 rounded-full">آزمون نهایی و دریافت مدرک</span>
+</nav>
+<!-- Celebration & Completion Banner -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest/85 backdrop-blur-xl p-space-lg shadow-[0_12px_36px_-4px_rgba(236,72,153,0.12)]">
+<div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md">
+<div class="space-y-space-xs max-w-3xl">
+<div class="flex items-center flex-wrap gap-space-xs">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm shadow-sm">
+<span class="material-symbols-outlined text-[15px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                اتمام ۱۰۰٪ سرفصل‌ها
+              </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]">verified</span>
+                واجد شرایط صدور گواهینامه بین‌المللی
+              </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+                زمان تخمینی تکمیل: ۱۵ دقیقه
+              </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">
+              🎉 تبریک نیلوفر عزیز! شما ۱۰۰٪ ویدیوهای این دوره را با موفقیت تماشا کرده‌اید.
+            </h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              جهت صدور گواهینامه دوزبانه و معتبر آکادمی گلَس دریم، ۲ مرحله نهایی زیر (آزمون تئوری ترکیب مواد و بارگذاری نمونه کار عملی) را تکمیل نمایید.
+            </p>
+</div>
+<!-- Progress Ring Card -->
+<div class="flex items-center gap-space-md bg-surface-container-low/90 backdrop-blur-md px-space-lg py-space-md rounded-lg self-stretch sm:self-auto justify-between sm:justify-start">
+<div class="relative w-16 h-16 flex items-center justify-center shrink-0">
+<svg class="w-full h-full -rotate-90 transform" viewbox="0 0 36 36">
+<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="100, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-headline-sm text-headline-sm text-primary font-bold">۱۰۰٪</span>
+</div>
+<div class="flex flex-col text-right">
+<span class="font-label-md text-label-md text-on-surface font-semibold">مرحله تایید صلاحیت</span>
+<span class="font-label-sm text-label-sm text-tertiary font-medium">۲ مرحله پایانی باقیمانده</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- 2. TWO-COLUMN WORKSPACE: Theoretical Quiz & Practical Model Submission -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- LEFT/MAIN COLUMN (7 cols): Theoretical Quiz Experience -->
+<section class="lg:col-span-7 flex flex-col space-y-space-md">
+<!-- SECTION 1: Quiz Card -->
+<div class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-xl p-space-lg shadow-[0_8px_30px_rgba(236,72,153,0.08)] flex flex-col justify-between">
+<div>
+<!-- Quiz Header Bar -->
+<div class="flex items-center justify-between pb-space-sm mb-space-md">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[20px]">quiz</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">مرحله اول: آزمون تئوری ساختار مو و ترکیب متریال</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ارزیابی شناخت فیبر مو و انتخاب صحیح دما</span>
+</div>
+</div>
+<!-- Live Countdown Badge -->
+<div class="flex items-center gap-1.5 px-space-md py-space-xs rounded-full bg-error-container text-on-error-container font-label-md text-label-md">
+<span class="material-symbols-outlined text-[18px]">timer</span>
+<span class="font-semibold tracking-wider" dir="ltr" id="quizTimer">18:45</span>
+<span class="font-label-sm text-label-sm">دقیقه</span>
+</div>
+</div>
+<!-- Quiz Progress -->
+<div class="space-y-space-xs mb-space-lg">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface font-semibold">سوال ۳ از ۱۰</span>
+<span class="text-primary font-medium">۳۰٪ تکمیل شده</span>
+</div>
+<div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-l from-primary to-primary-container transition-all duration-500" style="width: 30%"></div>
+</div>
+</div>
+<!-- Question Box -->
+<div class="rounded-lg bg-surface-container-low p-space-md mb-space-lg">
+<div class="flex items-start gap-space-sm">
+<span class="flex items-center justify-center w-7 h-7 rounded-full bg-primary text-on-primary font-label-md text-label-md font-bold shrink-0 mt-0.5">۳</span>
+<p class="font-headline-sm text-headline-sm text-on-surface leading-relaxed">
+                  برای موی دکلره‌شده با کشسانی شدید (درجه ۳) و سابقه سوختگی سطحی، کدام دمای اتوکشی و چه ترکیبی برای شروع احیا در اولویت قرار دارد؟
+                </p>
+</div>
+</div>
+<!-- Radio Options -->
+<fieldset class="space-y-space-sm mb-space-lg">
+<legend class="sr-only">گزینه‌های پاسخ سوال ۳</legend>
+<!-- Option 1 -->
+<label class="group flex items-center justify-between p-space-md rounded-lg bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-all duration-200 shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-5 h-5 rounded-full bg-surface-container-high group-hover:bg-primary-fixed flex items-center justify-center transition-colors">
+<input class="sr-only" name="hair_quiz_q3" type="radio" value="1"/>
+<div class="w-2.5 h-2.5 rounded-full bg-transparent"></div>
+</div>
+<span class="font-body-md text-body-md text-on-surface">دمای ۲۳۰ درجه سانتی‌گراد + کراتین فرمالدئید بالا جهت صافی فوری</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline group-hover:text-primary transition-colors">الف</span>
+</label>
+<!-- Option 2 (Selected State) -->
+<label class="group flex items-center justify-between p-space-md rounded-lg bg-surface-container-high/60 cursor-pointer shadow-[0_4px_16px_rgba(236,72,153,0.15)] transition-all duration-200">
+<div class="flex items-center gap-space-sm">
+<div class="w-5 h-5 rounded-full bg-primary flex items-center justify-center shadow-sm">
+<input checked="" class="sr-only" name="hair_quiz_q3" type="radio" value="2"/>
+<span class="material-symbols-outlined text-[14px] text-on-primary font-bold">check</span>
+</div>
+<span class="font-body-md text-body-md text-on-surface font-semibold">
+                    دمای ۱۸۰ درجه سانتی‌گراد + بوتاکس سرد اولتراسونیک و پلکس‌تراپی بدون اتوکشی سنگین
+                  </span>
+</div>
+<span class="font-label-sm text-label-sm px-space-sm py-0.5 rounded-full bg-primary text-on-primary font-medium">پاسخ انتخابی</span>
+</label>
+<!-- Option 3 -->
+<label class="group flex items-center justify-between p-space-md rounded-lg bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-all duration-200 shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-5 h-5 rounded-full bg-surface-container-high group-hover:bg-primary-fixed flex items-center justify-center transition-colors">
+<input class="sr-only" name="hair_quiz_q3" type="radio" value="3"/>
+<div class="w-2.5 h-2.5 rounded-full bg-transparent"></div>
+</div>
+<span class="font-body-md text-body-md text-on-surface">دمای ۲۱۰ درجه سانتی‌گراد + پروتئین‌تراپی خالص همراه با ۵ ضربه اتو</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline group-hover:text-primary transition-colors">ج</span>
+</label>
+<!-- Option 4 -->
+<label class="group flex items-center justify-between p-space-md rounded-lg bg-surface-container-lowest hover:bg-surface-container-low cursor-pointer transition-all duration-200 shadow-sm">
+<div class="flex items-center gap-space-sm">
+<div class="w-5 h-5 rounded-full bg-surface-container-high group-hover:bg-primary-fixed flex items-center justify-center transition-colors">
+<input class="sr-only" name="hair_quiz_q3" type="radio" value="4"/>
+<div class="w-2.5 h-2.5 rounded-full bg-transparent"></div>
+</div>
+<span class="font-body-md text-body-md text-on-surface">شستشو با شامپو قلیایی مرحله ۱ و اتوکشی مستقیم بدون متریال احیا</span>
+</div>
+<span class="font-label-sm text-label-sm text-outline group-hover:text-primary transition-colors">د</span>
+</label>
+</fieldset>
+</div>
+<!-- Quiz Action Footer -->
+<div class="pt-space-md flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-xs">
+<button class="px-space-md py-space-sm rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-all flex items-center gap-1 shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                سوال قبلی
+              </button>
+<button class="px-space-md py-space-sm rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-sm text-label-sm transition-all flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">bookmark_border</span>
+                ذخیره موقت پاسخ‌ها
+              </button>
+</div>
+<button class="px-space-lg py-space-sm rounded-full bg-primary-container hover:bg-primary text-on-primary font-label-lg text-label-lg transition-all shadow-[0_8px_24px_rgba(236,72,153,0.28)] flex items-center gap-2" type="button">
+<span>ثبت و سوال بعدی</span>
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</button>
+</div>
+</div>
+<!-- Instructor Feedback Preview & Auditory Waveform Widget -->
+<div class="rounded-xl bg-surface-container-low/95 backdrop-blur-xl p-space-md shadow-sm">
+<div class="flex items-start justify-between gap-space-md mb-space-sm">
+<div class="flex items-center gap-space-sm">
+<div class="relative w-12 h-12 rounded-full overflow-hidden shrink-0 shadow-md">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of Master Mahsa Tehrani, a renowned elegant Persian beauty masterclass instructor with warm smile, chic neutral aesthetic, in a sunlit luxury aesthetic salon academy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhzM2wLkL4HaHWPdfN8GOVPP3n2EKhxS2DVRLpEGRL7MtKmtIHiTzbeO4Fpn1t5i-sWTfDBjmUAeXHmSHh1Eg3nnNNjwUgcNtnIMgLp8iqLDmdYy1xnRhzlQVW_XVGLQ6YPq36ym7_OeWKq6i8OYvvud7ggiglfo0r3q0Fo_nWdhK4_FKEArSgcdgaRxPvJ0y12Jkj4FPpnJ8leJNkPAsq6o004XL0apwBrqL-2rv7InRv85NxJ_7cpg"/>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">استاد مهسا تهرانی</span>
+<span class="px-space-xs py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">مدرس ارشد بین‌المللی</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">راهنمایی صوتی استاد در رابطه با نکات کلیدی آزمون عملی</p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-space-sm py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[16px]">mic</span>
+              وویس آموزشی استاد
+            </span>
+</div>
+<!-- Waveform Audio Player -->
+<div class="flex items-center gap-space-md bg-surface-container-lowest/80 rounded-full px-space-md py-space-xs shadow-inner">
+<button class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md hover:scale-105 transition-transform shrink-0" id="playAudioBtn" type="button">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex-1 flex items-center gap-1 h-8">
+<!-- SVG audio wave simulation -->
+<svg class="w-full h-6 text-primary-container" fill="currentColor" preserveaspectratio="none" viewbox="0 0 160 24">
+<rect height="8" opacity="0.6" rx="1.25" width="2.5" x="0" y="8"></rect>
+<rect height="14" rx="1.25" width="2.5" x="6" y="5"></rect>
+<rect height="20" rx="1.25" width="2.5" x="12" y="2"></rect>
+<rect height="10" rx="1.25" width="2.5" x="18" y="7"></rect>
+<rect height="16" rx="1.25" width="2.5" x="24" y="4"></rect>
+<rect height="6" rx="1.25" width="2.5" x="30" y="9"></rect>
+<rect height="18" rx="1.25" width="2.5" x="36" y="3"></rect>
+<rect height="12" rx="1.25" width="2.5" x="42" y="6"></rect>
+<rect height="22" rx="1.25" width="2.5" x="48" y="1"></rect>
+<rect height="10" rx="1.25" width="2.5" x="54" y="7"></rect>
+<rect height="16" rx="1.25" width="2.5" x="60" y="4"></rect>
+<rect height="8" rx="1.25" width="2.5" x="66" y="8"></rect>
+<rect height="20" rx="1.25" width="2.5" x="72" y="2"></rect>
+<rect height="14" rx="1.25" width="2.5" x="78" y="5"></rect>
+<rect height="6" rx="1.25" width="2.5" x="84" y="9"></rect>
+<rect height="18" rx="1.25" width="2.5" x="90" y="3"></rect>
+<rect height="12" rx="1.25" width="2.5" x="96" y="6"></rect>
+<rect height="20" rx="1.25" width="2.5" x="102" y="2"></rect>
+<rect height="10" rx="1.25" width="2.5" x="108" y="7"></rect>
+<rect height="16" rx="1.25" width="2.5" x="114" y="4"></rect>
+<rect height="8" rx="1.25" width="2.5" x="120" y="8"></rect>
+<rect height="14" rx="1.25" width="2.5" x="126" y="5"></rect>
+<rect height="20" rx="1.25" width="2.5" x="132" y="2"></rect>
+<rect height="6" rx="1.25" width="2.5" x="138" y="9"></rect>
+<rect height="12" rx="1.25" width="2.5" x="144" y="6"></rect>
+<rect height="18" rx="1.25" width="2.5" x="150" y="3"></rect>
+<rect height="10" rx="1.25" width="2.5" x="156" y="7"></rect>
+</svg>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono" dir="ltr">01:24</span>
+</div>
+</div>
+</section>
+<!-- RIGHT COLUMN (5 cols): Practical Project Upload & Certificate Clearance -->
+<section class="lg:col-span-5 flex flex-col space-y-space-md">
+<!-- SECTION 2: Practical Upload Container -->
+<div class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-xl p-space-lg shadow-[0_8px_30px_rgba(236,72,153,0.08)]">
+<div class="flex items-center gap-space-sm mb-space-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-md">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">مرحله دوم: ثبت و آپلود پروژه عملی</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">ارزیابی تخصصی کار روی مدل زنده</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md leading-relaxed">
+            جهت ارزیابی تکنیک تقسیم‌بندی، زاویه دست، نفوذ مواد و شاین نهایی، مستندات زیر را بارگذاری نمایید:
+          </p>
+<div class="space-y-space-md">
+<!-- Zone 1: Before Photo (Completed Upload) -->
+<div class="p-space-md rounded-lg bg-surface-container-low transition-all">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">photo_camera</span>
+                  تصویر قبل از شروع کار (Before)
+                </span>
+<span class="px-space-xs py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+                  بارگذاری شد (1.8 MB)
+                </span>
+</div>
+<!-- Uploaded Preview Item -->
+<div class="flex items-center gap-space-sm bg-surface-container-lowest p-space-xs rounded-md shadow-sm">
+<div class="w-16 h-16 rounded-md overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="High detail macro photograph of curly, bleached, slightly frizzy brunette hair strands before beauty salon keratin restoration treatment, soft lighting in hair studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAq73bTK17tWBxKIxz3M2Tgmaw7WvFK7lDJdmclLc3tEw9Y3lWfdMV-cfgpKKCeVaeiZHbyPj35rvaY2JyKV81oYQbc42KMb_mnZqqML_neDWstekHeIBNJid6X8SljcXP1MbkZj6gNj3xuaCbRXmefvrvpo_eaWgfH8Uka9Tlj5SyRCqwKzWzfCG0eUe97yHIE7szN-s_z5xS_EctkFJq-cJvzPPQWHrSny-nsM6PHFPAWAo_8GAts5g"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">model_hair_before_treatment.jpg</p>
+<p class="font-label-sm text-label-sm text-outline">ابعاد: ۳۰۰۰×۴۰۰۰ پیکسل • رنگ‌شناسی تایید شد</p>
+</div>
+<button class="p-space-xs text-on-surface-variant hover:text-primary transition-colors" title="تعویض فایل" type="button">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+</button>
+</div>
+</div>
+<!-- Zone 2: After Video (Success State Preview) -->
+<div class="p-space-md rounded-lg bg-surface-container-low transition-all">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-primary">videocam</span>
+                  ویدیوی ۱۰ ثانیه‌ای شاین نهایی (After Video)
+                </span>
+<span class="px-space-xs py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+                  بارگذاری شد (14.2 MB)
+                </span>
+</div>
+<!-- Video Thumbnail & Info -->
+<div class="relative rounded-md overflow-hidden bg-surface-container-lowest p-space-xs shadow-sm flex items-center gap-space-sm">
+<div class="relative w-16 h-16 rounded-md overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Ultra-glossy silky smooth glass hair result with radiant mirror shine after intensive hair botox masterclass application in Persian luxury hair salon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBifqT0wGyx_kaUZetVhC9x1S1geNJvQeZmCRtOORaBUXxLBaq-8rRvqesVbsU7q8PFsb6-6ZrjupFB1LLbZJ_C_VZW2kYaUZCG9Vei3m8MV8vVzd2Lf9dr1ExdpySSSC2kAa3-Qkhxa2n9WOSdBUXmCO5Df1LlvW3Nik3gT0RmyKMNKp-10IhYnNvBTXLD0rKG7sI5e0nYeiyw0RLtqvPEK24mafQwoCam5i7OZ_L3f3EBwwKhv_OwrQ"/>
+<div class="absolute inset-0 bg-on-surface/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px] text-surface-container-lowest">play_circle</span>
+</div>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">video_model_after_1080p.mp4</p>
+<p class="font-label-sm text-label-sm text-tertiary font-medium">کیفیت Full HD • تست حرکت آینه‌ای ثبت شد</p>
+</div>
+<button class="p-space-xs text-on-surface-variant hover:text-primary transition-colors" title="مشاهده مجدد" type="button">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</button>
+</div>
+</div>
+<!-- Zone 3: Student Technical Notes (Rich Textarea) -->
+<div class="space-y-space-xs">
+<label class="font-label-md text-label-md text-on-surface font-semibold flex items-center gap-1.5" for="studentTechnicalNotes">
+<span class="material-symbols-outlined text-[18px] text-primary">edit_note</span>
+                توضیحات فنی هنرجو (فرمولاسیون و متغیرهای اجرا):
+              </label>
+<textarea class="w-full rounded-lg bg-surface-container-lowest p-space-sm font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary shadow-sm resize-none leading-relaxed" id="studentTechnicalNotes" rows="3">ترکیب ۶۰ میل بوتاکس سرد کاپیلار + ۱۰ قطره پلکس No.1 با زمان مکث ۴۰ دقیقه زیر کلاه حرارتی، آبکشی ۵۰٪ و اتوکشی با دمای ۱۸۵ درجه به تعداد ۶ ضربه سبک بر هر لایه نازک.</textarea>
+<span class="font-label-sm text-label-sm text-outline block text-left">۱۸۲ / ۵۰۰ حرف</span>
+</div>
+</div>
+</div>
+<!-- SECTION 3: Certificate Preview & Identity Verification -->
+<div class="rounded-xl bg-surface-container-lowest/90 backdrop-blur-xl p-space-lg shadow-[0_8px_30px_rgba(236,72,153,0.08)]">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-xs">
+<div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">صدور گواهینامه بین‌المللی</h3>
+</div>
+<span class="font-label-sm text-label-sm px-space-sm py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-medium">کد رجیستری: GD-2024-998</span>
+</div>
+<!-- Stepper Flow -->
+<div class="space-y-space-sm mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-on-primary text-[14px]">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-medium">مرحله ۱: ارسال پروژه و پاسخ به سوالات آزمون</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-6 h-6 rounded-full bg-primary-container animate-pulse flex items-center justify-center text-on-primary text-[14px]">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+</div>
+<div class="flex-1 flex items-center justify-between">
+<span class="font-label-md text-label-md text-primary font-semibold">مرحله ۲: ارزیابی و فیدبک صوتی استاد مهسا تهرانی</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">حداکثر ۲۴ ساعت</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm opacity-60">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-outline text-[14px]">
+<span class="material-symbols-outlined text-[16px]">lock</span>
+</div>
+<span class="font-label-md text-label-md text-outline">مرحله ۳: بازگشایی لینک PDF گواهی و استعلام QR بین‌المللی</span>
+</div>
+</div>
+<!-- Official Passport/ID Latin Name Input -->
+<div class="space-y-space-xs mb-space-md">
+<label class="font-label-md text-label-md text-on-surface font-semibold block text-right" for="latinNameInput">
+              نام و نام خانوادگی به انگلیسی (دقیقاً مطابق پاسپورت یا کارت ملی):
+            </label>
+<div class="relative">
+<input class="w-full h-12 rounded-full bg-surface-container-low px-space-md font-headline-sm text-headline-sm font-semibold tracking-wider text-on-surface focus:outline-none focus:ring-2 focus:ring-primary shadow-inner" dir="ltr" id="latinNameInput" type="text" value="NILOUFAR KIANI"/>
+<div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1 text-tertiary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-sm text-label-sm font-medium">املا تایید شد</span>
+</div>
+</div>
+</div>
+<!-- Live Miniature Luxury Certificate Card Mockup -->
+<div class="relative overflow-hidden rounded-lg bg-gradient-to-br from-[#FFF5F8] via-[#FAF0F3] to-[#FCEEF3] p-space-md shadow-md mb-space-lg text-center">
+<!-- Background seal watermark -->
+<div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-secondary-container/20 blur-xl pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[16px]">spa</span>
+<span class="font-label-sm text-label-sm text-on-surface tracking-wider font-semibold">GLOSS DREAM ACADEMY</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-mono">DIPLOMA OF EXCELLENCE</span>
+</div>
+<div class="py-space-xs">
+<p class="font-label-sm text-label-sm text-outline-variant uppercase tracking-widest">This Certifies That</p>
+<h4 class="font-headline-md text-headline-md font-bold tracking-widest text-primary my-1 uppercase" id="certStudentName">NILOUFAR KIANI</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mx-auto">
+                Has successfully accomplished the advanced masterclass of Professional Hair Botox &amp; Fiber Rehabilitation.
+              </p>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-1 text-right">
+<div class="w-7 h-7 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[14px]">military_tech</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm font-bold text-on-surface">مهسا تهرانی</span>
+<span class="font-label-sm text-label-sm text-outline">Master Instructor</span>
+</div>
+</div>
+<!-- QR Code Mockup -->
+<div class="w-10 h-10 bg-surface-container-lowest p-1 rounded-sm shadow-sm flex items-center justify-center">
+<svg class="w-full h-full text-on-surface" fill="currentColor" viewbox="0 0 24 24">
+<path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14 0h2v2h-2v-2zm-4-2h2v2h-2v-2zm4 4h2v4h-2v-4zm-4 2h2v2h-2v-2zm-2-4h2v2h-2v-2zm0 4h2v2h-2v-2z"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Submission Controls -->
+<div class="space-y-space-xs">
+<button class="w-full py-space-md px-space-lg rounded-full bg-gradient-to-r from-primary-container to-primary hover:opacity-95 text-on-primary font-headline-sm text-headline-sm font-semibold transition-all shadow-[0_10px_28px_rgba(236,72,153,0.32)] flex items-center justify-center gap-2" id="finalSubmitBtn" type="button">
+<span class="material-symbols-outlined text-[22px]">verified</span>
+<span>ارسال نهایی آزمون و پروژه جهت تاییدیه استاد ✨</span>
+</button>
+<button class="w-full py-space-xs text-center font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center gap-1" type="button">
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+              پیش‌نمایش آنلاین نمونه مدرک خام
+            </button>
+</div>
+</div>
+</section>
+</div>
+<!-- Client-Side Micro-Interactions Script -->
+<script>
+      (function() {
+        // Dynamic name sync with certificate preview
+        const latinInput = document.getElementById('latinNameInput');
+        const certName = document.getElementById('certStudentName');
+        if (latinInput && certName) {
+          latinInput.addEventListener('input', (e) => {
+            certName.textContent = e.target.value.trim().toUpperCase() || 'YOUR NAME';
+          });
+        }
+
+        // Timer simulation
+        const timerEl = document.getElementById('quizTimer');
+        if (timerEl) {
+          let secondsLeft = 18 * 60 + 45;
+          const interval = setInterval(() => {
+            if (secondsLeft <= 0) {
+              clearInterval(interval);
+              return;
+            }
+            secondsLeft--;
+            const m = Math.floor(secondsLeft / 60);
+            const s = secondsLeft % 60;
+            timerEl.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+          }, 1000);
+        }
+
+        // Final Submit Micro-Interaction
+        const submitBtn = document.getElementById('finalSubmitBtn');
+        if (submitBtn) {
+          submitBtn.addEventListener('click', () => {
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = `
+              <span class="material-symbols-outlined text-[22px] animate-spin">progress_activity</span>
+              <span>در حال ارسال امن مدارک...</span>
+            `;
+            submitBtn.disabled = true;
+            setTimeout(() => {
+              submitBtn.innerHTML = `
+                <span class="material-symbols-outlined text-[22px]">check_circle</span>
+                <span>پروژه با موفقیت ارسال شد! در انتظار فیدبک استاد ✨</span>
+              `;
+              submitBtn.classList.remove('from-primary-container', 'to-primary');
+              submitBtn.classList.add('bg-tertiary', 'text-on-tertiary');
+            }, 1200);
+          });
+        }
+      })();
+    </script>
+</div>
+</div></main></div></body></html>
