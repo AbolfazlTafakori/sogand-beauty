@@ -32,22 +32,22 @@ bash <(curl -fsSL https://raw.githubusercontent.com/AbolfazlTafakori/sogand-beau
 
 ---
 
-## ۲. استفاده از منوی مدیریت اختصاصی `sogand-beauty`
+## ۲. استفاده از منوی مدیریت اختصاصی `sogand`
 
 پس از اتمام نصب، دستور زیر در تمام سیستم فعال است:
 
 ```bash
-sudo sogand-beauty
+sudo sogand
 ```
 
 همچنین دستورات مستقیم CLI پشتیبانی می‌شوند:
-- `sudo sogand-beauty status` — نمایش وضعیت کانتینرها، `/api/v1/health` و فضای دیسک
-- `sudo sogand-beauty update` — بکاپ خودکار، آپدیت کد، بیلد مجدد و مایگریشن دیتابیس
-- `sudo sogand-beauty ssl` — صدور و تمدید گواهی SSL و همگام‌سازی `https://` در `APP_BASE_URL`
-- `sudo sogand-beauty backup` / `restore` — بکاپ فوری و بازیابی ایمن دیتابیس
-- `sudo sogand-beauty logs` — مشاهده لاگ‌های زنده سرویس
-- `sudo sogand-beauty restart` / `stop` / `start`
-- `sudo sogand-beauty uninstall` — حذف جراحی‌شده بدون اثرگذاری بر پروژه‌های مجاور
+- `sudo sogand status` — نمایش وضعیت کانتینرها، `/api/v1/health` و فضای دیسک
+- `sudo sogand update` — بکاپ خودکار، آپدیت کد، بیلد مجدد و مایگریشن دیتابیس
+- `sudo sogand ssl` — صدور و تمدید گواهی SSL و همگام‌سازی `https://` در `APP_BASE_URL`
+- `sudo sogand backup` / `restore` — بکاپ فوری و بازیابی ایمن دیتابیس
+- `sudo sogand logs` — مشاهده لاگ‌های زنده سرویس
+- `sudo sogand restart` / `stop` / `start`
+- `sudo sogand uninstall` — حذف جراحی‌شده بدون اثرگذاری بر پروژه‌های مجاور
 
 ---
 
@@ -61,7 +61,7 @@ sudo sogand-beauty
 
 ## ۴. اتصال پنل پیامک (Kavenegar / SMS.ir) و درگاه پرداخت (ZarinPal / Zibal)
 
-می‌توانید از گزینه‌های **۶** و **۷** داخل منوی `sudo sogand-beauty` استفاده کنید یا مستقیماً فایل `/opt/sogand-beauty/config/.env.production` را ویرایش نمایید:
+می‌توانید از گزینه‌های **۶** و **۷** داخل منوی `sudo sogand` استفاده کنید یا مستقیماً فایل `/opt/sogand-beauty/config/.env.production` را ویرایش نمایید:
 
 ### الف) سرویس پیامک خط خدماتی (Lookup / Verify)
 - الگوهای استاندارد برای عبور از لغو ۱۱ مخابرات:

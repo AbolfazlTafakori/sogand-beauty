@@ -334,7 +334,7 @@ EOF
       log_warn "هشدار پیش‌نیاز DNS: رکورد A دامنه «${dom}» (${domain_ips:-نامشخص}) به IP این سرور (${server_ip}) اشاره نمی‌کند."
       if [[ "$UNATTENDED" == true ]]; then
         log_warn "برای جلوگیری از محدودیت Let's Encrypt در حالت خودکار، صدور SSL فعلاً رد شد. پس از تنظیم DNS دستور زیر را بزنید:"
-        log_warn "  sogand-beauty ssl"
+        log_warn "  sogand ssl"
         run_certbot=false
       else
         local ans=""
@@ -357,7 +357,7 @@ EOF
         log_ok "گواهی SSL معتبر برای https://${dom} نصب و تمدید خودکار فعال شد."
         docker compose -p "$PROJECT_NAME" -f "$INSTALL_DIR/app/docker-compose.prod.yml" --env-file "$env_file" up -d app
       else
-        log_warn "صدور گواهی Certbot با خطا مواجه شد؛ سایت فعلاً روی HTTP در دسترس است. پس از رفع مشکل DNS اجرا کنید: sogand-beauty ssl"
+        log_warn "صدور گواهی Certbot با خطا مواجه شد؛ سایت فعلاً روی HTTP در دسترس است. پس از رفع مشکل DNS اجرا کنید: sogand ssl"
       fi
     fi
   fi
@@ -603,11 +603,12 @@ EOF
     configure_nginx_and_ssl "$DOMAIN" "$resolved_port"
   fi
 
-  # Install CLI menu & symlink
+  # Install CLI menu & symlink (short command: sogand; remove stale sogand-beauty link on upgrade)
   cp "$INSTALL_DIR/app/deploy/sogand-beauty.sh" "$INSTALL_DIR/bin/sogand-beauty.sh"
   chmod 750 "$INSTALL_DIR/bin/sogand-beauty.sh"
   chmod +x "$INSTALL_DIR/app/deploy/backup-db.sh" "$INSTALL_DIR/app/deploy/deploy-ubuntu.sh"
-  ln -sfn "$INSTALL_DIR/bin/sogand-beauty.sh" /usr/local/bin/sogand-beauty
+  rm -f /usr/local/bin/sogand-beauty
+  ln -sfn "$INSTALL_DIR/bin/sogand-beauty.sh" /usr/local/bin/sogand
 
   # Isolated Cron Job
   if [[ "$NO_BACKUP_CRON" == false ]]; then
@@ -658,7 +659,7 @@ EOF
   fi
   printf "${PINK}║${NC}  %-22s ${YELLOW}%s${NC}\n" "پین تسویه پایا:" "${PAYA_SETTLE_PIN}"
   printf "${PINK}║${NC}  %-22s %s\n" "سرویس پیامک / درگاه:" "${SMS_PROVIDER} / ${PAYMENT_PROVIDER}"
-  printf "${PINK}║${NC}  %-22s ${CYAN}${BOLD}%s${NC}\n" "دستور منوی مدیریت:" "sudo sogand-beauty"
+  printf "${PINK}║${NC}  %-22s ${CYAN}${BOLD}%s${NC}\n" "دستور منوی مدیریت:" "sudo sogand"
   printf "${PINK}║${NC}  %-22s %s\n" "مسیر ایزوله پروژه:" "${INSTALL_DIR}"
   echo -e "${PINK}╚════════════════════════════════════════════════════════════════════╝${NC}"
   echo -e "${DIM}خلاصه اطلاعات با دسترسی فقط-root ذخیره شد: ${INSTALL_DIR}/config/install-result.env${NC}"

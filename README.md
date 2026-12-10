@@ -60,11 +60,11 @@ bash <(curl -fsSL https://raw.githubusercontent.com/AbolfazlTafakori/sogand-beau
 ├── backups/                 # بکاپ‌های شبانه فشرده PostgreSQL و فایل‌ها (نگهداری ۱۴ روزه)
 ├── logs/                    # لاگ‌های نصب، به‌روزرسانی و بکاپ
 └── bin/
-    └── sogand-beauty.sh     # اسکریپت منوی مدیریت -> /usr/local/bin/sogand-beauty
+    └── sogand-beauty.sh     # اسکریپت منوی مدیریت -> /usr/local/bin/sogand
 ```
 
 - **شبکه و کانتینر ایزوله:** `sogand_beauty_app` و `sogand_beauty_postgres` در شبکه اختصاصی `sogand_beauty_net` (پروژه Compose: `sogand-beauty`)؛ پورت دیتابیس هرگز روی اینترنت یا میزبان منتشر نمی‌شود و اپلیکیشن صرفاً روی `127.0.0.1:<port>` پشت Nginx قرار می‌گیرد.
-- **منوی مدیریت حرفه‌ای CLI (`sudo sogand-beauty`):**
+- **منوی مدیریت حرفه‌ای CLI (`sudo sogand`):**
   1. وضعیت لحظه‌ای سرویس‌ها، سلامت `/api/v1/health` و مصرف منابع
   2. مدیریت سرویس‌ها (`Start / Stop / Restart`)
   3. به‌روزرسانی ایمن همراه با بکاپ خودکار و اجرای مایگریشن‌ها

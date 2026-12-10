@@ -3,7 +3,7 @@ set -euo pipefail
 
 # ==============================================================================
 # Sogand Beauty (Gloss Dream) — Interactive CLI Management Menu
-# Command: sogand-beauty  (/usr/local/bin/sogand-beauty -> bin/sogand-beauty.sh)
+# Command: sogand  (/usr/local/bin/sogand -> bin/sogand-beauty.sh)
 # Strictly scoped to project `sogand-beauty` — zero impact on sibling apps.
 # ==============================================================================
 
@@ -48,7 +48,7 @@ pause_key() {
 
 require_root() {
   if [[ "${EUID:-$(id -u)}" -ne 0 ]]; then
-    echo -e "${RED}✖ لطفاً با دسترسی root یا sudo اجرا کنید: sudo sogand-beauty${NC}" >&2
+    echo -e "${RED}✖ لطفاً با دسترسی root یا sudo اجرا کنید: sudo sogand${NC}" >&2
     exit 1
   fi
 }
@@ -157,7 +157,7 @@ print_status_header() {
 
   [[ -t 1 ]] && clear 2>/dev/null || true
   echo -e "${PINK}╔════════════════════════════════════════════════════════════════════════╗${NC}"
-  echo -e "${PINK}║${NC}  ${BOLD}🌸 Sogand Beauty (Gloss Dream) — پنل مدیریت سرور (sogand-beauty)${NC}     ${PINK}║${NC}"
+  echo -e "${PINK}║${NC}  ${BOLD}🌸 Sogand Beauty (Gloss Dream) — پنل مدیریت سرور (دستور: sogand)${NC}     ${PINK}║${NC}"
   echo -e "${PINK}╠════════════════════════════════════════════════════════════════════════╣${NC}"
   echo -e "${PINK}║${NC}  App: ${app_state}  |  PostgreSQL: ${db_state}"
   echo -e "${PINK}║${NC}  URL: ${BOLD}${APP_BASE_URL:-http://127.0.0.1:${port}}${NC}  |  SSL: $(get_ssl_summary)"
@@ -603,7 +603,7 @@ cmd_uninstall() {
     nginx -t >/dev/null 2>&1 && systemctl reload nginx || true
   fi
 
-  rm -f "$CRON_FILE" /usr/local/bin/sogand-beauty
+  rm -f "$CRON_FILE" /usr/local/bin/sogand /usr/local/bin/sogand-beauty
   if [[ "$del_data" =~ ^[Yy]$ ]]; then
     rm -rf "$INSTALL_DIR"
   else
@@ -616,11 +616,11 @@ cmd_uninstall() {
 
 show_cli_help() {
   cat <<'EOF'
-Sogand Beauty CLI Manager (sogand-beauty)
+Sogand Beauty CLI Manager (sogand)
 
 Usage:
-  sudo sogand-beauty              Launch interactive menu
-  sudo sogand-beauty <command>
+  sudo sogand              Launch interactive menu
+  sudo sogand <command>
 
 Commands:
   status        Show container status, live API health, resource usage & disk space
