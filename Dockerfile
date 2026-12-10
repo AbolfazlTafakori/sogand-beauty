@@ -1,17 +1,17 @@
-# Stage 1: Build Vite 42-page Frontend
+# Stage 1: Build Vite 42-page Frontend (multi-arch resilient against missing optional platform binaries)
 FROM node:22-alpine AS frontend-builder
 WORKDIR /app/frontend
 COPY frontend/package*.json ./
-RUN npm ci
+RUN npm ci --no-audit --no-fund || (rm -f package-lock.json && npm install --no-audit --no-fund)
 COPY frontend/ ./
-RUN npm run build
+RUN npm run build || (rm -rf node_modules package-lock.json && npm install --no-audit --no-fund && npm run build)
 
 # Stage 2: Build Fastify + TypeScript + Prisma Client
 FROM node:22-alpine AS backend-builder
 WORKDIR /app/backend
-RUN apk add --no-cache openssl
+RUN apk add --no-cache openssl libc6-compat
 COPY backend/package*.json ./
-RUN npm ci
+RUN npm ci --no-audit --no-fund || (rm -f package-lock.json && npm install --no-audit --no-fund)
 COPY backend/prisma ./prisma
 RUN npx prisma generate
 COPY backend/tsconfig.json ./
@@ -19,14 +19,14 @@ COPY backend/src ./src
 COPY backend/scripts ./scripts
 RUN npm run build
 
-# Stage 3: Minimal Non-Root Production Runtime
+# Stage 3: Minimal Non-Root Production Runtime (amd64 + arm64)
 FROM node:22-alpine AS runner
 WORKDIR /app/backend
 ENV NODE_ENV=production
 ENV PORT=4000
 ENV HOST=0.0.0.0
 
-RUN apk add --no-cache openssl tzdata
+RUN apk add --no-cache openssl libc6-compat tzdata
 
 COPY backend/package*.json ./
 COPY --from=backend-builder /app/backend/node_modules ./node_modules
