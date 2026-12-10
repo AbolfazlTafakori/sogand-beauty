@@ -1,5 +1,17 @@
 node_modules/
+dist/
 .DS_Store
 *.log
 npm-debug.log*
+*.tmp
+*.bak
+output.txt
 .system_generated/
+backend/.env
+.env
+.env.production
+data/
+backups/
+logs/
+backend/uploads/*
+!backend/uploads/.gitkeep

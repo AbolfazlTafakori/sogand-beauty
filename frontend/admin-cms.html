@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدیریت محتوا، مجله تریکولوژی، گالری و صفحات سایت (CMS) | پنل مدیریت سالن سوگند</title>
+  
+  <!-- Enterprise Security & Meta Tags -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="سیستم مدیریت محتوای جامع سالن و آکادمی سوگند: انتشار مقالات وبلاگ، گالری قبل و بعد، دوره‌های آکادمی و تنظیمات کامل متون سایت" />
+
+  <!-- Typography: Official Google Font Vazirmatn & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Tailwind CSS Engine & Global Theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#b10e6b",
+            "primary-container": "#d23284",
+            "primary-fixed": "#ffd9e4",
+            "primary-fixed-dim": "#ffb0cd",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#fffbff",
+            secondary: "#795649",
+            "secondary-container": "#ffd0bf",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#7a574a",
+            tertiary: "#38645c",
+            "tertiary-container": "#517d75",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#f4fffb",
+            surface: "#fff8f8",
+            "surface-container": "#ffe8ee",
+            "surface-container-low": "#fff0f3",
+            "surface-container-high": "#ffe0ea",
+            "surface-container-highest": "#fadae4",
+            "on-surface": "#28161d",
+            "on-surface-variant": "#574048",
+            background: "#fff8f8",
+            outline: "#8b7079",
+            "outline-variant": "#debec8"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="src/css/theme.css" />
+  <script type="module" src="src/js/main.js"></script>
+  <script type="module" src="src/js/navigator.js"></script>
+</head>
+<body class="app-shell antialiased min-h-screen bg-[#fdf8fa] text-on-surface p-4 sm:p-6 lg:p-8 overflow-x-hidden">
+  
+  <!-- Ambient Lighting Accents -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 right-1/4 h-96 w-96 rounded-full bg-pink-100/50 blur-3xl"></div>
+    <div class="absolute top-1/3 -left-20 h-96 w-96 rounded-full bg-rose-100/30 blur-3xl"></div>
+  </div>
+
+  <!-- UNIFIED SIDEBAR-ONLY ADMIN LAYOUT SHELL (Max-1440px) -->
+  <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row gap-6 items-start w-full relative z-10">
+    
+    <!-- Right Admin Navigation Sidebar (14 Links) -->
+    <aside class="w-full lg:w-64 shrink-0 lg:sticky lg:top-6 bg-white p-5 rounded-2xl border border-[#debec8]/60 shadow-sm flex flex-col justify-between gap-6 text-right">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3 px-1 pb-3 border-b border-slate-100">
+          <div class="w-10 h-10 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center text-[#d23284] shrink-0 font-black text-sm">
+            SD
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">سالن و آکادمی سوگند</h2>
+            <p class="text-[11px] text-slate-500">پنل مدیریت یکپارچه سالن</p>
+          </div>
+        </div>
+
+        <a href="admin-quick-booking.html" class="btn btn-primary h-10 w-full rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">add_call</span>
+          <span>📞 ثبت سریع نوبت تلفنی</span>
+        </a>
+
+        <nav class="flex flex-col gap-1 text-xs">
+          <a href="admin-reception.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">grid_view</span>
+            <span>داشبورد پذیرش</span>
+          </a>
+          <a href="admin-quick-booking.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">phone_in_talk</span>
+            <span>ثبت سریع نوبت تلفنی</span>
+          </a>
+          <a href="admin-calendar.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+            <span>تقویم و نوبت‌دهی</span>
+          </a>
+          <a href="admin-services.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">design_services</span>
+            <span>تعرفه خدمات و تخفیف‌ها</span>
+          </a>
+          <a href="admin-orders.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+            <span>سفارشات فروشگاه هوم‌کر</span>
+          </a>
+          <a href="admin-cms.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap bg-[#d23284]/10 text-[#d23284] font-bold">
+            <span class="material-symbols-outlined text-[18px]">post_add</span>
+            <span>مدیریت محتوا و مقالات (CMS)</span>
+          </a>
+          <a href="pos-cashier.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">payments</span>
+            <span>صندوق و پوز فروش</span>
+          </a>
+          <a href="client-crm.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">perm_contact_calendar</span>
+            <span>پرونده کلاینت‌ها (CRM)</span>
+          </a>
+          <a href="staff-shifts.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">schedule</span>
+            <span>شیفت و حضور پرسنل</span>
+          </a>
+          <a href="staff-portal.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">badge</span>
+            <span>پورتال آرتیست</span>
+          </a>
+          <a href="staff-commission.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">price_change</span>
+            <span>پورسانت و مالی</span>
+          </a>
+          <a href="inventory.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+            <span>انبار و ملزومات</span>
+          </a>
+          <a href="inventory-advanced.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">science</span>
+            <span>فرمولاسیون و میلی‌گرم</span>
+          </a>
+          <a href="admin-roles.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+            <span>مدیران و دسترسی‌ها (RBAC)</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-slate-100 space-y-3">
+        <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="w-8 h-8 rounded-full bg-pink-100 text-[#d23284] flex items-center justify-center font-bold text-xs shrink-0">س</div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-slate-800 text-xs truncate">سوگند احمدی</div>
+            <div class="text-[10px] text-slate-400 truncate">مالک سالن (Super Admin)</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <a href="index.html" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors whitespace-nowrap text-[11px]" title="مشاهده سایت عمومی">
+            <span class="material-symbols-outlined text-[15px]">public</span>
+            <span>سایت عمومی</span>
+          </a>
+          <a href="admin-login.html" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium transition-colors whitespace-nowrap text-[11px]" title="خروج به پرتال ورود">
+            <span class="material-symbols-outlined text-[15px]">logout</span>
+            <span>خروج امن</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Left Main Workspace -->
+    <main class="flex-1 min-w-0 w-full space-y-6 text-right">
+      
+      <!-- 1. Top Page Title Bar + Quick Action Buttons -->
+      <div class="bg-white p-6 rounded-2xl border border-[#debec8]/60 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 text-xs text-[#d23284] font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#d23284] animate-pulse"></span>
+            <span>سامانه یکپارچه مدیریت محتوا، مجله، گالری و تنظیمات متون کل سایت (Master CMS)</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black text-[#28161d] tracking-tight">
+            مدیریت محتوا، وبلاگ، گالری و متون صفحات سایت
+          </h1>
+          <p class="text-xs text-[#574048]">
+            تمام تغییرات متنی، شعب، تعرفه پکیج‌ها، مقالات و گالری پس از ذخیره بلافاصله در کل وب‌سایت عمومی اعمال می‌شوند.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="switchTab('tab-blog')" class="btn btn-primary px-4 h-10 rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">post_add</span>
+            <span>+ مقاله جدید</span>
+          </button>
+          <button type="button" onclick="switchTab('tab-gallery')" class="border border-[#debec8] bg-white hover:bg-[#fff0f3] text-[#28161d] px-3.5 h-10 rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+            <span class="material-symbols-outlined text-[18px] text-[#d23284]">photo_library</span>
+            <span>+ نمونه‌کار گالری</span>
+          </button>
+          <button type="button" onclick="switchTab('tab-site-settings')" class="border border-[#d23284] bg-[#ffe8ee] hover:bg-[#ffd9e4] text-[#b10e6b] px-3.5 h-10 rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">tune</span>
+            <span>ویرایش متون و شعب سایت</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. Dynamic 4 CMS KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="bg-white p-4 rounded-2xl border border-[#debec8]/60 shadow-xs flex items-center justify-between">
+          <div class="space-y-1">
+            <span class="text-xs text-[#574048] font-medium">مقالات مجله تریکولوژی</span>
+            <div id="kpiBlogCount" class="text-xl font-black text-[#28161d]">۷ مقاله فعال</div>
+            <span id="kpiBlogDrafts" class="inline-block text-[10px] text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">۰ پیش‌نویس</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-[#ffe8ee] text-[#b10e6b] flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl">article</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-[#debec8]/60 shadow-xs flex items-center justify-between">
+          <div class="space-y-1">
+            <span class="text-xs text-[#574048] font-medium">پرونده‌های فعال گالری</span>
+            <div id="kpiGalleryCount" class="text-xl font-black text-[#28161d]">۸ نمونه کار</div>
+            <span class="inline-block text-[10px] text-blue-800 font-bold bg-blue-50 px-2 py-0.5 rounded border border-blue-200">متصل به gallery.html</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl">photo_camera</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-[#debec8]/60 shadow-xs flex items-center justify-between">
+          <div class="space-y-1">
+            <span class="text-xs text-[#574048] font-medium">دیدگاه‌های در صف تایید</span>
+            <div id="kpiPendingReviewsCount" class="text-xl font-black text-amber-800">۳ نظر جدید</div>
+            <span id="kpiApprovedReviewsSub" class="inline-block text-[10px] text-amber-800 font-bold bg-amber-50 px-2 py-0.5 rounded border border-amber-200">نیاز به بررسی ادمین</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl">rate_review</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-[#debec8]/60 shadow-xs flex items-center justify-between">
+          <div class="space-y-1">
+            <span class="text-xs text-[#574048] font-medium">دوره‌های فعال آکادمی</span>
+            <div id="kpiCoursesCount" class="text-xl font-black text-[#38645c]">۶ دوره فعال</div>
+            <span class="inline-block text-[10px] text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">متصل به courses.html</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-xl">school</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. INTERACTIVE 5-TAB WORKSPACE SWITCHER -->
+      <div dir="rtl" class="flex flex-row items-center justify-start gap-2 border-b border-[#debec8]/60 overflow-x-auto pb-2 scrollbar-none w-full" aria-label="تب‌های سیستم مدیریت محتوا">
+        <button type="button" id="tab-btn-blog" onclick="switchTab('tab-blog')" class="tab-btn active px-4 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all bg-[#d23284] text-white shadow-xs flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <span class="material-symbols-outlined text-[17px]">edit_note</span>
+          <span>مدیریت مقالات و وبلاگ</span>
+        </button>
+        <button type="button" id="tab-btn-gallery" onclick="switchTab('tab-gallery')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-white text-slate-700 hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] border border-slate-200 flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <span class="material-symbols-outlined text-[17px]">collections</span>
+          <span>گالری قبل و بعد</span>
+        </button>
+        <button type="button" id="tab-btn-courses" onclick="switchTab('tab-courses')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-white text-slate-700 hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] border border-slate-200 flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <span class="material-symbols-outlined text-[17px]">school</span>
+          <span>دوره‌های آکادمی (LMS)</span>
+        </button>
+        <button type="button" id="tab-btn-reviews" onclick="switchTab('tab-reviews')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-white text-slate-700 hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] border border-slate-200 flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <span class="material-symbols-outlined text-[17px]">reviews</span>
+          <span>دیدگاه‌ها و بنر</span>
+        </button>
+        <button type="button" id="tab-btn-site-settings" onclick="switchTab('tab-site-settings')" class="tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all bg-white text-slate-700 hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] border border-slate-200 flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <span class="material-symbols-outlined text-[17px]">tune</span>
+          <span>تنظیمات متون، شعب و بخش‌های سایت</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: ARTICLE & BLOG PUBLISHER -->
+      <section id="tab-blog" class="tab-content space-y-6">
+        <div class="bg-white rounded-2xl border border-[#debec8]/60 p-6 sm:p-8 shadow-xs space-y-6">
+          <div class="flex items-center justify-between pb-4 border-b border-slate-100 flex-wrap gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-pink-50 text-[#d23284] flex items-center justify-center font-bold">
+                <span class="material-symbols-outlined text-[20px]">edit_document</span>
+              </div>
+              <div>
+                <h3 id="blogEditorHeading" class="font-extrabold text-base text-[#28161d]">فرم نگارش، سئو و انتشار مقاله تخصصی تریکولوژی</h3>
+                <p class="text-[11px] text-[#574048]">مقالات ایجاد یا ویرایش‌شده بلافاصله در صفحات مجله (`blog.html` و `blog-post.html`) ذخیره می‌شوند.</p>
+              </div>
+            </div>
+            <button type="button" id="resetBlogEditorBtn" onclick="resetBlogEditor()" class="hidden px-3 py-1.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer">
+              + مقاله جدید
+            </button>
+          </div>
+
+          <form id="blogPostForm" class="space-y-6">
+            <input type="hidden" id="editingPostId" value="" />
+
+            <!-- 1. Title & Slug -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label for="postTitle" class="block text-xs font-bold text-[#28161d]">عنوان اصلی مقاله (H1) *</label>
+                <input type="text" id="postTitle" required placeholder="عنوان جذاب و سئو شده بنویسید..." class="w-full h-11 px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+              </div>
+              <div class="space-y-1.5">
+                <label for="postSlug" class="block text-xs font-bold text-[#28161d]">نامک / پیوند یکتا (Slug URL) *</label>
+                <input type="text" id="postSlug" required dir="ltr" placeholder="homecare-keratin-guide" class="w-full h-11 px-4 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none text-left" />
+              </div>
+            </div>
+
+            <!-- 2. Category, Author & Read Time -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="space-y-1.5">
+                <label for="postCategory" class="block text-xs font-bold text-[#28161d]">دسته‌بندی مقاله *</label>
+                <select id="postCategory" class="w-full h-11 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none">
+                  <option value="homecare">مراقبت‌های خانگی (Homecare)</option>
+                  <option value="trichology">تریکولوژی و درمان مو</option>
+                  <option value="keratin">کراتین و صافی ارگانیک</option>
+                  <option value="color">انتخاب رنگ و بالیاژ روسی</option>
+                  <option value="academy">آموزش و آکادمی</option>
+                </select>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="postAuthor" class="block text-xs font-bold text-[#28161d]">نویسنده / مستر آرتیست *</label>
+                <select id="postAuthor" class="w-full h-11 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none">
+                  <option value="دکتر سوگند احمدی">دکتر سوگند احمدی (مدرس بین‌المللی)</option>
+                  <option value="مستر پریناز کاظمی">پریناز کاظمی (مستر کار با مواد)</option>
+                  <option value="مستر مهسا نوری">مهسا نوری (مستر تریکولوژی)</option>
+                  <option value="مستر مریم سعادتی">مریم سعادتی (مدیر آموزش آکادمی)</option>
+                </select>
+              </div>
+
+              <div class="space-y-1.5">
+                <label for="postReadTime" class="block text-xs font-bold text-[#28161d]">مدت زمان تقریبی مطالعه *</label>
+                <input type="text" id="postReadTime" required value="۵ دقیقه مطالعه" placeholder="مثال: ۵ دقیقه مطالعه" class="w-full h-11 px-4 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- 3. Featured Image Dropzone (Real File Input + Preview) -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold text-[#28161d]">تصویر شاخص مقاله (Featured Cover Image)</label>
+              <div id="blogCoverDropzone" class="relative border-2 border-dashed border-slate-300 hover:border-[#d23284] rounded-2xl p-6 text-center cursor-pointer transition-colors bg-slate-50/60 flex flex-col items-center justify-center gap-2 min-h-[150px]">
+                <input type="file" id="blogCoverInput" accept="image/*" class="hidden" />
+                <div id="blogCoverPlaceholder" class="flex flex-col items-center justify-center gap-1.5">
+                  <span class="material-symbols-outlined text-4xl text-slate-400">add_photo_alternate</span>
+                  <span class="text-xs font-bold text-slate-700">برای انتخاب تصویر کاور کلیک کنید یا فایل را رها نمایید</span>
+                  <span class="text-[11px] text-slate-500">فرمت مجاز JPG, PNG, WebP — حداکثر ۵ مگابایت</span>
+                </div>
+                <div id="blogCoverPreviewWrap" class="hidden w-full max-w-md space-y-2">
+                  <img id="blogCoverPreviewImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="پیش‌نمایش کاور مقاله" class="w-full h-40 object-cover rounded-xl border border-[#debec8]" />
+                  <div class="flex items-center justify-between text-[11px] text-[#574048]">
+                    <span id="blogCoverFileName" class="font-mono truncate">cover.jpg</span>
+                    <button type="button" id="removeBlogCoverBtn" class="px-2.5 py-1 rounded-lg bg-rose-50 text-[#ba1a1a] hover:bg-rose-100 font-bold cursor-pointer">حذف تصویر</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Excerpt -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="postExcerpt" class="block text-xs font-bold text-[#28161d]">چکیده / خلاصه مقاله</label>
+                <span class="text-[11px] text-[#574048]">نمایش در کارت‌های مجله</span>
+              </div>
+              <textarea id="postExcerpt" rows="2" placeholder="خلاصه ۲ خطی از موضوع مقاله..." class="w-full p-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none leading-relaxed"></textarea>
+            </div>
+
+            <!-- 5. Functional Markdown Toolbar + Textarea -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <label for="articleBody" class="block text-xs font-bold text-[#28161d]">متن و محتوای اصلی مقاله (Markdown Editor) *</label>
+                <span id="wordCountLabel" class="text-[11px] text-[#574048] font-mono">۰ کلمه</span>
+              </div>
+
+              <div class="bg-slate-100 p-2.5 rounded-t-xl border border-b-0 border-slate-300 flex flex-wrap items-center gap-1.5 text-slate-700 text-xs" id="blogMarkdownToolbar">
+                <button type="button" onclick="applyMarkdown('h2')" class="px-2.5 py-1 rounded-md hover:bg-white hover:text-slate-900 font-bold border border-transparent hover:border-slate-200 transition-colors cursor-pointer" title="تیتر H2">H2</button>
+                <button type="button" onclick="applyMarkdown('h3')" class="px-2.5 py-1 rounded-md hover:bg-white hover:text-slate-900 font-bold border border-transparent hover:border-slate-200 transition-colors cursor-pointer" title="تیتر H3">H3</button>
+                <div class="h-4 w-px bg-slate-300 mx-1"></div>
+                <button type="button" onclick="applyMarkdown('bold')" class="p-1.5 rounded-md hover:bg-white hover:text-slate-900 transition-colors cursor-pointer" title="ضخیم (Bold)">
+                  <span class="material-symbols-outlined text-[18px]">format_bold</span>
+                </button>
+                <button type="button" onclick="applyMarkdown('italic')" class="p-1.5 rounded-md hover:bg-white hover:text-slate-900 transition-colors cursor-pointer" title="مورب (Italic)">
+                  <span class="material-symbols-outlined text-[18px]">format_italic</span>
+                </button>
+                <button type="button" onclick="applyMarkdown('link')" class="p-1.5 rounded-md hover:bg-white hover:text-slate-900 transition-colors cursor-pointer" title="درج پیوند">
+                  <span class="material-symbols-outlined text-[18px]">link</span>
+                </button>
+                <div class="h-4 w-px bg-slate-300 mx-1"></div>
+                <button type="button" onclick="applyMarkdown('ul')" class="p-1.5 rounded-md hover:bg-white hover:text-slate-900 transition-colors cursor-pointer" title="لیست نشانه‌دار">
+                  <span class="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+                </button>
+                <button type="button" onclick="applyMarkdown('ol')" class="p-1.5 rounded-md hover:bg-white hover:text-slate-900 transition-colors cursor-pointer" title="لیست شماره‌دار">
+                  <span class="material-symbols-outlined text-[18px]">format_list_numbered</span>
+                </button>
+                <button type="button" onclick="applyMarkdown('quote')" class="p-1.5 rounded-md hover:bg-white hover:text-slate-900 transition-colors cursor-pointer" title="باکس نکته تخصصی">
+                  <span class="material-symbols-outlined text-[18px]">format_quote</span>
+                </button>
+                <div class="h-4 w-px bg-slate-300 mx-1"></div>
+                <button type="button" onclick="applyMarkdown('product_cta')" class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[#d23284] hover:bg-pink-50 flex items-center gap-1 text-[11px] font-bold shadow-2xs transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]">shopping_bag</span>
+                  <span>لینک محصول هوم‌کر</span>
+                </button>
+                <button type="button" onclick="applyMarkdown('booking_cta')" class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 flex items-center gap-1 text-[11px] font-bold shadow-2xs transition-colors cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]">calendar_month</span>
+                  <span>لینک رزرو نوبت</span>
+                </button>
+              </div>
+
+              <textarea id="articleBody" rows="10" required class="w-full p-4 rounded-b-xl border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none leading-relaxed font-sans" placeholder="متن کامل مقاله را بنویسید یا از دکمه‌های نوار ابزار برای فرمت‌دهی Markdown استفاده کنید..."></textarea>
+            </div>
+
+            <!-- 6. SEO Meta Box + Live SERP Preview -->
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 space-y-4">
+              <div class="flex items-center justify-between pb-2 border-b border-slate-200 flex-wrap gap-2">
+                <span class="font-bold text-xs text-slate-800 flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-600 text-[19px]">travel_explore</span>
+                  <span>تنظیمات سئو و پیش‌نمایش زنده گوگل (SERP Preview)</span>
+                </span>
+                <span id="seoScoreBadge" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[11px] font-bold border border-emerald-200">امتیاز سئو: مطلوب</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="metaTitle" class="block text-xs font-bold text-slate-700">عنوان در نتایج گوگل (Meta Title) *</label>
+                  <input type="text" id="metaTitle" class="w-full h-10 px-3 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+                </div>
+                <div class="space-y-1.5">
+                  <label for="metaKeywords" class="block text-xs font-bold text-slate-700">کلمات کلیدی (Focus Keywords)</label>
+                  <input type="text" id="metaKeywords" class="w-full h-10 px-3 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <label for="metaDescription" class="block text-xs font-bold text-slate-700">توضیحات متا (حداکثر ۱۶۰ کاراکتر)</label>
+                  <span class="text-[10px] text-emerald-700 font-bold" id="metaDescCount">۰ / ۱۶۰ کاراکتر</span>
+                </div>
+                <textarea id="metaDescription" rows="2" maxlength="160" class="w-full p-3 rounded-lg border border-slate-300 bg-white text-slate-900 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none leading-relaxed" placeholder="توضیح کوتاه برای موتورهای جستجو..."></textarea>
+              </div>
+
+              <div class="p-3.5 bg-white rounded-lg border border-slate-200 space-y-1">
+                <div id="serpUrlPreview" class="text-[10px] text-slate-500 font-mono truncate" dir="ltr">https://sogand-salon.ir/blog/homecare-keratin-guide</div>
+                <div id="serpTitlePreview" class="text-xs font-bold text-[#1a0dab]">عنوان مقاله در گوگل</div>
+                <div id="serpDescPreview" class="text-[11px] text-[#4d5156] leading-relaxed">پیش‌نمایش توضیحات سئو در نتایج جستجو...</div>
+              </div>
+            </div>
+
+            <!-- 7. Publish Action Bar -->
+            <div class="bg-slate-50/90 p-4 rounded-2xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <a id="liveArticlePreviewLink" href="blog-post.html" target="_blank" class="border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 px-4 h-11 rounded-xl text-xs font-bold transition-all shadow-xs inline-flex items-center gap-1.5 whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px]">visibility</span>
+                <span>پیش‌نمایش در سایت</span>
+              </a>
+
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <button type="button" onclick="saveBlogArticle('draft')" class="px-5 h-11 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-xs shadow-xs inline-flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">save</span>
+                  <span>ذخیره به عنوان پیش‌نویس</span>
+                </button>
+                <button type="submit" class="btn btn-primary px-6 h-11 rounded-xl font-bold text-xs shadow-md inline-flex items-center gap-1.5 whitespace-nowrap transition-all cursor-pointer">
+                  <span class="material-symbols-outlined text-[19px]">publish</span>
+                  <span>انتشار و ذخیره در وبلاگ</span>
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Published & Draft Articles Table -->
+        <div class="bg-white rounded-2xl border border-[#debec8]/60 p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h3 class="font-extrabold text-sm text-[#28161d]">فهرست مقالات مجله تریکولوژی (`blog.html`)</h3>
+            <span id="cmsBlogTableTotalLabel" class="text-xs text-[#574048] font-bold">مجموع: ۷ مقاله</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse min-w-[700px] text-xs">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                  <th class="p-3">عنوان مقاله</th>
+                  <th class="p-3">دسته‌بندی</th>
+                  <th class="p-3">نویسنده</th>
+                  <th class="p-3">زمان مطالعه</th>
+                  <th class="p-3">وضعیت</th>
+                  <th class="p-3 text-left">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="cmsBlogTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BEFORE / AFTER PORTFOLIO MANAGER -->
+      <section id="tab-gallery" class="tab-content hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-[#debec8]/60 p-6 sm:p-8 shadow-xs space-y-6">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100 flex-wrap gap-2">
+            <div>
+              <h3 id="galleryFormHeading" class="font-extrabold text-base text-[#28161d]">افزودن یا ویرایش نمونه‌کار قبل و بعد در گالری (`gallery.html`)</h3>
+              <p class="text-xs text-[#574048]">تمام موارد ثبت‌شده بلافاصله در گالری عمومی و لایت‌باکس پرونده تریکولوژی نمایش داده می‌شوند.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="cmsGalleryLiveBadge" class="text-xs text-[#b10e6b] font-bold bg-[#ffe8ee] px-3 py-1 rounded-full">۸ پرونده فعال</span>
+              <button type="button" id="resetGalleryEditorBtn" onclick="resetGalleryEditor()" class="hidden px-3 py-1 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer">+ نمونه جدید</button>
+            </div>
+          </div>
+
+          <form id="galleryItemForm" class="space-y-5">
+            <input type="hidden" id="editingGalleryId" value="" />
+
+            <!-- 2 Real Image File Upload Dropzones -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-[#28161d]">تصویر وضعیت اولیه (قبل - آسیب‌دیده)</label>
+                <div id="galBeforeDropzone" class="relative border-2 border-dashed border-rose-200 bg-rose-50/40 rounded-2xl p-5 text-center cursor-pointer hover:border-rose-400 transition-colors flex flex-col items-center justify-center gap-2 min-h-[160px]">
+                  <input type="file" id="galleryBeforeInput" accept="image/*" class="hidden" />
+                  <div id="galBeforePlaceholder" class="space-y-1">
+                    <span class="material-symbols-outlined text-4xl text-rose-500">broken_image</span>
+                    <span class="block text-xs font-bold text-rose-900">بارگذاری عکس قبل از احیا</span>
+                    <span class="block text-[10px] text-rose-700">کلیک کنید (JPG, PNG حداکثر ۵ مگابایت)</span>
+                  </div>
+                  <div id="galBeforePreviewWrap" class="hidden w-full space-y-2">
+                    <img id="galBeforePreviewImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="پیش‌نمایش قبل" class="w-full h-36 object-cover rounded-xl" />
+                    <button type="button" id="removeGalBeforeBtn" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold cursor-pointer">حذف تصویر</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-[#28161d]">تصویر نتیجه نهایی (بعد - شاین ابریشمی)</label>
+                <div id="galAfterDropzone" class="relative border-2 border-dashed border-emerald-200 bg-emerald-50/40 rounded-2xl p-5 text-center cursor-pointer hover:border-emerald-400 transition-colors flex flex-col items-center justify-center gap-2 min-h-[160px]">
+                  <input type="file" id="galleryAfterInput" accept="image/*" class="hidden" />
+                  <div id="galAfterPlaceholder" class="space-y-1">
+                    <span class="material-symbols-outlined text-4xl text-emerald-500">auto_awesome</span>
+                    <span class="block text-xs font-bold text-emerald-900">بارگذاری عکس بعد از کار</span>
+                    <span class="block text-[10px] text-emerald-700">کلیک کنید (JPG, PNG حداکثر ۵ مگابایت)</span>
+                  </div>
+                  <div id="galAfterPreviewWrap" class="hidden w-full space-y-2">
+                    <img id="galAfterPreviewImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="پیش‌نمایش بعد" class="w-full h-36 object-cover rounded-xl" />
+                    <button type="button" id="removeGalAfterBtn" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold cursor-pointer">حذف تصویر</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="space-y-1">
+                <label for="galTitle" class="block text-xs font-bold text-[#28161d]">عنوان نمونه‌کار *</label>
+                <input type="text" id="galTitle" required placeholder="مثال: احیا موی دکلره سوخته با نانو کلاژن" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs" />
+              </div>
+
+              <div class="space-y-1">
+                <label for="galCategory" class="block text-xs font-bold text-[#28161d]">تکنیک و لاین خدمت *</label>
+                <select id="galCategory" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs">
+                  <option value="collagen">نانو کلاژن و صافی</option>
+                  <option value="botox">بوتاکس و پروتئین سرد</option>
+                  <option value="caviar">خاویارتراپی و اسپا</option>
+                  <option value="color">رنگ و لایت روسی</option>
+                  <option value="extension">اکستنشن موی طبیعی</option>
+                </select>
+              </div>
+
+              <div class="space-y-1">
+                <label for="galArtist" class="block text-xs font-bold text-[#28161d]">مستر آرتیست مجری *</label>
+                <select id="galArtist" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs">
+                  <option value="سوگند احمدی">مستر سوگند احمدی</option>
+                  <option value="پریناز کاظمی">پریناز کاظمی</option>
+                  <option value="مهسا نوری">مهسا نوری</option>
+                  <option value="مریم سعادتی">مریم سعادتی</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="space-y-1">
+                <label for="galProduct" class="block text-xs font-bold text-[#28161d]">مواد و متریال مصرفی</label>
+                <input type="text" id="galProduct" placeholder="فلورا اکتیو + پلکس خاویار" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs" />
+              </div>
+              <div class="space-y-1">
+                <label for="galDuration" class="block text-xs font-bold text-[#28161d]">مدت زمان اجرا</label>
+                <input type="text" id="galDuration" value="۳ ساعت و نیم" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs" />
+              </div>
+              <div class="space-y-1">
+                <label for="galWarranty" class="block text-xs font-bold text-[#28161d]">مدت ضمانت‌نامه کتبی</label>
+                <input type="text" id="galWarranty" value="۱۲ ماه گارانتی کتبی" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="space-y-1">
+                <label for="galBeforeLabel" class="block text-xs font-bold text-[#28161d]">برچسب وضعیت قبل</label>
+                <input type="text" id="galBeforeLabel" value="دکلره سوخته و وز" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs" />
+              </div>
+              <div class="space-y-1">
+                <label for="galAfterLabel" class="block text-xs font-bold text-[#28161d]">برچسب وضعیت بعد</label>
+                <input type="text" id="galAfterLabel" value="شاین شیشه‌ای ۱۰۰٪" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs" />
+              </div>
+              <div class="space-y-1">
+                <label for="galNotes" class="block text-xs font-bold text-[#28161d]">توضیح کوتاه / گزارش فنی</label>
+                <input type="text" id="galNotes" placeholder="گزارش دمای اتوکشی و وضعیت تار مو..." class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs" />
+              </div>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+              <button type="submit" class="btn btn-primary px-6 h-10 rounded-xl font-bold text-xs shadow-md cursor-pointer">
+                ذخیره و انتشار در آلبوم گالری
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Gallery Items Management Table -->
+        <div class="bg-white rounded-2xl border border-[#debec8]/60 p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h3 class="font-extrabold text-sm text-[#28161d]">فهرست نمونه‌کارهای گالری</h3>
+            <a href="gallery.html" target="_blank" class="text-xs font-bold text-[#d23284] hover:underline">مشاهده آلبوم عمومی ←</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse min-w-[700px] text-xs">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                  <th class="p-3">عنوان نمونه‌کار</th>
+                  <th class="p-3">تکنیک</th>
+                  <th class="p-3">مستر</th>
+                  <th class="p-3">زمان اجرا</th>
+                  <th class="p-3">تصویر واقعی</th>
+                  <th class="p-3 text-left">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="cmsGalleryTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: COURSES & WORKSHOPS CMS -->
+      <section id="tab-courses" class="tab-content hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-[#debec8]/60 p-6 sm:p-8 shadow-xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100 flex-wrap gap-2">
+            <div>
+              <h3 class="font-extrabold text-base text-[#28161d]">مدیریت دوره‌های آموزشی، ورکشاپ‌ها و شهریه (`courses.html`)</h3>
+              <p class="text-xs text-[#574048]">ویرایش ظرفیت صندلی، مدرس، شهریه و وضعیت ثبت‌نام با اعمال مستقیم در سایت عمومی</p>
+            </div>
+            <a href="courses.html" target="_blank" class="px-4 h-9 rounded-xl border border-[#debec8] bg-[#fff0f3] hover:bg-[#ffe8ee] text-[#b10e6b] text-xs font-bold inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+              <span>مشاهده کاتالوگ دوره‌ها</span>
+            </a>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse min-w-[700px] text-xs">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                  <th class="p-3">عنوان دوره</th>
+                  <th class="p-3">نوع برگزاری</th>
+                  <th class="p-3">مدرس دوره</th>
+                  <th class="p-3">شهریه (تومان)</th>
+                  <th class="p-3">ظرفیت</th>
+                  <th class="p-3">وضعیت ثبت‌نام</th>
+                  <th class="p-3 text-left">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="cmsCoursesTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: REVIEWS MODERATION & ANNOUNCEMENT BANNER -->
+      <section id="tab-reviews" class="tab-content hidden space-y-6">
+        <!-- Pending Moderation Queue -->
+        <div class="bg-white rounded-2xl border border-[#debec8]/60 p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100 flex-wrap gap-2">
+            <h3 class="font-extrabold text-sm text-[#28161d]">دیدگاه‌های مراجعین در صف تایید (Moderation Queue)</h3>
+            <span id="pendingReviewsBadge" class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 font-bold text-xs border border-amber-200">۳ نظر در انتظار تایید</span>
+          </div>
+          <div id="pendingReviewsContainer" class="space-y-3"></div>
+        </div>
+
+        <!-- Recently Approved Reviews -->
+        <div class="bg-white rounded-2xl border border-[#debec8]/60 p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h3 class="font-extrabold text-sm text-[#28161d]">دیدگاه‌های تاییدشده و منتشرشده در سایت</h3>
+            <span id="approvedReviewsBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">۲ نظر فعال</span>
+          </div>
+          <div id="approvedReviewsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+
+        <!-- Synced Announcement Bar Quick Editor -->
+        <div class="bg-white rounded-2xl border border-[#debec8]/60 p-6 shadow-xs space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h3 class="font-extrabold text-sm text-[#28161d]">تنظیمات سریع نوار اعلان بالای همه صفحات سایت</h3>
+            <span class="text-[11px] text-[#574048]">همگام با بخش تنظیمات متون سایت</span>
+          </div>
+          <form id="tab4BannerForm" class="space-y-4 text-xs">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer bg-[#fff0f3] px-3.5 py-2 rounded-xl border border-[#debec8]/60">
+              <input type="checkbox" id="tab4AnnouncementEnabled" class="rounded text-[#d23284] focus:ring-[#d23284]" />
+              <span class="font-bold text-[#28161d]">نمایش نوار اعلان صورتی در بالای تمام صفحات عمومی</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1">
+                <label for="tab4AnnouncementText" class="block font-bold text-[#28161d]">متن نوار اعلان بالای سایت</label>
+                <input type="text" id="tab4AnnouncementText" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs" />
+              </div>
+              <div class="space-y-1">
+                <label for="tab4AnnouncementLink" class="block font-bold text-[#28161d]">لینک مقصد نوار اعلان</label>
+                <input type="text" id="tab4AnnouncementLink" dir="ltr" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 text-xs font-mono text-left" />
+              </div>
+            </div>
+            <div class="flex justify-end pt-2">
+              <button type="submit" class="btn btn-primary px-6 h-10 rounded-xl font-bold text-xs shadow-md cursor-pointer">
+                ذخیره و انتشار در سایت
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 5: MASTER SITE SETTINGS & ALL CONFIGURABLE TEXTS -->
+      <section id="tab-site-settings" class="tab-content hidden space-y-5 pb-20">
+        <!-- Card 1: Brand Identity & Announcement Bar -->
+        <details open class="bg-white rounded-2xl border border-[#debec8]/60 shadow-xs overflow-hidden">
+          <summary class="p-5 bg-[#fff0f3]/60 border-b border-[#debec8]/40 cursor-pointer flex items-center justify-between font-extrabold text-sm text-[#28161d]">
+            <span class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#d23284]">campaign</span>
+              <span>۱. هویت برند، نوار اعلان سراسری و فوتر سایت</span>
+            </span>
+            <span class="material-symbols-outlined text-slate-400">expand_more</span>
+          </summary>
+          <div class="p-5 sm:p-6 space-y-4 text-xs">
+            <label class="inline-flex items-center gap-2.5 cursor-pointer bg-[#fff0f3] px-3.5 py-2.5 rounded-xl border border-[#debec8]/60">
+              <input type="checkbox" id="cfg_announcementEnabled" class="rounded text-[#d23284] focus:ring-[#d23284]" />
+              <span class="font-bold text-[#28161d]">فعال‌سازی نوار اعلان بالای هدر در ۲۶ صفحه عمومی</span>
+            </label>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">متن نوار اعلان</label>
+                <input type="text" id="cfg_announcementText" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">لینک مقصد نوار اعلان</label>
+                <input type="text" id="cfg_announcementLink" dir="ltr" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900 font-mono text-left" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">نام برند در هدر و فوتر</label>
+                <input type="text" id="cfg_siteName" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">زیرعنوان هدر</label>
+                <input type="text" id="cfg_siteSubtitle" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">متن نشان اعتبار QAL در فوتر</label>
+                <input type="text" id="cfg_certificateBadge" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">متن کپی‌رایت فوتر</label>
+                <input type="text" id="cfg_copyrightText" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white text-slate-900" />
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Card 2: Branches, Addresses, Phones & Footer Selector -->
+        <details open class="bg-white rounded-2xl border border-[#debec8]/60 shadow-xs overflow-hidden">
+          <summary class="p-5 bg-[#fff0f3]/60 border-b border-[#debec8]/40 cursor-pointer flex items-center justify-between font-extrabold text-sm text-[#28161d]">
+            <span class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#d23284]">location_city</span>
+              <span>۲. مدیریت شعب، آدرس‌ها، شماره‌های تماس و ساعات کاری (`contact.html` و فوتر)</span>
+            </span>
+            <span class="material-symbols-outlined text-slate-400">expand_more</span>
+          </summary>
+          <div class="p-5 sm:p-6 space-y-6 text-xs">
+            <div class="p-3.5 rounded-xl bg-pink-50/70 border border-pink-200 flex flex-wrap items-center justify-between gap-3">
+              <label for="cfg_primaryFooterBranchId" class="font-bold text-[#b10e6b]">شعبه پیش‌فرض نمایش‌داده‌شده در فوتر تمام صفحات عمومی:</label>
+              <select id="cfg_primaryFooterBranchId" class="h-10 px-3 rounded-xl border border-[#debec8] bg-white font-bold text-[#28161d]">
+                <option value="fereshteh">شعبه ۱: سالن VIP فرشته</option>
+                <option value="elahieh">شعبه ۲: آکادمی تخصصی الهیه</option>
+              </select>
+            </div>
+            <div id="cfg_branchesEditorContainer" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+          </div>
+        </details>
+
+        <!-- Card 3: Homepage Copy -->
+        <details class="bg-white rounded-2xl border border-[#debec8]/60 shadow-xs overflow-hidden">
+          <summary class="p-5 bg-[#fff0f3]/60 border-b border-[#debec8]/40 cursor-pointer flex items-center justify-between font-extrabold text-sm text-[#28161d]">
+            <span class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#d23284]">home</span>
+              <span>۳. متون و شاخص‌های صفحه اصلی (`index.html`)</span>
+            </span>
+            <span class="material-symbols-outlined text-slate-400">expand_more</span>
+          </summary>
+          <div class="p-5 sm:p-6 space-y-5 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">نشان بالای هیرو (Hero Badge)</label>
+                <input type="text" id="cfg_home_heroBadge" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">تیتر اصلی هیرو (H1)</label>
+                <input type="text" id="cfg_home_heroTitle" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div class="md:col-span-2 space-y-1">
+                <label class="font-bold text-[#28161d] block">پاراگراف معرفی زیر تیتر هیرو</label>
+                <textarea id="cfg_home_heroSubtitle" rows="2" class="w-full p-3 rounded-xl border border-slate-300 bg-white"></textarea>
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">متن دکمه اول هیرو (CTA Primary)</label>
+                <input type="text" id="cfg_home_heroCtaPrimary" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">متن دکمه دوم هیرو (CTA Secondary)</label>
+                <input type="text" id="cfg_home_heroCtaSecondary" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <span class="font-bold text-[#28161d] block">۳ کارت شاخص اعتماد (Trust KPIs):</span>
+              <div id="cfg_homeKpisContainer" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">عنوان بخش آکادمی در صفحه اصلی</label>
+                <input type="text" id="cfg_home_academyTitle" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">نشان بخش آکادمی</label>
+                <input type="text" id="cfg_home_academyBadge" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div class="md:col-span-2 space-y-1">
+                <label class="font-bold text-[#28161d] block">توضیح بخش آکادمی</label>
+                <textarea id="cfg_home_academySubtitle" rows="2" class="w-full p-3 rounded-xl border border-slate-300 bg-white"></textarea>
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">عنوان کارت باشگاه مشتریان VIP</label>
+                <input type="text" id="cfg_home_vipClubTitle" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">متن پاداش ورود اولیه VIP</label>
+                <input type="text" id="cfg_home_vipWelcomeBonusText" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div class="md:col-span-2 space-y-1">
+                <label class="font-bold text-[#28161d] block">توضیح کارت باشگاه مشتریان</label>
+                <textarea id="cfg_home_vipClubSubtitle" rows="2" class="w-full p-3 rounded-xl border border-slate-300 bg-white"></textarea>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Card 4: Policies, Warranty & Loyalty Rules -->
+        <details class="bg-white rounded-2xl border border-[#debec8]/60 shadow-xs overflow-hidden">
+          <summary class="p-5 bg-[#fff0f3]/60 border-b border-[#debec8]/40 cursor-pointer flex items-center justify-between font-extrabold text-sm text-[#28161d]">
+            <span class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#d23284]">verified_user</span>
+              <span>۴. قوانین، ضمانت‌نامه ۱ ساله و تنظیمات امتیاز شکوفه</span>
+            </span>
+            <span class="material-symbols-outlined text-slate-400">expand_more</span>
+          </summary>
+          <div class="p-5 sm:p-6 space-y-4 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">تیتر بخش ضمانت در صفحه تماس</label>
+                <input type="text" id="cfg_policies_warrantyTitle" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">ارزش ریالی هر ۱۰۰ امتیاز شکوفه (تومان)</label>
+                <input type="number" id="cfg_policies_loyaltyPointValueToman" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white font-mono" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">امتیاز هدیه ثبت‌نام جدید</label>
+                <input type="number" id="cfg_policies_loyaltySignupBonus" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white font-mono" />
+              </div>
+            </div>
+            <div class="space-y-1">
+              <label class="font-bold text-[#28161d] block">متن سیاست لغو و جابجایی نوبت در صفحه رزرو (`booking.html`)</label>
+              <input type="text" id="cfg_policies_bookingCancelPolicy" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+            </div>
+            <div class="space-y-2 pt-2 border-t border-slate-100">
+              <span class="font-bold text-[#28161d] block">۴ کارت تعهد و ضمانت‌نامه (`contact.html`):</span>
+              <div id="cfg_warrantyItemsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Card 5: Dynamic FAQs Manager -->
+        <details class="bg-white rounded-2xl border border-[#debec8]/60 shadow-xs overflow-hidden">
+          <summary class="p-5 bg-[#fff0f3]/60 border-b border-[#debec8]/40 cursor-pointer flex items-center justify-between font-extrabold text-sm text-[#28161d]">
+            <span class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#d23284]">quiz</span>
+              <span>۵. مدیریت سوالات متداول صفحات (FAQs)</span>
+            </span>
+            <span class="material-symbols-outlined text-slate-400">expand_more</span>
+          </summary>
+          <div class="p-5 sm:p-6 space-y-5 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
+              <div>
+                <label class="font-bold text-[#28161d] block mb-1">بخش نمایش</label>
+                <select id="newFaqSection" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white">
+                  <option value="serviceDetail">صفحه جزئیات خدمت (`service-detail.html`)</option>
+                  <option value="shopHomecare">فروشگاه هوم‌کر (`shop-homecare.html`)</option>
+                  <option value="blogPost">مقاله مجله (`blog-post.html`)</option>
+                </select>
+              </div>
+              <div>
+                <label class="font-bold text-[#28161d] block mb-1">متن پرسش</label>
+                <input type="text" id="newFaqQ" placeholder="سوال جدید..." class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="font-bold text-[#28161d] block mb-1">پاسخ و افزودن</label>
+                <div class="flex gap-2">
+                  <input type="text" id="newFaqA" placeholder="پاسخ دقیق..." class="flex-1 h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+                  <button type="button" onclick="addFaqEntry()" class="btn btn-primary h-10 px-4 rounded-xl font-bold shrink-0 cursor-pointer">+ افزودن</button>
+                </div>
+              </div>
+            </div>
+            <div id="cfg_faqsListContainer" class="space-y-4"></div>
+          </div>
+        </details>
+
+        <!-- Card 6: Bridal Packages & Careers Benefits -->
+        <details class="bg-white rounded-2xl border border-[#debec8]/60 shadow-xs overflow-hidden">
+          <summary class="p-5 bg-[#fff0f3]/60 border-b border-[#debec8]/40 cursor-pointer flex items-center justify-between font-extrabold text-sm text-[#28161d]">
+            <span class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#d23284]">workspace_premium</span>
+              <span>۶. متون پکیج‌های عروس (`bridal-packages.html`) و همکاری (`careers-models.html`)</span>
+            </span>
+            <span class="material-symbols-outlined text-slate-400">expand_more</span>
+          </summary>
+          <div class="p-5 sm:p-6 space-y-6 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">تیتر اصلی پکیج‌های عروس</label>
+                <input type="text" id="cfg_bridal_heroTitle" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold text-[#28161d] block">نشان بالای صفحه عروس</label>
+                <input type="text" id="cfg_bridal_heroBadge" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white" />
+              </div>
+            </div>
+            <div id="cfg_bridalPackagesContainer" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+            <div class="pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label class="font-bold text-[#28161d] block">مزایای مدل شدن در ورکشاپ (هر خط یک مورد در `careers-models.html`)</label>
+                <textarea id="cfg_careers_modelBenefits" rows="4" class="w-full p-3 rounded-xl border border-slate-300 bg-white leading-relaxed"></textarea>
+              </div>
+              <div class="space-y-1.5">
+                <label class="font-bold text-[#28161d] block">شرایط و مزایای همکاری پرسنل (هر خط یک مورد در `careers-models.html`)</label>
+                <textarea id="cfg_careers_careerBenefits" rows="4" class="w-full p-3 rounded-xl border border-slate-300 bg-white leading-relaxed"></textarea>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Card 7: Payment Gateway & SMS Panel Live Status + Test SMS -->
+        <details id="gatewaySmsStatusCard" class="bg-white rounded-2xl border border-[#debec8]/60 shadow-xs overflow-hidden" open>
+          <summary class="p-5 bg-[#fff0f3]/60 border-b border-[#debec8]/40 cursor-pointer flex items-center justify-between font-extrabold text-sm text-[#28161d]">
+            <span class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#d23284]">payments</span>
+              <span>۷. وضعیت درگاه پرداخت (ZarinPal / Zibal) و پنل پیامک (Kavenegar / SMS.ir)</span>
+            </span>
+            <span class="material-symbols-outlined text-slate-400">expand_more</span>
+          </summary>
+          <div class="p-5 sm:p-6 space-y-5 text-xs">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <!-- Active Payment Gateway Card -->
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-[#28161d] text-sm flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[#38645c] text-[18px]">credit_card</span>
+                    درگاه پرداخت آنلاین فعال
+                  </span>
+                  <span id="gwModeBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">شبیه‌ساز / آفلاین</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-600">
+                  <span>سرویس‌دهنده فعال (.env):</span>
+                  <strong id="gwProviderName" class="font-mono text-[#28161d]">MOCK</strong>
+                </div>
+                <div class="flex items-center justify-between text-slate-600">
+                  <span>تراکنش‌های موفق اخیر:</span>
+                  <strong id="gwVerifiedCount" class="font-mono text-[#38645c]">۰ تراکنش</strong>
+                </div>
+                <p class="text-[11px] text-slate-500 leading-relaxed pt-1 border-t border-slate-200/70">
+                  برای امنیت بانکی، کلیدهای <code>ZARINPAL_MERCHANT_ID</code> و <code>ZIBAL_MERCHANT</code> منحصراً در <code>.env.production</code> سرور نگهداری می‌شوند.
+                </p>
+              </div>
+
+              <!-- Active SMS Provider + Test Dispatch -->
+              <div class="p-4 rounded-2xl bg-[#fff0f3]/40 border border-[#debec8]/60 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-[#28161d] text-sm flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[#b10e6b] text-[18px]">sms</span>
+                    پنل پیامک خط خدماتی (OTP و اطلاع‌رسانی)
+                  </span>
+                  <span id="smsConfigBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">آماده</span>
+                </div>
+                <div class="flex items-center justify-between text-slate-600">
+                  <span>ارائه‌دهنده فعال:</span>
+                  <strong id="smsProviderName" class="font-mono text-[#28161d]">CONSOLE</strong>
+                </div>
+                <form id="sendTestSmsForm" class="flex gap-2 pt-1">
+                  <input type="tel" id="testSmsMobileInput" dir="ltr" placeholder="09123456789" maxlength="11" class="flex-1 h-10 px-3 rounded-xl border border-slate-300 bg-white font-mono text-left" />
+                  <button type="submit" id="sendTestSmsBtn" class="btn btn-primary h-10 px-4 rounded-xl font-bold shrink-0 cursor-pointer whitespace-nowrap">ارسال پیامک تست</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Recent SMS Logs Table -->
+            <div class="rounded-xl border border-slate-200 overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <thead class="bg-slate-50 text-slate-600 border-b border-slate-200">
+                  <tr>
+                    <th class="p-3 font-bold">الگو</th>
+                    <th class="p-3 font-bold">گیرنده</th>
+                    <th class="p-3 font-bold">متن (بدون کد OTP خام)</th>
+                    <th class="p-3 font-bold">ارائه‌دهنده</th>
+                    <th class="p-3 font-bold">وضعیت</th>
+                  </tr>
+                </thead>
+                <tbody id="smsLogsTableBody" class="divide-y divide-slate-100">
+                  <tr><td colspan="5" class="p-4 text-center text-slate-400">در حال بارگذاری لاگ پیامک‌ها...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- Sticky Bottom Save Bar -->
+        <div class="sticky bottom-4 z-30 bg-white/95 backdrop-blur-md p-4 rounded-2xl border-2 border-[#d23284]/30 shadow-xl flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-[#574048]">
+            <strong class="text-[#28161d] block">ذخیره تغییرات سراسری در کل وب‌سایت</strong>
+            <span>پس از ذخیره، متن‌ها بلافاصله در تمام صفحات عمومی به‌روزرسانی می‌شوند.</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="resetSiteConfigBtn" onclick="handleResetSiteConfig()" class="px-3.5 h-10 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-[#ba1a1a] text-xs font-bold cursor-pointer">
+              بازگردانی به پیش‌فرض
+            </button>
+            <button type="button" id="exportConfigJsonBtn" onclick="exportConfigJson()" class="px-3.5 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer">
+              خروجی JSON
+            </button>
+            <a href="index.html" target="_blank" class="px-4 h-10 rounded-xl border border-[#debec8] bg-[#fff0f3] hover:bg-[#ffe8ee] text-[#b10e6b] text-xs font-bold inline-flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+              <span>پیش‌نمایش صفحه اصلی</span>
+            </a>
+            <button type="button" id="saveAllSiteSettingsBtn" onclick="saveAllSiteSettings()" class="btn btn-primary px-6 h-10 rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]">save</span>
+              <span>ذخیره همه تغییرات در سایت</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: EDIT COURSE IN TAB 3 -->
+  <div id="editCourseModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl p-6 sm:max-w-lg w-full text-right space-y-4 shadow-2xl border border-[#debec8] sm:my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-extrabold text-sm sm:text-base text-[#28161d]">ویرایش مشخصات و ظرفیت دوره آموزشی</h3>
+        <button type="button" onclick="closeCourseModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-xs cursor-pointer">✕</button>
+      </div>
+      <form id="editCourseForm" class="space-y-3 text-xs">
+        <input type="hidden" id="editCourseId" />
+        <div class="space-y-1">
+          <label class="font-bold text-[#28161d] block">عنوان دوره *</label>
+          <input type="text" id="editCourseTitle" required class="w-full h-10 px-3 rounded-xl border border-slate-300" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label class="font-bold text-[#28161d] block">مدرس دوره *</label>
+            <input type="text" id="editCourseInstructor" required class="w-full h-10 px-3 rounded-xl border border-slate-300" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-[#28161d] block">نوع / نشان دوره</label>
+            <input type="text" id="editCourseBadge" required class="w-full h-10 px-3 rounded-xl border border-slate-300" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-[#28161d] block">شهریه نمایشی</label>
+            <input type="text" id="editCoursePrice" required class="w-full h-10 px-3 rounded-xl border border-slate-300" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-[#28161d] block">ظرفیت</label>
+            <input type="text" id="editCourseCapacity" required class="w-full h-10 px-3 rounded-xl border border-slate-300" />
+          </div>
+        </div>
+        <div class="space-y-1">
+          <label class="font-bold text-[#28161d] block">وضعیت ثبت‌نام</label>
+          <select id="editCourseStatus" class="w-full h-10 px-3 rounded-xl border border-slate-300 bg-white">
+            <option value="ثبت‌نام باز است">ثبت‌نام باز است</option>
+            <option value="در آستانه تکمیل">در آستانه تکمیل</option>
+            <option value="تکمیل ظرفیت">تکمیل ظرفیت</option>
+            <option value="فعال در پلیر">فعال در پلیر</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeCourseModal()" class="px-4 h-10 rounded-xl border border-slate-200 font-bold text-slate-600 cursor-pointer">انصراف</button>
+          <button type="submit" class="btn btn-primary px-5 h-10 rounded-xl font-bold cursor-pointer">ذخیره تغییرات دوره</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      let blogCoverDataUrl = '';
+      let galBeforeDataUrl = '';
+      let galAfterDataUrl = '';
+      let manualSlugEdited = false;
+
+      function toFa(num) {
+        return window.Security ? window.Security.toPersianDigits(num) : String(num);
+      }
+
+      function esc(str) {
+        return window.Security ? window.Security.sanitizeHTML(str) : String(str || '');
+      }
+
+      function toast(msg, type = 'success') {
+        if (window.showToast) window.showToast(msg, type);
+      }
+
+      // Tab Switcher
+      window.switchTab = function (tabId) {
+        document.querySelectorAll('.tab-content').forEach((el) => el.classList.add('hidden'));
+        const activeClasses = ['active', 'bg-[#d23284]', 'text-white', 'shadow-xs', 'font-bold'];
+        const inactiveClasses = ['bg-white', 'text-slate-700', 'border', 'border-slate-200', 'hover:bg-[#fff5f8]', 'hover:border-[#d23284]', 'hover:text-[#d23284]', 'font-medium'];
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.classList.remove(...activeClasses);
+          btn.classList.add(...inactiveClasses);
+        });
+
+        const target = document.getElementById(tabId);
+        if (target) target.classList.remove('hidden');
+
+        const activeBtn = document.getElementById('tab-btn-' + tabId.replace('tab-', ''));
+        if (activeBtn) {
+          activeBtn.classList.remove(...inactiveClasses);
+          activeBtn.classList.add(...activeClasses);
+        }
+      };
+
+      // Markdown Toolbar Actions
+      window.applyMarkdown = function (cmd) {
+        const ta = document.getElementById('articleBody');
+        if (!ta) return;
+        const start = ta.selectionStart || 0;
+        const end = ta.selectionEnd || 0;
+        const selected = ta.value.slice(start, end) || 'متن نمونه';
+        let replacement = selected;
+
+        if (cmd === 'h2') replacement = `\n## ${selected}\n`;
+        else if (cmd === 'h3') replacement = `\n### ${selected}\n`;
+        else if (cmd === 'bold') replacement = `**${selected}**`;
+        else if (cmd === 'italic') replacement = `*${selected}*`;
+        else if (cmd === 'link') replacement = `[${selected}](https://sogand-salon.ir)`;
+        else if (cmd === 'ul') replacement = `\n- ${selected}\n- مورد دوم\n`;
+        else if (cmd === 'ol') replacement = `\n1. ${selected}\n2. گام دوم\n`;
+        else if (cmd === 'quote') replacement = `\n> نکته کلینیکال: ${selected}\n`;
+        else if (cmd === 'product_cta') replacement = `\n[مشاهده و خرید پک مراقبت خانگی کراتین](shop-homecare.html)\n`;
+        else if (cmd === 'booking_cta') replacement = `\n[رزرو آنلاین وقت مشاوره تریکولوژی](booking.html)\n`;
+
+        ta.value = ta.value.slice(0, start) + replacement + ta.value.slice(end);
+        ta.focus();
+        ta.selectionStart = start;
+        ta.selectionEnd = start + replacement.length;
+        updateWordAndSeoCounters();
+      };
+
+      function updateWordAndSeoCounters() {
+        const bodyEl = document.getElementById('articleBody');
+        const wordLabel = document.getElementById('wordCountLabel');
+        if (bodyEl && wordLabel) {
+          const words = bodyEl.value.trim() ? bodyEl.value.trim().split(/\s+/).length : 0;
+          wordLabel.textContent = `Word Count: ${toFa(words)} کلمه`;
+        }
+
+        const slug = document.getElementById('postSlug')?.value || 'article';
+        const metaTitle = document.getElementById('metaTitle')?.value || document.getElementById('postTitle')?.value || 'عنوان مقاله';
+        const metaDesc = document.getElementById('metaDescription')?.value || '';
+        const countEl = document.getElementById('metaDescCount');
+        if (countEl) {
+          countEl.textContent = `${toFa(metaDesc.length)} / ۱۶۰ کاراکتر`;
+        }
+
+        const urlEl = document.getElementById('serpUrlPreview');
+        const titleEl = document.getElementById('serpTitlePreview');
+        const descEl = document.getElementById('serpDescPreview');
+        if (urlEl) urlEl.textContent = `https://sogand-salon.ir/blog/${slug}`;
+        if (titleEl) titleEl.textContent = metaTitle;
+        if (descEl) descEl.textContent = metaDesc || 'پیش‌نمایش توضیحات متای مقاله در گوگل...';
+      }
+
+      // Wire dropzone helper
+      function bindDropzone({ dropzoneId, inputId, placeholderId, wrapId, imgId, fileNameId, removeBtnId, onLoad, onClear }) {
+        const dz = document.getElementById(dropzoneId);
+        const inp = document.getElementById(inputId);
+        const ph = document.getElementById(placeholderId);
+        const wrap = document.getElementById(wrapId);
+        const img = document.getElementById(imgId);
+        const fn = fileNameId ? document.getElementById(fileNameId) : null;
+        const rm = document.getElementById(removeBtnId);
+        if (!dz || !inp) return;
+
+        dz.addEventListener('click', (e) => {
+          if (e.target === rm || rm?.contains(e.target)) return;
+          inp.click();
+        });
+
+        dz.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dz.classList.add('border-[#d23284]', 'bg-pink-50/40');
+        });
+        dz.addEventListener('dragleave', () => {
+          dz.classList.remove('border-[#d23284]', 'bg-pink-50/40');
+        });
+        dz.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dz.classList.remove('border-[#d23284]', 'bg-pink-50/40');
+          if (e.dataTransfer?.files?.[0]) handleFile(e.dataTransfer.files[0]);
+        });
+
+        inp.addEventListener('change', () => {
+          if (inp.files?.[0]) handleFile(inp.files[0]);
+        });
+
+        async function handleFile(file) {
+          if (!file.type.startsWith('image/')) {
+            toast('لطفاً فقط فایل تصویری معتبر انتخاب کنید.', 'error');
+            return;
+          }
+          if (file.size > 5 * 1024 * 1024) {
+            toast('حجم تصویر نباید بیشتر از ۵ مگابایت باشد.', 'error');
+            return;
+          }
+          const uploaded = window.SogandAPI ? await window.SogandAPI.uploadFile(file) : null;
+          if (uploaded?.url) {
+            if (img) img.src = uploaded.url;
+            if (fn) fn.textContent = file.name;
+            ph?.classList.add('hidden');
+            wrap?.classList.remove('hidden');
+            onLoad(uploaded.url);
+            return;
+          }
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const url = ev.target.result;
+            if (img) img.src = url;
+            if (fn) fn.textContent = file.name;
+            ph?.classList.add('hidden');
+            wrap?.classList.remove('hidden');
+            onLoad(url);
+          };
+          reader.readAsDataURL(file);
+        }
+
+        rm?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          inp.value = '';
+          wrap?.classList.add('hidden');
+          ph?.classList.remove('hidden');
+          onClear();
+        });
+      }
+
+      // Render KPIs + All Tables from SiteConfigStore
+      function renderAllCmsViews() {
+        if (!window.SiteConfigStore) return;
+        const cfg = window.SiteConfigStore.get();
+
+        // KPIs
+        const published = cfg.blogPosts.filter((p) => p.status !== 'draft').length;
+        const drafts = cfg.blogPosts.filter((p) => p.status === 'draft').length;
+        const pendingRevs = cfg.reviews.filter((r) => r.status === 'pending');
+        const approvedRevs = cfg.reviews.filter((r) => r.status === 'approved');
+
+        const kpiBlog = document.getElementById('kpiBlogCount');
+        const kpiDrafts = document.getElementById('kpiBlogDrafts');
+        const kpiGal = document.getElementById('kpiGalleryCount');
+        const kpiRev = document.getElementById('kpiPendingReviewsCount');
+        const kpiCourses = document.getElementById('kpiCoursesCount');
+        if (kpiBlog) kpiBlog.textContent = `${toFa(published)} مقاله فعال`;
+        if (kpiDrafts) kpiDrafts.textContent = `${toFa(drafts)} پیش‌نویس`;
+        if (kpiGal) kpiGal.textContent = `${toFa(cfg.galleryItems.length)} نمونه کار`;
+        if (kpiRev) kpiRev.textContent = `${toFa(pendingRevs.length)} نظر در انتظار`;
+        if (kpiCourses) kpiCourses.textContent = `${toFa(cfg.academy.courses.length)} دوره فعال`;
+
+        renderBlogTable(cfg.blogPosts);
+        renderGalleryTable(cfg.galleryItems);
+        renderCoursesTable(cfg.academy.courses);
+        renderReviewsSection(pendingRevs, approvedRevs);
+        populateSiteSettingsForm(cfg);
+      }
+
+      function renderBlogTable(posts) {
+        const tbody = document.getElementById('cmsBlogTableBody');
+        const totalLabel = document.getElementById('cmsBlogTableTotalLabel');
+        if (totalLabel) totalLabel.textContent = `مجموع: ${toFa(posts.length)} مقاله`;
+        if (!tbody) return;
+
+        tbody.innerHTML = posts.map((post) => {
+          const isDraft = post.status === 'draft';
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-bold text-[#28161d] max-w-xs truncate">${esc(post.title)}</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded bg-pink-50 text-[#b10e6b] font-bold text-[10px] border border-[#f5c2da]">${esc(post.categoryLabel || post.category)}</span></td>
+              <td class="p-3 text-[#574048]">${esc(post.author)}</td>
+              <td class="p-3 text-[#574048]">${esc(post.readTime || '۵ دقیقه')}</td>
+              <td class="p-3">
+                <span class="px-2 py-0.5 rounded font-bold text-[10px] ${isDraft ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200'}">
+                  ${isDraft ? 'پیش‌نویس' : 'منتشر شده'}
+                </span>
+              </td>
+              <td class="p-3 text-left whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" onclick="editBlogPost('${esc(post.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-pink-50 text-slate-700 hover:text-[#b10e6b] font-bold text-[11px] cursor-pointer">ویرایش</button>
+                  <a href="blog-post.html?slug=${encodeURIComponent(post.slug || '')}" target="_blank" class="p-1 rounded text-slate-500 hover:text-[#d23284]" title="مشاهده">
+                    <span class="material-symbols-outlined text-[17px]">open_in_new</span>
+                  </a>
+                  <button type="button" onclick="deleteBlogPostRow('${esc(post.id)}')" class="p-1 rounded text-slate-400 hover:text-[#ba1a1a] cursor-pointer" title="حذف">
+                    <span class="material-symbols-outlined text-[17px]">delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      window.editBlogPost = function (id) {
+        const cfg = window.SiteConfigStore.get();
+        const post = cfg.blogPosts.find((p) => String(p.id) === String(id));
+        if (!post) return;
+        document.getElementById('editingPostId').value = post.id;
+        document.getElementById('postTitle').value = post.title || '';
+        document.getElementById('postSlug').value = post.slug || '';
+        manualSlugEdited = true;
+        document.getElementById('postCategory').value = post.category || 'homecare';
+        document.getElementById('postAuthor').value = post.author || 'دکتر سوگند احمدی';
+        document.getElementById('postReadTime').value = post.readTime || '۵ دقیقه مطالعه';
+        document.getElementById('postExcerpt').value = post.excerpt || '';
+        document.getElementById('articleBody').value = post.body || '';
+        document.getElementById('metaTitle').value = post.metaTitle || post.title || '';
+        document.getElementById('metaKeywords').value = post.metaKeywords || '';
+        document.getElementById('metaDescription').value = post.metaDescription || '';
+        blogCoverDataUrl = post.coverImage || '';
+        if (blogCoverDataUrl) {
+          document.getElementById('blogCoverPreviewImg').src = blogCoverDataUrl;
+          document.getElementById('blogCoverPlaceholder').classList.add('hidden');
+          document.getElementById('blogCoverPreviewWrap').classList.remove('hidden');
+        }
+        document.getElementById('blogEditorHeading').textContent = `در حال ویرایش مقاله: ${post.title}`;
+        document.getElementById('resetBlogEditorBtn').classList.remove('hidden');
+        document.getElementById('liveArticlePreviewLink').href = `blog-post.html?slug=${encodeURIComponent(post.slug || '')}`;
+        updateWordAndSeoCounters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.resetBlogEditor = function () {
+        document.getElementById('blogPostForm').reset();
+        document.getElementById('editingPostId').value = '';
+        manualSlugEdited = false;
+        blogCoverDataUrl = '';
+        document.getElementById('blogCoverPreviewWrap').classList.add('hidden');
+        document.getElementById('blogCoverPlaceholder').classList.remove('hidden');
+        document.getElementById('blogEditorHeading').textContent = 'فرم نگارش، سئو و انتشار مقاله تخصصی تریکولوژی';
+        document.getElementById('resetBlogEditorBtn').classList.add('hidden');
+        updateWordAndSeoCounters();
+      };
+
+      window.saveBlogArticle = async function (status) {
+        const title = document.getElementById('postTitle').value.trim();
+        const slug = document.getElementById('postSlug').value.trim();
+        const body = document.getElementById('articleBody').value.trim();
+        if (!title || !slug || !body) {
+          toast('لطفاً عنوان، نامک و متن اصلی مقاله را تکمیل کنید.', 'error');
+          return;
+        }
+        const catSelect = document.getElementById('postCategory');
+        const category = catSelect.value;
+        const categoryLabel = catSelect.options[catSelect.selectedIndex]?.text || category;
+        const existingId = document.getElementById('editingPostId').value;
+        const postPayload = {
+          id: existingId || undefined,
+          title,
+          slug,
+          category,
+          categoryLabel,
+          author: document.getElementById('postAuthor').value,
+          readTime: document.getElementById('postReadTime').value.trim() || '۵ دقیقه مطالعه',
+          excerpt: document.getElementById('postExcerpt').value.trim() || body.slice(0, 140),
+          body,
+          coverImage: blogCoverDataUrl,
+          metaTitle: document.getElementById('metaTitle').value.trim() || title,
+          metaKeywords: document.getElementById('metaKeywords').value.trim(),
+          metaDescription: document.getElementById('metaDescription').value.trim(),
+          status
+        };
+
+        if (window.SogandAPI?.isHttpEnvironment() && window.SogandAPI.getStoredToken('admin')) {
+          const apiPayload = {
+            slug,
+            title,
+            category,
+            author: postPayload.author,
+            readTime: postPayload.readTime,
+            excerpt: postPayload.excerpt,
+            bodyMarkdown: body,
+            coverUrl: blogCoverDataUrl || null,
+            metaTitle: postPayload.metaTitle,
+            metaKeywords: postPayload.metaKeywords || null,
+            metaDescription: postPayload.metaDescription || null,
+            status: status === 'draft' ? 'DRAFT' : 'PUBLISHED'
+          };
+          const apiRes = existingId && existingId.length > 15
+            ? await window.SogandAPI.request(`/api/v1/cms/blog/${encodeURIComponent(existingId)}`, { method: 'PUT', body: apiPayload, authMode: 'admin' })
+            : await window.SogandAPI.request('/api/v1/cms/blog', { method: 'POST', body: apiPayload, authMode: 'admin' });
+          if (apiRes?.ok && apiRes.data?.id) postPayload.id = apiRes.data.id;
+        }
+
+        window.SiteConfigStore.upsertBlogPost(postPayload);
+
+        renderAllCmsViews();
+        toast(status === 'draft' ? 'پیش‌نویس مقاله با موفقیت ذخیره شد.' : `مقاله «${title}» با موفقیت در وبلاگ منتشر شد ✨`, 'success');
+        if (!existingId) window.resetBlogEditor();
+      };
+
+      window.deleteBlogPostRow = async function (id) {
+        const ok = await window.showConfirmModal({
+          title: 'حذف مقاله از مجله',
+          message: 'آیا مطمئن هستید که می‌خواهید این مقاله را حذف کنید؟',
+          confirmText: 'بله، حذف شود',
+          variant: 'danger'
+        });
+        if (!ok) return;
+        if (window.SogandAPI?.isHttpEnvironment() && window.SogandAPI.getStoredToken('admin')) {
+          await window.SogandAPI.request(`/api/v1/cms/blog/${encodeURIComponent(id)}`, { method: 'DELETE', authMode: 'admin' });
+        }
+        window.SiteConfigStore.deleteBlogPost(id);
+        renderAllCmsViews();
+        toast('مقاله با موفقیت حذف شد.', 'info');
+      };
+
+      // Gallery CRUD
+      function renderGalleryTable(items) {
+        const tbody = document.getElementById('cmsGalleryTableBody');
+        const badge = document.getElementById('cmsGalleryLiveBadge');
+        if (badge) badge.textContent = `${toFa(items.length)} پرونده فعال`;
+        if (!tbody) return;
+
+        tbody.innerHTML = items.map((item) => {
+          const hasRealImg = Boolean(item.beforeImage || item.afterImage);
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-bold text-[#28161d] max-w-xs truncate">${esc(item.title)}</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded bg-pink-50 text-[#b10e6b] font-bold text-[10px]">${esc(item.badge || item.category)}</span></td>
+              <td class="p-3 text-[#574048]">${esc(item.artist)}</td>
+              <td class="p-3 text-[#574048]">${esc(item.duration)}</td>
+              <td class="p-3">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${hasRealImg ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
+                  ${hasRealImg ? 'تصویر آپلودشده' : 'کارت گرافیکی'}
+                </span>
+              </td>
+              <td class="p-3 text-left whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" onclick="editGalleryItem('${esc(String(item.id))}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-pink-50 text-slate-700 hover:text-[#b10e6b] font-bold text-[11px] cursor-pointer">ویرایش</button>
+                  <button type="button" onclick="deleteGalleryItemRow('${esc(String(item.id))}')" class="p-1 rounded text-slate-400 hover:text-[#ba1a1a] cursor-pointer" title="حذف">
+                    <span class="material-symbols-outlined text-[17px]">delete</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      window.editGalleryItem = function (id) {
+        const cfg = window.SiteConfigStore.get();
+        const item = cfg.galleryItems.find((g) => String(g.id) === String(id));
+        if (!item) return;
+        document.getElementById('editingGalleryId').value = item.id;
+        document.getElementById('galTitle').value = item.title || '';
+        document.getElementById('galCategory').value = item.category || 'collagen';
+        document.getElementById('galArtist').value = item.artist || 'سوگند احمدی';
+        document.getElementById('galProduct').value = item.product || '';
+        document.getElementById('galDuration').value = item.duration || '';
+        document.getElementById('galWarranty').value = item.warranty || '';
+        document.getElementById('galBeforeLabel').value = item.beforeLabel || '';
+        document.getElementById('galAfterLabel').value = item.afterLabel || '';
+        document.getElementById('galNotes').value = item.notes || '';
+        galBeforeDataUrl = item.beforeImage || '';
+        galAfterDataUrl = item.afterImage || '';
+        if (galBeforeDataUrl) {
+          document.getElementById('galBeforePreviewImg').src = galBeforeDataUrl;
+          document.getElementById('galBeforePlaceholder').classList.add('hidden');
+          document.getElementById('galBeforePreviewWrap').classList.remove('hidden');
+        }
+        if (galAfterDataUrl) {
+          document.getElementById('galAfterPreviewImg').src = galAfterDataUrl;
+          document.getElementById('galAfterPlaceholder').classList.add('hidden');
+          document.getElementById('galAfterPreviewWrap').classList.remove('hidden');
+        }
+        document.getElementById('galleryFormHeading').textContent = `ویرایش نمونه‌کار: ${item.title}`;
+        document.getElementById('resetGalleryEditorBtn').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.resetGalleryEditor = function () {
+        document.getElementById('galleryItemForm').reset();
+        document.getElementById('editingGalleryId').value = '';
+        galBeforeDataUrl = '';
+        galAfterDataUrl = '';
+        document.getElementById('galBeforePreviewWrap').classList.add('hidden');
+        document.getElementById('galBeforePlaceholder').classList.remove('hidden');
+        document.getElementById('galAfterPreviewWrap').classList.add('hidden');
+        document.getElementById('galAfterPlaceholder').classList.remove('hidden');
+        document.getElementById('galleryFormHeading').textContent = 'افزودن یا ویرایش نمونه‌کار قبل و بعد در گالری (`gallery.html`)';
+        document.getElementById('resetGalleryEditorBtn').classList.add('hidden');
+      };
+
+      window.deleteGalleryItemRow = async function (id) {
+        const ok = await window.showConfirmModal({
+          title: 'حذف نمونه‌کار از گالری',
+          message: 'آیا این نمونه‌کار از گالری عمومی سایت حذف شود؟',
+          confirmText: 'بله، حذف شود',
+          variant: 'danger'
+        });
+        if (!ok) return;
+        if (window.SogandAPI?.isHttpEnvironment() && window.SogandAPI.getStoredToken('admin')) {
+          await window.SogandAPI.request(`/api/v1/cms/gallery/${encodeURIComponent(id)}`, { method: 'DELETE', authMode: 'admin' });
+        }
+        window.SiteConfigStore.deleteGalleryItem(id);
+        renderAllCmsViews();
+        toast('نمونه‌کار از گالری حذف شد.', 'info');
+      };
+
+      // Courses CRUD
+      function renderCoursesTable(courses) {
+        const tbody = document.getElementById('cmsCoursesTableBody');
+        if (!tbody) return;
+        tbody.innerHTML = courses.map((c) => {
+          const isWarning = c.status.includes('آستانه') || c.status.includes('تکمیل');
+          return `
+            <tr class="hover:bg-slate-50">
+              <td class="p-3 font-bold text-[#28161d] max-w-xs">${esc(c.title)}</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded bg-pink-50 text-[#b10e6b] font-bold text-[10px] border border-[#f5c2da]">${esc(c.badge)}</span></td>
+              <td class="p-3 text-[#574048]">${esc(c.instructor)}</td>
+              <td class="p-3 font-mono font-bold text-slate-800">${esc(c.priceText)}</td>
+              <td class="p-3 font-mono text-slate-700 font-bold">${esc(c.capacityText || 'نامحدود')}</td>
+              <td class="p-3"><span class="px-2 py-0.5 rounded font-bold text-[10px] ${isWarning ? 'bg-amber-50 text-amber-800' : 'bg-emerald-50 text-emerald-800'}">${esc(c.status)}</span></td>
+              <td class="p-3 text-left whitespace-nowrap">
+                <button type="button" onclick="openCourseModal('${esc(c.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-pink-50 text-slate-700 hover:text-[#b10e6b] font-bold text-[11px] cursor-pointer">ویرایش</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      window.openCourseModal = function (courseId) {
+        const c = window.SiteConfigStore.get().academy.courses.find((item) => item.id === courseId);
+        if (!c) return;
+        document.getElementById('editCourseId').value = c.id;
+        document.getElementById('editCourseTitle').value = c.title;
+        document.getElementById('editCourseInstructor').value = c.instructor;
+        document.getElementById('editCourseBadge').value = c.badge;
+        document.getElementById('editCoursePrice').value = c.priceText;
+        document.getElementById('editCourseCapacity').value = c.capacityText || 'نامحدود';
+        document.getElementById('editCourseStatus').value = c.status || 'ثبت‌نام باز است';
+        document.getElementById('editCourseModal').classList.remove('hidden');
+      };
+
+      window.closeCourseModal = function () {
+        document.getElementById('editCourseModal').classList.add('hidden');
+      };
+
+      // Reviews Queue & Approved List
+      function renderReviewsSection(pending, approved) {
+        const badge = document.getElementById('pendingReviewsBadge');
+        const approvedBadge = document.getElementById('approvedReviewsBadge');
+        const pendingBox = document.getElementById('pendingReviewsContainer');
+        const approvedBox = document.getElementById('approvedReviewsContainer');
+        if (badge) badge.textContent = `${toFa(pending.length)} نظر در انتظار تایید`;
+        if (approvedBadge) approvedBadge.textContent = `${toFa(approved.length)} نظر منتشرشده`;
+
+        if (pendingBox) {
+          if (pending.length === 0) {
+            pendingBox.innerHTML = '<div class="p-6 text-center rounded-xl bg-slate-50 border border-slate-200 text-xs text-[#574048]">همه دیدگاه‌های جدید بررسی شده‌اند ✨</div>';
+          } else {
+            pendingBox.innerHTML = pending.map((r) => `
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="font-bold text-[#28161d]">${esc(r.name)} (${esc(r.tag || 'کلاینت')})</span>
+                    <span class="text-amber-500">${'★'.repeat(r.rating || 5)}</span>
+                  </div>
+                  <span class="text-slate-500">${esc(r.date)}</span>
+                </div>
+                <p class="text-xs text-[#574048] leading-relaxed">${esc(r.text)}</p>
+                <div class="flex items-center justify-end gap-2 pt-2 border-t border-slate-200">
+                  <button type="button" onclick="approveReview('${esc(r.id)}')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-[11px] hover:bg-emerald-700 cursor-pointer">تایید و انتشار در سایت</button>
+                  <button type="button" onclick="rejectReview('${esc(r.id)}')" class="px-3.5 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 font-bold text-[11px] hover:bg-rose-50 hover:text-[#ba1a1a] cursor-pointer">رد دیدگاه</button>
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+
+        if (approvedBox) {
+          approvedBox.innerHTML = approved.map((r) => `
+            <div class="p-3.5 rounded-xl bg-emerald-50/40 border border-emerald-200 space-y-1.5 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-[#28161d]">${esc(r.name)}</span>
+                <span class="text-amber-500">${'★'.repeat(r.rating || 5)}</span>
+              </div>
+              <p class="text-[#574048] leading-relaxed">${esc(r.text)}</p>
+            </div>
+          `).join('');
+        }
+      }
+
+      window.approveReview = async function (id) {
+        if (window.SogandAPI?.isHttpEnvironment() && window.SogandAPI.getStoredToken('admin')) {
+          await window.SogandAPI.request(`/api/v1/cms/reviews/${encodeURIComponent(id)}/moderate`, {
+            method: 'PATCH',
+            body: { status: 'APPROVED' },
+            authMode: 'admin'
+          });
+        }
+        window.SiteConfigStore.updateReviewStatus(id, 'approved');
+        renderAllCmsViews();
+        toast('دیدگاه تایید شد و در سایت عمومی منتشر گردید ✨', 'success');
+      };
+
+      window.rejectReview = async function (id) {
+        const ok = await window.showConfirmModal({
+          title: 'رد و بایگانی دیدگاه',
+          message: 'آیا این دیدگاه رد و از صف انتشار حذف شود؟',
+          confirmText: 'بله، رد شود',
+          variant: 'danger'
+        });
+        if (!ok) return;
+        if (window.SogandAPI?.isHttpEnvironment() && window.SogandAPI.getStoredToken('admin')) {
+          await window.SogandAPI.request(`/api/v1/cms/reviews/${encodeURIComponent(id)}/moderate`, {
+            method: 'PATCH',
+            body: { status: 'REJECTED' },
+            authMode: 'admin'
+          });
+        }
+        window.SiteConfigStore.updateReviewStatus(id, 'rejected');
+        renderAllCmsViews();
+        toast('دیدگاه با موفقیت رد شد.', 'info');
+      };
+
+      // Populate Tab 5 Master Settings + Tab 4 Synced Banner
+      function populateSiteSettingsForm(cfg) {
+        document.getElementById('tab4AnnouncementEnabled').checked = Boolean(cfg.brand.announcementEnabled);
+        document.getElementById('tab4AnnouncementText').value = cfg.brand.announcementText || '';
+        document.getElementById('tab4AnnouncementLink').value = cfg.brand.announcementLink || '';
+
+        document.getElementById('cfg_announcementEnabled').checked = Boolean(cfg.brand.announcementEnabled);
+        document.getElementById('cfg_announcementText').value = cfg.brand.announcementText || '';
+        document.getElementById('cfg_announcementLink').value = cfg.brand.announcementLink || '';
+        document.getElementById('cfg_siteName').value = cfg.brand.siteName || '';
+        document.getElementById('cfg_siteSubtitle').value = cfg.brand.siteSubtitle || '';
+        document.getElementById('cfg_certificateBadge').value = cfg.brand.certificateBadge || '';
+        document.getElementById('cfg_copyrightText').value = cfg.brand.copyrightText || '';
+        document.getElementById('cfg_primaryFooterBranchId').value = cfg.primaryFooterBranchId || 'fereshteh';
+
+        // Branches
+        const branchesBox = document.getElementById('cfg_branchesEditorContainer');
+        if (branchesBox) {
+          branchesBox.innerHTML = cfg.branches.map((b, idx) => `
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3" data-branch-idx="${idx}">
+              <div class="font-extrabold text-[#b10e6b] text-xs">${esc(b.badge)}</div>
+              <div class="space-y-1">
+                <label class="font-bold block">نام شعبه</label>
+                <input type="text" class="branch-title w-full h-9 px-3 rounded-lg border border-slate-300 bg-white" value="${esc(b.title)}" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold block">برچسب شعبه</label>
+                <input type="text" class="branch-badge w-full h-9 px-3 rounded-lg border border-slate-300 bg-white" value="${esc(b.badge)}" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold block">آدرس کامل</label>
+                <textarea rows="2" class="branch-address w-full p-2.5 rounded-lg border border-slate-300 bg-white">${esc(b.address)}</textarea>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="font-bold block mb-1">تلفن اول</label>
+                  <input type="text" dir="ltr" class="branch-phone1 w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white font-mono text-left" value="${esc(b.phonePrimary)}" />
+                </div>
+                <div>
+                  <label class="font-bold block mb-1">تلفن دوم / موبایل</label>
+                  <input type="text" dir="ltr" class="branch-phone2 w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white font-mono text-left" value="${esc(b.phoneSecondary)}" />
+                </div>
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold block">ساعات کاری</label>
+                <input type="text" class="branch-hours w-full h-9 px-3 rounded-lg border border-slate-300 bg-white" value="${esc(b.workingHours)}" />
+              </div>
+              <div class="space-y-1">
+                <label class="font-bold block">امکانات شعبه (هر خط یک مورد)</label>
+                <textarea rows="3" class="branch-amenities w-full p-2.5 rounded-lg border border-slate-300 bg-white">${esc((b.amenities || []).join('\n'))}</textarea>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        // Home
+        document.getElementById('cfg_home_heroBadge').value = cfg.home.heroBadge || '';
+        document.getElementById('cfg_home_heroTitle').value = cfg.home.heroTitle || '';
+        document.getElementById('cfg_home_heroSubtitle').value = cfg.home.heroSubtitle || '';
+        document.getElementById('cfg_home_heroCtaPrimary').value = cfg.home.heroCtaPrimary || '';
+        document.getElementById('cfg_home_heroCtaSecondary').value = cfg.home.heroCtaSecondary || '';
+        document.getElementById('cfg_home_academyTitle').value = cfg.home.academyTitle || '';
+        document.getElementById('cfg_home_academyBadge').value = cfg.home.academyBadge || '';
+        document.getElementById('cfg_home_academySubtitle').value = cfg.home.academySubtitle || '';
+        document.getElementById('cfg_home_vipClubTitle').value = cfg.home.vipClubTitle || '';
+        document.getElementById('cfg_home_vipWelcomeBonusText').value = cfg.home.vipWelcomeBonusText || '';
+        document.getElementById('cfg_home_vipClubSubtitle').value = cfg.home.vipClubSubtitle || '';
+
+        const kpiContainer = document.getElementById('cfg_homeKpisContainer');
+        if (kpiContainer) {
+          kpiContainer.innerHTML = (cfg.home.kpis || []).map((k, idx) => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2" data-home-kpi="${idx}">
+              <input type="text" class="hkpi-val w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white font-bold" value="${esc(k.value)}" placeholder="مقدار" />
+              <input type="text" class="hkpi-label w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white" value="${esc(k.label)}" placeholder="توضیح" />
+            </div>
+          `).join('');
+        }
+
+        // Policies
+        document.getElementById('cfg_policies_warrantyTitle').value = cfg.policies.warrantyTitle || '';
+        document.getElementById('cfg_policies_loyaltyPointValueToman').value = cfg.policies.loyaltyPointValueToman || 10000;
+        document.getElementById('cfg_policies_loyaltySignupBonus').value = cfg.policies.loyaltySignupBonus || 500;
+        document.getElementById('cfg_policies_bookingCancelPolicy').value = cfg.policies.bookingCancelPolicy || '';
+
+        const warrantyBox = document.getElementById('cfg_warrantyItemsContainer');
+        if (warrantyBox) {
+          warrantyBox.innerHTML = (cfg.policies.warrantyItems || []).map((w, idx) => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2" data-warranty-idx="${idx}">
+              <input type="text" class="war-title w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white font-bold" value="${esc(w.title)}" />
+              <textarea rows="2" class="war-desc w-full p-2 rounded-lg border border-slate-300 bg-white">${esc(w.desc)}</textarea>
+            </div>
+          `).join('');
+        }
+
+        // FAQs
+        renderFaqsEditor(cfg.faqs);
+
+        // Bridal & Careers
+        document.getElementById('cfg_bridal_heroTitle').value = cfg.bridal.heroTitle || '';
+        document.getElementById('cfg_bridal_heroBadge').value = cfg.bridal.heroBadge || '';
+        const bridalBox = document.getElementById('cfg_bridalPackagesContainer');
+        if (bridalBox) {
+          bridalBox.innerHTML = (cfg.bridal.packages || []).map((pkg, idx) => `
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2" data-bridal-idx="${idx}">
+              <span class="font-bold text-[#b10e6b] block">${esc(pkg.badge)}</span>
+              <input type="text" class="bridal-title w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white font-bold" value="${esc(pkg.title)}" placeholder="عنوان پکیج" />
+              <input type="text" class="bridal-price w-full h-9 px-2.5 rounded-lg border border-slate-300 bg-white font-mono" value="${esc(pkg.price)}" placeholder="قیمت (تومان)" />
+              <textarea rows="2" class="bridal-desc w-full p-2 rounded-lg border border-slate-300 bg-white" placeholder="توضیح پکیج">${esc(pkg.desc)}</textarea>
+            </div>
+          `).join('');
+        }
+
+        document.getElementById('cfg_careers_modelBenefits').value = (cfg.careers.modelBenefits || []).join('\n');
+        document.getElementById('cfg_careers_careerBenefits').value = (cfg.careers.careerBenefits || []).join('\n');
+      }
+
+      function renderFaqsEditor(faqs) {
+        const container = document.getElementById('cfg_faqsListContainer');
+        if (!container) return;
+        const sectionNames = {
+          serviceDetail: 'سوالات صفحه جزئیات خدمت (service-detail.html)',
+          shopHomecare: 'سوالات فروشگاه هوم‌کر (shop-homecare.html)',
+          blogPost: 'سوالات مقاله مجله (blog-post.html)'
+        };
+        let html = '';
+        Object.keys(sectionNames).forEach((secKey) => {
+          const list = faqs[secKey] || [];
+          html += `<div class="space-y-2"><h4 class="font-bold text-[#b10e6b] text-xs">${sectionNames[secKey]} (${toFa(list.length)})</h4>`;
+          html += list.map((f, idx) => `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-3">
+              <div class="space-y-1 flex-1">
+                <div class="font-bold text-[#28161d]">${esc(f.q)}</div>
+                <div class="text-[#574048] leading-relaxed">${esc(f.a)}</div>
+              </div>
+              <button type="button" onclick="deleteFaqEntry('${secKey}', ${idx})" class="p-1.5 rounded-lg text-slate-400 hover:text-[#ba1a1a] hover:bg-rose-50 cursor-pointer shrink-0" title="حذف سوال">
+                <span class="material-symbols-outlined text-[17px]">delete</span>
+              </button>
+            </div>
+          `).join('');
+          html += '</div>';
+        });
+        container.innerHTML = html;
+      }
+
+      window.addFaqEntry = function () {
+        const sec = document.getElementById('newFaqSection').value;
+        const q = document.getElementById('newFaqQ').value.trim();
+        const a = document.getElementById('newFaqA').value.trim();
+        if (!q || !a) {
+          toast('لطفاً هر دو فیلد سوال و پاسخ را پر کنید.', 'error');
+          return;
+        }
+        const cfg = window.SiteConfigStore.get();
+        cfg.faqs[sec] = cfg.faqs[sec] || [];
+        cfg.faqs[sec].push({ q, a });
+        window.SiteConfigStore.save({ faqs: cfg.faqs });
+        document.getElementById('newFaqQ').value = '';
+        document.getElementById('newFaqA').value = '';
+        renderFaqsEditor(cfg.faqs);
+        toast('پرسش متداول جدید با موفقیت اضافه شد ✨', 'success');
+      };
+
+      window.deleteFaqEntry = function (sec, idx) {
+        const cfg = window.SiteConfigStore.get();
+        cfg.faqs[sec].splice(idx, 1);
+        window.SiteConfigStore.save({ faqs: cfg.faqs });
+        renderFaqsEditor(cfg.faqs);
+        toast('پرسش متداول حذف شد.', 'info');
+      };
+
+      window.saveAllSiteSettings = function () {
+        const cfg = window.SiteConfigStore.get();
+
+        cfg.brand.announcementEnabled = document.getElementById('cfg_announcementEnabled').checked;
+        cfg.brand.announcementText = document.getElementById('cfg_announcementText').value.trim();
+        cfg.brand.announcementLink = document.getElementById('cfg_announcementLink').value.trim() || 'booking.html';
+        cfg.brand.siteName = document.getElementById('cfg_siteName').value.trim();
+        cfg.brand.siteSubtitle = document.getElementById('cfg_siteSubtitle').value.trim();
+        cfg.brand.certificateBadge = document.getElementById('cfg_certificateBadge').value.trim();
+        cfg.brand.copyrightText = document.getElementById('cfg_copyrightText').value.trim();
+        cfg.primaryFooterBranchId = document.getElementById('cfg_primaryFooterBranchId').value;
+
+        // Branches
+        document.querySelectorAll('#cfg_branchesEditorContainer [data-branch-idx]').forEach((box) => {
+          const i = Number(box.getAttribute('data-branch-idx'));
+          if (!cfg.branches[i]) return;
+          cfg.branches[i].title = box.querySelector('.branch-title').value.trim();
+          cfg.branches[i].badge = box.querySelector('.branch-badge').value.trim();
+          cfg.branches[i].address = box.querySelector('.branch-address').value.trim();
+          cfg.branches[i].phonePrimary = box.querySelector('.branch-phone1').value.trim();
+          cfg.branches[i].phoneSecondary = box.querySelector('.branch-phone2').value.trim();
+          cfg.branches[i].workingHours = box.querySelector('.branch-hours').value.trim();
+          cfg.branches[i].amenities = box.querySelector('.branch-amenities').value.split('\n').map((s) => s.trim()).filter(Boolean);
+        });
+
+        // Home
+        cfg.home.heroBadge = document.getElementById('cfg_home_heroBadge').value.trim();
+        cfg.home.heroTitle = document.getElementById('cfg_home_heroTitle').value.trim();
+        cfg.home.heroSubtitle = document.getElementById('cfg_home_heroSubtitle').value.trim();
+        cfg.home.heroCtaPrimary = document.getElementById('cfg_home_heroCtaPrimary').value.trim();
+        cfg.home.heroCtaSecondary = document.getElementById('cfg_home_heroCtaSecondary').value.trim();
+        cfg.home.academyTitle = document.getElementById('cfg_home_academyTitle').value.trim();
+        cfg.home.academyBadge = document.getElementById('cfg_home_academyBadge').value.trim();
+        cfg.home.academySubtitle = document.getElementById('cfg_home_academySubtitle').value.trim();
+        cfg.home.vipClubTitle = document.getElementById('cfg_home_vipClubTitle').value.trim();
+        cfg.home.vipWelcomeBonusText = document.getElementById('cfg_home_vipWelcomeBonusText').value.trim();
+        cfg.home.vipClubSubtitle = document.getElementById('cfg_home_vipClubSubtitle').value.trim();
+
+        document.querySelectorAll('#cfg_homeKpisContainer [data-home-kpi]').forEach((box) => {
+          const i = Number(box.getAttribute('data-home-kpi'));
+          if (cfg.home.kpis[i]) {
+            cfg.home.kpis[i].value = box.querySelector('.hkpi-val').value.trim();
+            cfg.home.kpis[i].label = box.querySelector('.hkpi-label').value.trim();
+          }
+        });
+
+        // Policies
+        cfg.policies.warrantyTitle = document.getElementById('cfg_policies_warrantyTitle').value.trim();
+        cfg.policies.loyaltyPointValueToman = parseInt(document.getElementById('cfg_policies_loyaltyPointValueToman').value, 10) || 10000;
+        cfg.policies.loyaltySignupBonus = parseInt(document.getElementById('cfg_policies_loyaltySignupBonus').value, 10) || 500;
+        cfg.policies.bookingCancelPolicy = document.getElementById('cfg_policies_bookingCancelPolicy').value.trim();
+
+        document.querySelectorAll('#cfg_warrantyItemsContainer [data-warranty-idx]').forEach((box) => {
+          const i = Number(box.getAttribute('data-warranty-idx'));
+          if (cfg.policies.warrantyItems[i]) {
+            cfg.policies.warrantyItems[i].title = box.querySelector('.war-title').value.trim();
+            cfg.policies.warrantyItems[i].desc = box.querySelector('.war-desc').value.trim();
+          }
+        });
+
+        // Bridal & Careers
+        cfg.bridal.heroTitle = document.getElementById('cfg_bridal_heroTitle').value.trim();
+        cfg.bridal.heroBadge = document.getElementById('cfg_bridal_heroBadge').value.trim();
+        document.querySelectorAll('#cfg_bridalPackagesContainer [data-bridal-idx]').forEach((box) => {
+          const i = Number(box.getAttribute('data-bridal-idx'));
+          if (cfg.bridal.packages[i]) {
+            cfg.bridal.packages[i].title = box.querySelector('.bridal-title').value.trim();
+            cfg.bridal.packages[i].price = box.querySelector('.bridal-price').value.trim();
+            cfg.bridal.packages[i].priceNum = window.Security?.parsePriceNumber(cfg.bridal.packages[i].price) || cfg.bridal.packages[i].priceNum;
+            cfg.bridal.packages[i].desc = box.querySelector('.bridal-desc').value.trim();
+          }
+        });
+
+        cfg.careers.modelBenefits = document.getElementById('cfg_careers_modelBenefits').value.split('\n').map((s) => s.trim()).filter(Boolean);
+        cfg.careers.careerBenefits = document.getElementById('cfg_careers_careerBenefits').value.split('\n').map((s) => s.trim()).filter(Boolean);
+
+        window.SiteConfigStore.save(cfg);
+        populateSiteSettingsForm(window.SiteConfigStore.get());
+        toast('تمام تنظیمات متنی، شعب، فوتر و قوانین در کل وب‌سایت ذخیره و اعمال شد ✨', 'success');
+      };
+
+      window.exportConfigJson = function () {
+        const json = window.SiteConfigStore.exportJson();
+        const blob = new Blob([json], { type: 'application/json;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'sogand-site-config.json';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        toast('فایل تنظیمات JSON با موفقیت دانلود شد.', 'info');
+      };
+
+      window.handleResetSiteConfig = async function () {
+        const ok = await window.showConfirmModal({
+          title: 'بازگردانی به تنظیمات پیش‌فرض',
+          message: 'آیا مطمئن هستید که تمام متون، شعب و محتوای سفارشی به حالت پیش‌فرض اولیه بازگردد؟',
+          confirmText: 'بله، بازگردانی شود',
+          variant: 'danger'
+        });
+        if (!ok) return;
+        window.SiteConfigStore.reset();
+        renderAllCmsViews();
+        toast('کلیه تنظیمات سایت به حالت استاندارد پیش‌فرض بازگردانی شد.', 'info');
+      };
+
+      document.addEventListener('DOMContentLoaded', () => {
+        bindDropzone({
+          dropzoneId: 'blogCoverDropzone',
+          inputId: 'blogCoverInput',
+          placeholderId: 'blogCoverPlaceholder',
+          wrapId: 'blogCoverPreviewWrap',
+          imgId: 'blogCoverPreviewImg',
+          fileNameId: 'blogCoverFileName',
+          removeBtnId: 'removeBlogCoverBtn',
+          onLoad: (url) => { blogCoverDataUrl = url; },
+          onClear: () => { blogCoverDataUrl = ''; }
+        });
+
+        bindDropzone({
+          dropzoneId: 'galBeforeDropzone',
+          inputId: 'galleryBeforeInput',
+          placeholderId: 'galBeforePlaceholder',
+          wrapId: 'galBeforePreviewWrap',
+          imgId: 'galBeforePreviewImg',
+          removeBtnId: 'removeGalBeforeBtn',
+          onLoad: (url) => { galBeforeDataUrl = url; },
+          onClear: () => { galBeforeDataUrl = ''; }
+        });
+
+        bindDropzone({
+          dropzoneId: 'galAfterDropzone',
+          inputId: 'galleryAfterInput',
+          placeholderId: 'galAfterPlaceholder',
+          wrapId: 'galAfterPreviewWrap',
+          imgId: 'galAfterPreviewImg',
+          removeBtnId: 'removeGalAfterBtn',
+          onLoad: (url) => { galAfterDataUrl = url; },
+          onClear: () => { galAfterDataUrl = ''; }
+        });
+
+        document.getElementById('postTitle')?.addEventListener('input', (e) => {
+          if (!manualSlugEdited) {
+            const cleaned = e.target.value.trim().toLowerCase().replace(/[^a-z0-9\s-]/g, '').replace(/\s+/g, '-');
+            document.getElementById('postSlug').value = cleaned || 'post-' + Date.now();
+          }
+          if (!document.getElementById('metaTitle').value) {
+            document.getElementById('metaTitle').value = e.target.value;
+          }
+          updateWordAndSeoCounters();
+        });
+        document.getElementById('postSlug')?.addEventListener('input', () => {
+          manualSlugEdited = true;
+          updateWordAndSeoCounters();
+        });
+        ['articleBody', 'metaTitle', 'metaDescription'].forEach((id) => {
+          document.getElementById(id)?.addEventListener('input', updateWordAndSeoCounters);
+        });
+
+        document.getElementById('blogPostForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          window.saveBlogArticle('published');
+        });
+
+        document.getElementById('galleryItemForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const title = document.getElementById('galTitle').value.trim();
+          if (!title) {
+            toast('لطفاً عنوان نمونه‌کار را وارد کنید.', 'error');
+            return;
+          }
+          const catEl = document.getElementById('galCategory');
+          const catLabel = catEl.options[catEl.selectedIndex]?.text || catEl.value;
+          const editId = document.getElementById('editingGalleryId').value;
+          const galItem = {
+            id: editId ? (isNaN(Number(editId)) ? editId : Number(editId)) : undefined,
+            title,
+            category: catEl.value,
+            badge: catLabel,
+            artist: document.getElementById('galArtist').value,
+            product: document.getElementById('galProduct').value.trim() || 'نانوکلاژن و پلکس ارگانیک',
+            duration: document.getElementById('galDuration').value.trim() || '۳ ساعت',
+            warranty: document.getElementById('galWarranty').value.trim() || '۱۲ ماه گارانتی کتبی',
+            beforeLabel: document.getElementById('galBeforeLabel').value.trim() || 'قبل از تراپی',
+            beforeSub: 'اسکن بدون فیلتر',
+            beforeIcon: 'broken_image',
+            afterLabel: document.getElementById('galAfterLabel').value.trim() || 'بعد از احیا',
+            afterSub: 'شاین ابریشمی',
+            afterIcon: 'auto_awesome',
+            beforeImage: galBeforeDataUrl,
+            afterImage: galAfterDataUrl,
+            damage: document.getElementById('galBeforeLabel').value.trim() || 'تخلخل و آسیب تار مو',
+            notes: document.getElementById('galNotes').value.trim() || 'تحت پروتکل تخصصی تریکولوژی سوگند اجرا گردید.'
+          };
+
+          if (window.SogandAPI?.isHttpEnvironment() && window.SogandAPI.getStoredToken('admin')) {
+            const apiBody = {
+              title: galItem.title,
+              category: galItem.category,
+              durationLabel: galItem.duration,
+              masterName: galItem.artist,
+              beforeLabel: galItem.beforeLabel,
+              beforeDesc: galItem.beforeSub,
+              afterLabel: galItem.afterLabel,
+              afterDesc: galItem.afterSub,
+              beforeImageUrl: galBeforeDataUrl || null,
+              afterImageUrl: galAfterDataUrl || null,
+              damageLevel: galItem.damage,
+              materialUsed: galItem.product,
+              warranty: galItem.warranty,
+              technicalNotes: galItem.notes
+            };
+            const r = editId && editId.length > 15
+              ? await window.SogandAPI.request(`/api/v1/cms/gallery/${encodeURIComponent(editId)}`, { method: 'PUT', body: apiBody, authMode: 'admin' })
+              : await window.SogandAPI.request('/api/v1/cms/gallery', { method: 'POST', body: apiBody, authMode: 'admin' });
+            if (r?.ok && r.data?.id) galItem.id = r.data.id;
+          }
+
+          window.SiteConfigStore.upsertGalleryItem(galItem);
+
+          renderAllCmsViews();
+          window.resetGalleryEditor();
+          toast('نمونه‌کار با موفقیت در آلبوم گالری ثبت و منتشر شد ✨', 'success');
+        });
+
+        document.getElementById('editCourseForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const id = document.getElementById('editCourseId').value;
+          const courseUpdates = {
+            title: document.getElementById('editCourseTitle').value.trim(),
+            instructor: document.getElementById('editCourseInstructor').value.trim(),
+            badge: document.getElementById('editCourseBadge').value.trim(),
+            priceText: document.getElementById('editCoursePrice').value.trim(),
+            capacityText: document.getElementById('editCourseCapacity').value.trim(),
+            status: document.getElementById('editCourseStatus').value
+          };
+          if (window.SogandAPI?.isHttpEnvironment() && window.SogandAPI.getStoredToken('admin')) {
+            await window.SogandAPI.request(`/api/v1/academy/courses/${encodeURIComponent(id)}`, {
+              method: 'PATCH',
+              body: {
+                title: courseUpdates.title,
+                instructor: courseUpdates.instructor,
+                price: window.Security?.parsePriceNumber ? window.Security.parsePriceNumber(courseUpdates.priceText) : undefined
+              },
+              authMode: 'admin'
+            });
+          }
+          window.SiteConfigStore.updateCourse(id, courseUpdates);
+          window.closeCourseModal();
+          renderAllCmsViews();
+          toast('مشخصات دوره به‌روزرسانی و در سایت عمومی اعمال شد ✨', 'success');
+        });
+
+        document.getElementById('tab4BannerForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const cfg = window.SiteConfigStore.get();
+          cfg.brand.announcementEnabled = document.getElementById('tab4AnnouncementEnabled').checked;
+          cfg.brand.announcementText = document.getElementById('tab4AnnouncementText').value.trim();
+          cfg.brand.announcementLink = document.getElementById('tab4AnnouncementLink').value.trim() || 'booking.html';
+          window.SiteConfigStore.save({ brand: cfg.brand });
+          populateSiteSettingsForm(window.SiteConfigStore.get());
+          toast('تنظیمات نوار اعلان بالای سایت ذخیره شد ✨', 'success');
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') window.closeCourseModal();
+        });
+
+        // Wait until ES module globals are ready + fetch all reviews + live Gateway/SMS status
+        async function loadGatewayAndSmsStatus() {
+          if (!window.SogandAPI?.isHttpEnvironment() || !window.SogandAPI.getStoredToken('admin')) return;
+          const [smsRes, payRes] = await Promise.all([
+            window.SogandAPI.getAdminSmsStatus(),
+            window.SogandAPI.getAdminPaymentsStatus()
+          ]);
+
+          if (payRes?.ok && payRes.data) {
+            const p = payRes.data;
+            const gwNameEl = document.getElementById('gwProviderName');
+            const gwBadgeEl = document.getElementById('gwModeBadge');
+            const gwCountEl = document.getElementById('gwVerifiedCount');
+            if (gwNameEl) gwNameEl.textContent = p.provider || 'MOCK';
+            if (gwBadgeEl) {
+              gwBadgeEl.textContent = p.provider === 'MOCK' ? 'شبیه‌ساز تست' : p.sandbox ? 'حالت سندباکس (Sandbox)' : 'درگاه بانکی زنده (Live)';
+              gwBadgeEl.className = p.provider !== 'MOCK' && !p.sandbox
+                ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800'
+                : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800';
+            }
+            if (gwCountEl) {
+              gwCountEl.textContent = (window.Security?.toPersianDigits(p.verifiedCount ?? 0) ?? String(p.verifiedCount ?? 0)) + ' تراکنش تاییدشده';
+            }
+          }
+
+          if (smsRes?.ok && smsRes.data) {
+            const s = smsRes.data;
+            const provEl = document.getElementById('smsProviderName');
+            const badgeEl = document.getElementById('smsConfigBadge');
+            if (provEl) provEl.textContent = s.provider || 'CONSOLE';
+            if (badgeEl) {
+              badgeEl.textContent = s.configured ? (s.provider === 'CONSOLE' ? 'شبیه‌ساز توسعه' : 'پیکربندی کامل') : 'نیاز به تنظیم کلید در env';
+              badgeEl.className = s.configured
+                ? 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800'
+                : 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800';
+            }
+            const tbody = document.getElementById('smsLogsTableBody');
+            if (tbody) {
+              const logs = s.recentLogs || [];
+              if (logs.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-slate-400">هنوز پیامکی در سامانه ثبت نشده است.</td></tr>';
+              } else {
+                tbody.innerHTML = logs.slice(0, 15).map((l) => {
+                  const stBadge = l.status === 'SENT'
+                    ? 'bg-emerald-50 text-emerald-700'
+                    : l.status === 'SIMULATED'
+                      ? 'bg-amber-50 text-amber-700'
+                      : 'bg-rose-50 text-rose-700';
+                  return `<tr class="hover:bg-slate-50">
+                    <td class="p-3 font-mono font-bold text-[#28161d]">${window.Security?.sanitizeHTML(l.templateKey)}</td>
+                    <td class="p-3 font-mono" dir="ltr">${window.Security?.sanitizeHTML(l.recipient)}</td>
+                    <td class="p-3 text-slate-600 max-w-xs truncate">${window.Security?.sanitizeHTML(l.maskedPreview)}</td>
+                    <td class="p-3 font-mono text-slate-500">${window.Security?.sanitizeHTML(l.provider)}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${stBadge}">${window.Security?.sanitizeHTML(l.status)}</span></td>
+                  </tr>`;
+                }).join('');
+              }
+            }
+          }
+        }
+
+        document.getElementById('sendTestSmsForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('testSmsMobileInput');
+          const mobile = inp?.value.trim() || '';
+          const valid = window.Security ? window.Security.validateIranianMobile(mobile) : /^09\d{9}$/.test(mobile);
+          if (!valid) {
+            toast('لطفاً شماره موبایل معتبر ۱۱ رقمی (مثال: 09123456789) وارد نمایید.', 'error');
+            inp?.focus();
+            return;
+          }
+          const res = await window.SogandAPI?.sendAdminTestSms?.(mobile);
+          if (res?.ok) {
+            toast(res.data?.message || 'پیامک تست ارسال شد ✨', 'success');
+            await loadGatewayAndSmsStatus();
+          } else {
+            toast(res?.error?.message || 'ارسال پیامک تست با خطا مواجه شد.', 'error');
+            await loadGatewayAndSmsStatus();
+          }
+        });
+
+        async function hydrateAdminCmsLive() {
+          if (window.SogandAPI?.isHttpEnvironment() && window.SogandAPI.getStoredToken('admin')) {
+            await window.SiteConfigStore?.syncFromServer?.();
+            const revRes = await window.SogandAPI.request('/api/v1/cms/reviews/all', { authMode: 'admin' });
+            if (revRes?.ok && Array.isArray(revRes.data?.reviews)) {
+              window.SiteConfigStore?.save({
+                reviews: revRes.data.reviews.map((r) => ({
+                  id: r.id,
+                  name: r.clientName,
+                  tag: r.clientTag || 'کلاینت',
+                  rating: r.rating || 5,
+                  date: 'ثبت‌شده در سرور',
+                  text: r.content,
+                  compliments: Array.isArray(r.compliments) ? r.compliments : [],
+                  status: String(r.status || 'PENDING').toLowerCase()
+                }))
+              }, { skipRemoteSync: true });
+            }
+            await loadGatewayAndSmsStatus();
+          }
+          renderAllCmsViews();
+          updateWordAndSeoCounters();
+        }
+
+        if (window.SiteConfigStore) {
+          void hydrateAdminCmsLive();
+        } else {
+          window.addEventListener('sogand_app_ready', () => {
+            void hydrateAdminCmsLive();
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

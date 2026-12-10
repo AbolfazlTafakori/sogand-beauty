@@ -1,905 +1,739 @@
 <!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدیریت انبار متریال و موجودی مخازن | سالن و آکادمی تخصصی زیبایی سوگند</title>
+  
+  <!-- Enterprise Security & Meta Tags -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="پایش گرمی مواد، رنگ مو، پودر پلکس و هشدارهای کسری موجودی" />
 
-<html dir="rtl" lang="fa"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="web_dashboard" name="shell-type"/>
-<title>مدیریت انبار متریال و پایش مصرف مواد - Gloss Dream</title>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<style>
-    @layer base {
-      html, body {
-        margin: 0;
-        padding: 0;
-        font-family: 'Vazirmatn', 'Be Vietnam Pro', system-ui, sans-serif;
-      }
-      body {
-        overscroll-behavior: none;
-      }
-    }
-    ::-webkit-scrollbar {
-      display: none;
-    }
-    .font-num {
-      font-feature-settings: "tnum" 1, "ss01" 1;
-    }
-  </style>
-<script id="tailwind-config">
+  <!-- Typography: Official Google Font Vazirmatn & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Tailwind CSS Engine & Global Theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
     tailwind.config = {
       darkMode: "class",
       theme: {
         extend: {
           colors: {
-            "primary": "#b10e6b",
-            "primary-hover": "#98075a",
+            primary: "#b10e6b",
             "primary-container": "#d23284",
             "primary-fixed": "#ffd9e4",
             "primary-fixed-dim": "#ffb0cd",
             "on-primary": "#ffffff",
             "on-primary-container": "#fffbff",
-            "secondary": "#795649",
+            secondary: "#795649",
             "secondary-container": "#ffd0bf",
-            "secondary-fixed": "#ffdbce",
-            "on-secondary-fixed": "#2d150b",
-            "tertiary": "#236d60",
-            "tertiary-fixed": "#c4f0e6",
-            "on-tertiary-fixed": "#00201c",
-            "surface": "#fff8f9",
-            "surface-dim": "#f8e7ec",
-            "surface-container-lowest": "#ffffff",
-            "surface-container-low": "#fff0f4",
-            "surface-container": "#fceef3",
-            "surface-container-high": "#fadce6",
-            "surface-container-highest": "#f7d2df",
-            "on-surface": "#2d1b22",
-            "on-surface-variant": "#6f535d",
-            "outline": "#8b7079",
-            "outline-variant": "#eec8d5",
-            "error": "#b3261e",
-            "error-container": "#fde8e8",
-            "success": "#15803d",
-            "success-container": "#dcfce7",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#7a574a",
+            tertiary: "#38645c",
+            "tertiary-container": "#517d75",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#f4fffb",
+            surface: "#fff8f8",
+            "surface-container": "#ffe8ee",
+            "surface-container-low": "#fff0f3",
+            "surface-container-high": "#ffe0ea",
+            "surface-container-highest": "#fadae4",
+            "on-surface": "#28161d",
+            "on-surface-variant": "#574048",
+            background: "#fff8f8",
+            outline: "#8b7079",
+            "outline-variant": "#debec8"
           },
-          borderRadius: {
-            "DEFAULT": "1rem",
-            "lg": "1.75rem",
-            "xl": "2.25rem",
-            "full": "9999px"
-          },
-          boxShadow: {
-            "luxury-sm": "0 2px 12px -2px rgba(177, 14, 107, 0.06), 0 1px 4px rgba(0,0,0,0.02)",
-            "luxury-md": "0 10px 30px -4px rgba(177, 14, 107, 0.08), 0 4px 12px rgba(0,0,0,0.03)",
-            "luxury-glow": "0 12px 35px -5px rgba(210, 50, 132, 0.28)",
-            "inner-glow": "inset 0 1px 2px rgba(255, 255, 255, 0.8), inset 0 -2px 6px rgba(177, 14, 107, 0.04)"
+          fontFamily: {
+            sans: ["Vazirmatn", "sans-serif"]
           }
         }
       }
     };
   </script>
-
-  <!-- Enterprise Security & Meta Tags -->
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="robots" content="index, follow" />
   <link rel="stylesheet" href="src/css/theme.css" />
   <script type="module" src="src/js/main.js"></script>
   <script type="module" src="src/js/navigator.js"></script>
 </head>
-<body class="bg-surface text-on-surface antialiased min-h-screen selection:bg-primary/20 selection:text-primary">
-<!-- ASIDE / SIDEBAR -->
-<aside class="fixed right-0 top-0 h-full w-72 bg-white/85 backdrop-blur-2xl z-50 flex flex-col justify-between p-5 border-l border-pink-100/70 shadow-[0_4px_30px_rgba(236,72,153,0.04)]">
-<div class="flex flex-col gap-6">
-<!-- Salon Brand Header -->
-<div class="flex items-center gap-3 px-2 py-1.5">
-<div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-primary via-primary-container to-pink-300 flex items-center justify-center text-white shadow-luxury-glow">
-<span class="material-symbols-outlined text-[24px]">spa</span>
-</div>
-<div class="flex flex-col">
-<span class="font-bold text-lg text-on-surface tracking-tight font-['Plus_Jakarta_Sans','Vazirmatn']">Gloss Dream</span>
-<span class="text-xs text-on-surface-variant font-medium">سالن لوکس و آکادمی تخصصی</span>
-</div>
-</div>
-<!-- Navigation Links -->
-<nav class="flex flex-col gap-1.5">
-<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" href="#">
-<span class="material-symbols-outlined text-[21px] text-outline-variant group-hover:text-primary transition-colors">grid_view</span>
-<span class="text-sm font-medium">داشبورد اصلی</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" href="#">
-<span class="material-symbols-outlined text-[21px] text-outline-variant group-hover:text-primary transition-colors">calendar_month</span>
-<span class="text-sm font-medium">تقویم و شیفت نوبت‌دهی</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" href="#">
-<span class="material-symbols-outlined text-[21px] text-outline-variant group-hover:text-primary transition-colors">auto_awesome</span>
-<span class="text-sm font-medium">مدیریت خدمات و قیمت‌ها</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" href="#">
-<span class="material-symbols-outlined text-[21px] text-outline-variant group-hover:text-primary transition-colors">badge</span>
-<span class="text-sm font-medium">پرونده مشتریان و CRM</span>
-</a>
-<!-- Active Nav -->
-<a aria-current="page" class="flex items-center gap-3 px-4 py-3 rounded-full bg-gradient-to-l from-primary to-primary-container text-white font-semibold shadow-luxury-glow transition-all" href="#">
-<span class="material-symbols-outlined text-[21px]">inventory_2</span>
-<span class="text-sm">انبار و مواد مصرفی سالن</span>
-<span class="mr-auto w-2 h-2 rounded-full bg-pink-200 animate-pulse"></span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" href="#">
-<span class="material-symbols-outlined text-[21px] text-outline-variant group-hover:text-primary transition-colors">account_balance_wallet</span>
-<span class="text-sm font-medium">صندوق و پورسانت پرسنل</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" href="#">
-<span class="material-symbols-outlined text-[21px] text-outline-variant group-hover:text-primary transition-colors">loyalty</span>
-<span class="text-sm font-medium">تخفیف‌ها و باشگاه وفاداری</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" href="#">
-<span class="material-symbols-outlined text-[21px] text-outline-variant group-hover:text-primary transition-colors">photo_library</span>
-<span class="text-sm font-medium">گالری و مقالات</span>
-</a>
-<a class="flex items-center gap-3 px-4 py-3 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-all group" href="#">
-<span class="material-symbols-outlined text-[21px] text-outline-variant group-hover:text-primary transition-colors">settings</span>
-<span class="text-sm font-medium">تنظیمات سیستم</span>
-</a>
-</nav>
-</div>
-<!-- Sidebar Bottom Card -->
-<div class="p-3.5 rounded-2xl bg-gradient-to-br from-surface-container-low to-surface-container border border-pink-100 flex items-center justify-between shadow-sm">
-<div class="flex items-center gap-2.5">
-<div class="w-9 h-9 rounded-xl bg-pink-100 text-primary flex items-center justify-center">
-<span class="material-symbols-outlined text-[19px]">verified</span>
-</div>
-<div class="flex flex-col">
-<span class="text-xs font-bold text-on-surface">ورژن پنل مدیریت</span>
-<span class="text-[11px] text-on-surface-variant font-medium">۲.۴ لوکس آکادمی</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-primary/70 text-[18px]">favorite</span>
-</div>
-</aside>
-<!-- MAIN WRAPPER -->
-<div class="pr-72">
-<!-- TOP APP BAR -->
-<header class="fixed top-0 left-0 right-72 h-20 bg-white/80 backdrop-blur-2xl z-40 px-8 flex items-center justify-between border-b border-pink-100/70 shadow-sm">
-<!-- Search Bar & Date Pill -->
-<div class="flex items-center gap-4 flex-1 max-w-xl">
-<div class="relative w-full">
-<span class="material-symbols-outlined absolute right-3.5 top-1/2 -translate-y-1/2 text-primary/40 text-[20px]">search</span>
-<input class="w-full h-11 pr-11 pl-4 bg-surface-container-lowest border border-pink-100/80 rounded-full text-xs text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all shadow-sm" placeholder="جستجوی سریع محصولات انبار، متریال، خدمات یا پرسنل..." type="text"/>
-</div>
-<div class="hidden xl:flex items-center gap-2 px-3.5 py-2 bg-surface-container-low border border-pink-100 rounded-full text-primary text-xs font-medium whitespace-nowrap shadow-inner-glow">
-<span class="material-symbols-outlined text-[17px]">event</span>
-<span>امروز: چهارشنبه، ۱۹ اردیبهشت</span>
-</div>
-</div>
-<!-- Action Items & Profile -->
-<div class="flex items-center gap-3">
-<button class="h-10 px-4 rounded-full bg-gradient-to-r from-primary to-primary-container text-white text-xs font-semibold flex items-center gap-2 shadow-luxury-glow hover:brightness-105 active:scale-95 transition-all">
-<span class="material-symbols-outlined text-[18px]">add</span>
-<span>نوبت یا تراکنش جدید</span>
-</button>
-<button class="w-10 h-10 rounded-full bg-white border border-pink-100 flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-all relative shadow-sm">
-<span class="material-symbols-outlined text-[20px]">notifications</span>
-<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary ring-2 ring-white"></span>
-</button>
-<!-- Divider -->
-<div class="h-7 w-px bg-pink-100 mx-1"></div>
-<!-- User Chip -->
-<div class="flex items-center gap-2.5 pr-1 pl-2 py-1 rounded-full bg-surface-container-low/70 border border-pink-100/60">
-<div class="w-9 h-9 rounded-full bg-gradient-to-tr from-primary to-pink-300 text-white flex items-center justify-center shadow-sm">
-<span class="material-symbols-outlined text-[20px]">person</span>
-</div>
-<div class="hidden lg:flex flex-col text-right leading-tight ml-1">
-<span class="text-xs font-bold text-on-surface">سارا افشار</span>
-<span class="text-[10px] text-on-surface-variant">مدیر ارشد سالن و آکادمی</span>
-</div>
-</div>
-</div>
-</header>
-<!-- MAIN CONTENT BODY -->
-<main class="relative pt-24 min-h-screen px-8 pb-14 bg-gradient-to-b from-surface via-[#fff5f8] to-surface">
-<!-- Glow ambient background shapes -->
-<div class="absolute top-12 right-20 w-96 h-96 bg-pink-200/35 rounded-full blur-3xl pointer-events-none -z-10"></div>
-<div class="absolute top-80 left-10 w-96 h-96 bg-rose-100/40 rounded-full blur-3xl pointer-events-none -z-10"></div>
-<!-- BREADCRUMB & PAGE HEADER -->
-<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
-<div>
-<!-- Breadcrumb -->
-<div class="flex items-center gap-2 text-xs text-on-surface-variant/80 mb-2">
-<span>Gloss Dream</span>
-<span class="material-symbols-outlined text-[14px]">chevron_left</span>
-<span class="text-primary font-medium">انبار و مواد مصرفی</span>
-<span class="material-symbols-outlined text-[14px]">chevron_left</span>
-<span class="text-on-surface font-semibold">پایش مخازن و دوزبندی دقیق</span>
-</div>
-<div class="flex items-center gap-3">
-<h1 class="text-2xl md:text-3xl font-extrabold text-on-surface tracking-tight">
-              مدیریت انبار متریال، موجودی مخازن و پایش مصرف مواد
+<body class="app-shell antialiased min-h-screen bg-[#fdf8fa] text-on-surface p-4 sm:p-6 lg:p-8 overflow-x-hidden">
+  <!-- Ambient Lighting Accents -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 right-1/4 h-96 w-96 rounded-full bg-pink-100/50 blur-3xl"></div>
+    <div class="absolute top-1/3 -left-20 h-96 w-96 rounded-full bg-rose-100/30 blur-3xl"></div>
+  </div>
+
+  <!-- UNIFIED SIDEBAR-ONLY ADMIN LAYOUT SHELL (Max-1440px) -->
+  <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row gap-6 items-start w-full relative z-10">
+    
+    <!-- Right Admin Navigation Sidebar (Sole Admin Shell Navigation) -->
+    <aside class="w-full lg:w-64 shrink-0 lg:sticky lg:top-6 bg-white p-5 rounded-2xl border border-[#debec8]/60 shadow-sm flex flex-col justify-between gap-6 text-right">
+      <div class="space-y-4">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-3 px-1 pb-3 border-b border-slate-100">
+          <div class="w-10 h-10 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center text-[#d23284] shrink-0 font-black text-sm">
+            SD
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">سالن و آکادمی سوگند</h2>
+            <p class="text-[11px] text-slate-500">پنل مدیریت یکپارچه سالن</p>
+          </div>
+        </div>
+
+        <!-- Primary CTA: ثبت سریع نوبت تلفنی -->
+        <a href="admin-quick-booking.html" class="btn btn-primary h-10 w-full rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">add_call</span>
+          <span>📞 ثبت سریع نوبت تلفنی</span>
+        </a>
+
+        <!-- Navigation Menu Links (Single line, whitespace-nowrap) -->
+                        <nav class="flex flex-col gap-1 text-xs">
+          <a href="admin-reception.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">grid_view</span>
+            <span>داشبورد پذیرش</span>
+          </a>
+          <a href="admin-quick-booking.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">phone_in_talk</span>
+            <span>ثبت سریع نوبت تلفنی</span>
+          </a>
+          <a href="admin-calendar.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+            <span>تقویم و نوبت‌دهی</span>
+          </a>
+          <a href="admin-services.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">design_services</span>
+            <span>تعرفه خدمات و تخفیف‌ها</span>
+          </a>
+          <a href="admin-orders.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+            <span>سفارشات فروشگاه هوم‌کر</span>
+          </a>
+          <a href="admin-cms.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">post_add</span>
+            <span>مدیریت محتوا و مقالات (CMS)</span>
+          </a>
+          <a href="pos-cashier.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">payments</span>
+            <span>صندوق و پوز فروش</span>
+          </a>
+          <a href="client-crm.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">perm_contact_calendar</span>
+            <span>پرونده کلاینت‌ها (CRM)</span>
+          </a>
+          <a href="staff-shifts.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">schedule</span>
+            <span>شیفت و حضور پرسنل</span>
+          </a>
+          <a href="staff-portal.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">badge</span>
+            <span>پورتال آرتیست</span>
+          </a>
+          <a href="staff-commission.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">price_change</span>
+            <span>پورسانت و مالی</span>
+          </a>
+          <a href="inventory.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap bg-[#d23284]/10 text-[#d23284] font-bold">
+            <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+            <span>انبار و ملزومات</span>
+          </a>
+          <a href="inventory-advanced.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">science</span>
+            <span>فرمولاسیون و میلی‌گرم</span>
+          </a>
+          <a href="admin-roles.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+            <span>مدیران و دسترسی‌ها (RBAC)</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom of Sidebar: Logged-in Staff Profile + Compact Action Buttons -->
+      <div class="pt-4 border-t border-slate-100 space-y-3">
+        <!-- Staff Identity Box -->
+        <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="w-8 h-8 rounded-full bg-pink-100 text-[#d23284] flex items-center justify-center font-bold text-xs shrink-0">
+            س
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-slate-800 text-xs truncate">سارا افشار</div>
+            <div class="text-[10px] text-slate-400 truncate">مدیر داخلی سالن</div>
+          </div>
+        </div>
+
+        <!-- Compact Bottom Buttons: Public Site & Logout -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <a href="index.html" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors whitespace-nowrap text-[11px]" title="مشاهده سایت عمومی">
+            <span class="material-symbols-outlined text-[15px]">public</span>
+            <span>سایت عمومی</span>
+          </a>
+          <a href="admin-login.html" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium transition-colors whitespace-nowrap text-[11px]" title="خروج به پرتال ورود">
+            <span class="material-symbols-outlined text-[15px]">logout</span>
+            <span>خروج امن</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Left Main Workspace (Massive Breathing Room) -->
+    <main class="flex-1 min-w-0 w-full space-y-6 text-right">
+
+        <!-- 1. Top Bar -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-800">
+              مدیریت انبار، کنترل موجودی و سفارش کالا 📦
             </h1>
-<span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-primary text-xs font-bold shadow-sm">
-<span class="w-1.5 h-1.5 rounded-full bg-primary animate-ping"></span>
-              سیستم دوزبندی گرمی / میلی‌لیتری
-            </span>
-</div>
-<p class="text-xs md:text-sm text-on-surface-variant mt-1.5 leading-relaxed">
-            کنترل دقیق گرم و میلی‌لیتر متریال سالن، محاسبه بهای تمام‌شده برخط هر نوبت و پیشگیری از توقف نوبت‌های رزرو
-          </p>
-</div>
-<!-- Action Strip Buttons -->
-<div class="flex flex-wrap items-center gap-2.5">
-<button class="h-11 px-5 rounded-full bg-gradient-to-r from-primary to-primary-container text-white text-xs font-bold flex items-center gap-2 shadow-luxury-glow hover:brightness-105 active:scale-95 transition-all">
-<span class="material-symbols-outlined text-[19px]">post_add</span>
-<span>ورود متریال جدید (ثبت فاکتور خرید)</span>
-</button>
-<button class="h-11 px-4 rounded-full bg-white/90 backdrop-blur-md text-on-surface border border-pink-200/80 hover:bg-surface-container text-xs font-semibold flex items-center gap-2 shadow-luxury-sm transition-all">
-<span class="material-symbols-outlined text-primary text-[19px]">qr_code_scanner</span>
-<span>اسکن بارکد / QR بطری</span>
-</button>
-<button class="h-11 px-4 rounded-full bg-white/90 backdrop-blur-md text-on-surface-variant hover:text-primary hover:bg-surface-container border border-pink-200/80 text-xs font-semibold flex items-center gap-1.5 shadow-luxury-sm transition-all" title="خروجی گزارش اکسل و کاردکس">
-<span class="material-symbols-outlined text-[19px]">ios_share</span>
-<span class="hidden sm:inline">گزارش اکسل</span>
-</button>
-</div>
-</div>
-<!-- 1. KPI / METRIC ROW -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-10">
-<!-- KPI 1: Urgent Stock Alert -->
-<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-red-50/90 via-white/95 to-pink-50/80 p-5 border border-red-200/70 shadow-luxury-md flex flex-col justify-between group">
-<div class="absolute -top-10 -left-10 w-32 h-32 bg-red-200/30 rounded-full blur-2xl pointer-events-none"></div>
-<div>
-<div class="flex items-center justify-between mb-3.5">
-<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold border border-red-200">
-<span class="w-2 h-2 rounded-full bg-red-600 animate-ping"></span>
-                هشدار بحرانی موجودی انبار
-              </span>
-<span class="text-[11px] font-semibold text-red-600 bg-white/80 px-2 py-0.5 rounded-full border border-red-100">۲ قلم نیازمند اقدام فوری</span>
-</div>
-<!-- Warning items preview -->
-<div class="flex flex-col gap-2 my-2">
-<div class="p-2.5 rounded-xl bg-white/90 border border-red-100 flex items-center justify-between shadow-inner-glow">
-<div class="flex flex-col">
-<span class="text-xs font-bold text-on-surface">کراتین پرایم بیوتانیکس</span>
-<span class="text-[11px] text-red-600 font-medium mt-0.5">تنها ۱۲۰ میل مانده (کافی برای ۱ نوبت فردا!)</span>
-</div>
-<span class="px-2.5 py-1 rounded-full bg-red-600 text-white font-bold text-[11px]">۱۲٪ باقی</span>
-</div>
-<div class="p-2.5 rounded-xl bg-white/90 border border-orange-100 flex items-center justify-between shadow-inner-glow">
-<div class="flex flex-col">
-<span class="text-xs font-bold text-on-surface">اکسیدان ۹٪ ولا بلوندور</span>
-<span class="text-[11px] text-orange-700 font-medium mt-0.5">۴۵۰ میل مانده (مصرف فوق‌العاده بالا)</span>
-</div>
-<span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 font-bold text-[11px]">شارژ ۴۸h</span>
-</div>
-</div>
-</div>
-<button class="mt-3.5 w-full h-10 rounded-full bg-gradient-to-r from-red-600 to-pink-600 text-white text-xs font-bold flex items-center justify-center gap-2 hover:brightness-105 active:scale-98 transition-all shadow-sm">
-<span class="material-symbols-outlined text-[18px]">local_shipping</span>
-<span>ثبت سفارش فوری به تأمین‌کننده رسمی</span>
-</button>
-</div>
-<!-- KPI 2: Inventory Valuation -->
-<div class="relative overflow-hidden rounded-2xl bg-white/90 backdrop-blur-xl p-5 border border-pink-100 shadow-luxury-md flex flex-col justify-between">
-<div class="absolute top-0 right-0 w-32 h-32 bg-primary-fixed/30 rounded-full blur-2xl pointer-events-none"></div>
-<div>
-<div class="flex items-center justify-between mb-2">
-<span class="text-xs font-bold text-on-surface-variant">ارزش ریالی موجودی انبار</span>
-<div class="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
-</div>
-</div>
-<div class="flex items-baseline gap-2 mb-2">
-<span class="text-3xl font-extrabold text-on-surface font-num tracking-tight">۱۸۴,۵۰۰,۰۰۰</span>
-<span class="text-xs font-bold text-on-surface-variant">تومان</span>
-</div>
-<p class="text-xs text-on-surface-variant/80 mb-3">سرمایه در گردش متریال مصرفی تقسیم‌شده در ۵ لاین تخصصی</p>
-<!-- Line Badges -->
-<div class="flex flex-wrap gap-1.5">
-<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface text-[11px] font-medium border border-pink-100/60">رنگ و لایت: ۸۶ م</span>
-<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface text-[11px] font-medium border border-pink-100/60">کراتین و احیا: ۵۲ م</span>
-<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface text-[11px] font-medium border border-pink-100/60">ناخن و اسپا: ۳۱ م</span>
-<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface text-[11px] font-medium border border-pink-100/60">مژه و فیشیال: ۱۵ م</span>
-</div>
-</div>
-<div class="mt-4 pt-3 border-t border-pink-50 flex items-center justify-between text-[11px]">
-<span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full font-bold flex items-center gap-1 border border-emerald-100">
-<span class="material-symbols-outlined text-[14px]">trending_up</span>
-              +۱۴٪ افزایش ذخیره احتیاطی
-            </span>
-<span class="text-on-surface-variant">به‌روزرسانی: ۲ ساعت پیش</span>
-</div>
-</div>
-<!-- KPI 3: Consumption Budget -->
-<div class="relative overflow-hidden rounded-2xl bg-white/90 backdrop-blur-xl p-5 border border-pink-100 shadow-luxury-md flex flex-col justify-between">
-<div class="absolute bottom-0 left-0 w-32 h-32 bg-secondary-fixed/30 rounded-full blur-2xl pointer-events-none"></div>
-<div>
-<div class="flex items-center justify-between mb-2">
-<span class="text-xs font-bold text-on-surface-variant">هزینه متریال مصرفی (اردیبهشت)</span>
-<div class="w-9 h-9 rounded-xl bg-pink-100 text-primary flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]">water_drop</span>
-</div>
-</div>
-<div class="flex items-baseline gap-2 mb-1">
-<span class="text-3xl font-extrabold text-primary font-num tracking-tight">۳۲,۸۴۰,۰۰۰</span>
-<span class="text-xs font-bold text-on-surface-variant">تومان</span>
-</div>
-<div class="flex items-center gap-2 text-xs text-on-surface-variant mb-4">
-<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px]">۲۱٪ بهینه</span>
-<span>از کل درآمد خدمات سالن در این ماه</span>
-</div>
-</div>
-<div>
-<div class="flex justify-between items-center text-xs mb-2">
-<span class="text-on-surface-variant font-medium">سقف بودجه مجاز متریال ماهانه</span>
-<span class="font-bold text-on-surface font-num">۳۲.۸ از ۴۰ م تومان (۸۲٪)</span>
-</div>
-<div class="w-full h-3 rounded-full bg-surface-container overflow-hidden p-0.5 border border-pink-100">
-<div class="h-full rounded-full bg-gradient-to-r from-primary-container to-primary transition-all duration-1000 shadow-sm" style="width: 82%;"></div>
-</div>
-<div class="flex items-center justify-between text-[11px] text-on-surface-variant mt-2">
-<span>مانده مجاز مصرف تا پایان ماه:</span>
-<span class="font-bold text-primary font-num">۷,۱۶۰,۰۰۰ تومان</span>
-</div>
-</div>
-</div>
-</div>
-<!-- 2. LUXURY BOTTLE / CYLINDER LEVEL GAUGES -->
-<section class="mb-12">
-<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-<div>
-<div class="flex items-center gap-2">
-<h2 class="text-xl font-extrabold text-on-surface tracking-tight">
-                سطح‌سنج بصری مخازن، شیشه‌ها و تیوپ‌ها
-              </h2>
-<span class="w-2 h-2 rounded-full bg-primary"></span>
-</div>
-<p class="text-xs text-on-surface-variant mt-0.5">
-              پایش بلادرنگ موجودی فیزیکی بطری‌های سالن با سنسور و ثبت کسر بارکدی
+            <p class="text-xs text-slate-500">
+              پایش آنلاین تعداد محصولات سالنی و هوم‌کر، نقطه سفارش مجدد و تاریخ انقضای متریال مصرفی.
             </p>
-</div>
-<!-- Category filter pills -->
-<div class="flex flex-wrap items-center gap-1.5 p-1 bg-white/90 backdrop-blur-md rounded-full border border-pink-100/90 shadow-sm">
-<button class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-primary to-primary-container text-white text-xs font-bold shadow-sm transition-all">همه متریال (۴۲)</button>
-<button class="px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-xs font-medium transition-all">احیا و بوتاکس (۱۴)</button>
-<button class="px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-xs font-medium transition-all">رنگ و لایت (۱۶)</button>
-<button class="px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-xs font-medium transition-all">کاشت ناخن (۸)</button>
-<button class="px-3.5 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container text-xs font-medium transition-all">مژه و اکستنشن (۴)</button>
-</div>
-</div>
-<!-- 4 BOTTLE CARDS GRID -->
-<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
-<!-- BOTTLE CARD 1: Prime Bio Tanix (Critical 12%) -->
-<div class="rounded-2xl bg-white/95 backdrop-blur-xl p-5 border border-pink-200/90 shadow-luxury-md hover:shadow-luxury-glow hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
-<!-- Alert glow bar -->
-<div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-red-500 via-pink-600 to-red-500 animate-pulse"></div>
-<div>
-<!-- Badges -->
-<div class="flex items-center justify-between mb-3 pt-1">
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-50 border border-pink-100 text-secondary text-[11px] font-semibold">
-<span>🇧🇷</span> برزیل اصل
-                </span>
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-red-100 text-red-700 text-[11px] font-bold border border-red-200 animate-pulse">
-<span class="w-1.5 h-1.5 rounded-full bg-red-600"></span>
-                  ۱۲٪ بحرانی
-                </span>
-</div>
-<!-- Title -->
-<h3 class="text-base font-bold text-on-surface group-hover:text-primary transition-colors">
-                کراتین پرایم بیوتانیکس
-              </h3>
-<p class="text-[11px] text-on-surface-variant/80 mt-0.5">
-                Prime Bio Tanix 1000ml | انقضا: ۲۰۲۶/۰۴
-              </p>
-<!-- Luxury Visual Bottle Level -->
-<div class="my-5 flex items-center justify-center gap-5">
-<!-- Cosmetic Dropper Bottle Container -->
-<div class="relative w-20 h-48 rounded-t-2xl rounded-b-3xl bg-gradient-to-b from-white/90 via-surface-container-low to-pink-50/70 p-1.5 border border-pink-200/80 shadow-[inset_0_2px_10px_rgba(177,14,107,0.06)] flex flex-col justify-end overflow-hidden">
-<!-- Bottle Cap & Neck -->
-<div class="absolute -top-2 left-1/2 -translate-x-1/2 w-8 h-4 rounded-t-md bg-gradient-to-b from-pink-300 to-pink-400 shadow-sm z-30"></div>
-<!-- Glass gloss reflection -->
-<div class="absolute inset-y-2 right-2 w-1.5 bg-white/70 rounded-full z-20 pointer-events-none"></div>
-<!-- Fluid Fill (12% Critical) -->
-<div class="w-full rounded-b-2xl bg-gradient-to-t from-red-600 via-pink-600 to-red-400 transition-all duration-700 relative overflow-hidden shadow-inner" style="height: 12%;">
-<!-- Liquid meniscus shine -->
-<div class="absolute top-0 inset-x-0 h-1 bg-white/60"></div>
-<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-white/30 to-transparent"></div>
-</div>
-<!-- Measurement Graduations -->
-<div class="absolute inset-y-4 left-2 flex flex-col justify-between text-[8px] font-mono font-bold text-on-surface-variant/50 select-none pointer-events-none">
-<span class="flex items-center gap-0.5"><span class="w-2 h-0.5 bg-pink-300"></span>1000</span>
-<span class="flex items-center gap-0.5"><span class="w-1.5 h-0.5 bg-pink-200"></span>750</span>
-<span class="flex items-center gap-0.5"><span class="w-1.5 h-0.5 bg-pink-200"></span>500</span>
-<span class="flex items-center gap-0.5"><span class="w-2 h-0.5 bg-pink-300"></span>250</span>
-</div>
-</div>
-<!-- Bottle Level Stats -->
-<div class="flex flex-col gap-2">
-<div class="flex flex-col">
-<span class="text-[11px] text-on-surface-variant">موجودی دقیق:</span>
-<span class="text-xl font-black text-red-600 font-num">۱۲۰ <span class="text-xs font-semibold">میلی‌لیتر</span></span>
-</div>
-<div class="flex flex-col">
-<span class="text-[11px] text-on-surface-variant">ظرفیت مخزن:</span>
-<span class="text-xs font-bold text-on-surface font-num">۱,۰۰۰ میل (۱ لیتر)</span>
-</div>
-<div class="flex flex-col">
-<span class="text-[11px] text-on-surface-variant">تخمین اتمام:</span>
-<span class="text-xs font-bold text-red-600 bg-red-50 px-2 py-0.5 rounded-full w-fit">فقط ۱ نوبت فردا!</span>
-</div>
-</div>
-</div>
-<!-- Cost breakdown mini strip -->
-<div class="p-2.5 rounded-xl bg-surface-container-low border border-pink-100 mb-4 flex items-center justify-between text-xs">
-<span class="text-on-surface-variant">هر میل: ۲,۸۰۰ ت</span>
-<span class="font-bold text-primary font-num">ارزش: ۳۳۶,۰۰۰ ت</span>
-</div>
-</div>
-<!-- Action Buttons -->
-<div class="flex flex-col gap-2">
-<button class="w-full h-10 rounded-full bg-gradient-to-r from-primary to-primary-container text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-luxury-glow hover:brightness-105 transition-all">
-<span class="material-symbols-outlined text-[18px]">add_circle</span>
-<span>شارژ بطری جدید از کارتن</span>
-</button>
-<button class="w-full h-9 rounded-full bg-white text-on-surface-variant hover:text-on-surface hover:bg-surface-container border border-pink-200 text-xs font-semibold flex items-center justify-center gap-1 transition-all">
-<span class="material-symbols-outlined text-[17px]">remove_circle_outline</span>
-<span>ثبت خروج و کسر مصرف</span>
-</button>
-</div>
-</div>
-<!-- BOTTLE CARD 2: Olaplex No.1 (Stable 68%) -->
-<div class="rounded-2xl bg-white/95 backdrop-blur-xl p-5 border border-pink-100 shadow-luxury-md hover:shadow-luxury-glow hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-<div>
-<!-- Badges -->
-<div class="flex items-center justify-between mb-3">
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-50 border border-pink-100 text-secondary text-[11px] font-semibold">
-<span>🇺🇸</span> آمریکا اصل
-                </span>
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold border border-emerald-200">
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                  ۶۸٪ وضعیت پایدار
-                </span>
-</div>
-<!-- Title -->
-<h3 class="text-base font-bold text-on-surface group-hover:text-primary transition-colors">
-                اولاپلکس No.1 بازسازی پیوند
-              </h3>
-<p class="text-[11px] text-on-surface-variant/80 mt-0.5">
-                Olaplex Bond Multiplier 525ml | انقضا: ۲۰۲۵/۱۱
-              </p>
-<!-- Bottle Graphic -->
-<div class="my-5 flex items-center justify-center gap-5">
-<div class="relative w-20 h-48 rounded-t-2xl rounded-b-3xl bg-gradient-to-b from-white/90 via-surface-container-low to-pink-50/70 p-1.5 border border-pink-200/80 shadow-[inset_0_2px_10px_rgba(177,14,107,0.06)] flex flex-col justify-end overflow-hidden">
-<div class="absolute -top-2 left-1/2 -translate-x-1/2 w-8 h-4 rounded-t-md bg-gradient-to-b from-amber-300 to-pink-300 shadow-sm z-30"></div>
-<div class="absolute inset-y-2 right-2 w-1.5 bg-white/70 rounded-full z-20 pointer-events-none"></div>
-<!-- Fluid Fill (68%) -->
-<div class="w-full rounded-b-2xl bg-gradient-to-t from-pink-600 via-primary-container to-pink-400 transition-all duration-700 relative overflow-hidden shadow-inner" style="height: 68%;">
-<div class="absolute top-0 inset-x-0 h-1 bg-white/60"></div>
-</div>
-<div class="absolute inset-y-4 left-2 flex flex-col justify-between text-[8px] font-mono font-bold text-on-surface-variant/50 select-none pointer-events-none">
-<span class="flex items-center gap-0.5"><span class="w-2 h-0.5 bg-pink-300"></span>525</span>
-<span class="flex items-center gap-0.5"><span class="w-1.5 h-0.5 bg-pink-200"></span>350</span>
-<span class="flex items-center gap-0.5"><span class="w-1.5 h-0.5 bg-pink-200"></span>175</span>
-<span class="flex items-center gap-0.5"><span class="w-2 h-0.5 bg-pink-300"></span>0</span>
-</div>
-</div>
-<div class="flex flex-col gap-2">
-<div class="flex flex-col">
-<span class="text-[11px] text-on-surface-variant">موجودی دقیق:</span>
-<span class="text-xl font-black text-on-surface font-num">۳۶۰ <span class="text-xs font-semibold">میلی‌لیتر</span></span>
-</div>
-<div class="flex flex-col">
-<span class="text-[11px] text-on-surface-variant">ظرفیت کل بطری:</span>
-<span class="text-xs font-bold text-on-surface font-num">۵۲۵ میلی‌لیتر</span>
-</div>
-<div class="flex flex-col">
-<span class="text-[11px] text-on-surface-variant">تخمین اتمام:</span>
-<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full w-fit">۲۴ روز کاری</span>
-</div>
-</div>
-</div>
-<!-- Cost breakdown mini strip -->
-<div class="p-2.5 rounded-xl bg-surface-container-low border border-pink-100 mb-4 flex items-center justify-between text-xs">
-<span class="text-on-surface-variant">هر میل: ۹,۵۰۰ ت</span>
-<span class="font-bold text-primary font-num">ارزش: ۳,۴۲۰,۰۰۰ ت</span>
-</div>
-</div>
-<!-- Action Buttons -->
-<div class="flex flex-col gap-2">
-<button class="w-full h-10 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
-<span class="material-symbols-outlined text-[18px]">remove_circle_outline</span>
-<span>ثبت خروج و کسر مصرف</span>
-</button>
-<button class="w-full h-9 rounded-full bg-white text-on-surface-variant hover:text-primary hover:bg-surface-container border border-pink-200 text-xs font-semibold flex items-center justify-center gap-1 transition-all">
-<span class="material-symbols-outlined text-[17px]">inventory</span>
-<span>سفارش مجدد / شارژ انبار</span>
-</button>
-</div>
-</div>
-<!-- BOTTLE CARD 3: Wella Blondor Powder (45%) -->
-<div class="rounded-2xl bg-white/95 backdrop-blur-xl p-5 border border-pink-100 shadow-luxury-md hover:shadow-luxury-glow hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-<div>
-<!-- Badges -->
-<div class="flex items-center justify-between mb-3">
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-50 border border-pink-100 text-secondary text-[11px] font-semibold">
-<span>🇩🇪</span> آلمان اصل
-                </span>
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold border border-amber-200">
-<span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
-                  ۴۵٪ متوسط
-                </span>
-</div>
-<!-- Title -->
-<h3 class="text-base font-bold text-on-surface group-hover:text-primary transition-colors">
-                پودر دکلره ولا بلوندور
-              </h3>
-<p class="text-[11px] text-on-surface-variant/80 mt-0.5">
-                Wella Blondor Powder 800g | انقضا: ۲۰۲۶/۰۱
-              </p>
-<!-- Powder Jar Graphic -->
-<div class="my-5 flex items-center justify-center gap-5">
-<!-- Luxury Cosmetic Jar Shape -->
-<div class="relative w-20 h-48 rounded-2xl bg-gradient-to-b from-white/90 via-surface-container-low to-pink-50/70 p-1.5 border border-pink-200/80 shadow-[inset_0_2px_10px_rgba(177,14,107,0.06)] flex flex-col justify-end overflow-hidden">
-<div class="absolute -top-1.5 left-1/2 -translate-x-1/2 w-12 h-3.5 rounded-t-md bg-gradient-to-b from-pink-200 to-pink-300 shadow-sm z-30"></div>
-<div class="absolute inset-y-2 right-2 w-1.5 bg-white/70 rounded-full z-20 pointer-events-none"></div>
-<!-- Fluid Fill (45%) -->
-<div class="w-full rounded-b-xl bg-gradient-to-t from-rose-400 via-pink-300 to-amber-200 transition-all duration-700 relative overflow-hidden shadow-inner" style="height: 45%;">
-<div class="absolute top-0 inset-x-0 h-1 bg-white/60"></div>
-</div>
-<div class="absolute inset-y-4 left-2 flex flex-col justify-between text-[8px] font-mono font-bold text-on-surface-variant/50 select-none pointer-events-none">
-<span class="flex items-center gap-0.5"><span class="w-2 h-0.5 bg-pink-300"></span>800g</span>
-<span class="flex items-center gap-0.5"><span class="w-1.5 h-0.5 bg-pink-200"></span>500g</span>
-<span class="flex items-center gap-0.5"><span class="w-1.5 h-0.5 bg-pink-200"></span>250g</span>
-<span class="flex items-center gap-0.5"><span class="w-2 h-0.5 bg-pink-300"></span>0</span>
-</div>
-</div>
-<div class="flex flex-col gap-2">
-<div class="flex flex-col">
-<span class="text-[11px] text-on-surface-variant">موجودی دقیق:</span>
-<span class="text-xl font-black text-on-surface font-num">۳۶۰ <span class="text-xs font-semibold">گرم خالص</span></span>
-</div>
-<div class="flex flex-col">
-<span class="text-[11px] text-on-surface-variant">وزن کل قوطی:</span>
-<span class="text-xs font-bold text-on-surface font-num">۸۰۰ گرم</span>
-</div>
-<div class="flex flex-col">
-<span class="text-[11px] text-on-surface-variant">تخمین اتمام:</span>
-<span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full w-fit">۶ روز کاری</span>
-</div>
-</div>
-</div>
-<!-- Cost breakdown mini strip -->
-<div class="p-2.5 rounded-xl bg-surface-container-low border border-pink-100 mb-4 flex items-center justify-between text-xs">
-<span class="text-on-surface-variant">هر گرم: ۱,۲۰۰ ت</span>
-<span class="font-bold text-primary font-num">ارزش: ۴۳۲,۰۰۰ ت</span>
-</div>
-</div>
-<!-- Action Buttons -->
-<div class="flex flex-col gap-2">
-<button class="w-full h-10 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
-<span class="material-symbols-outlined text-[18px]">remove_circle_outline</span>
-<span>ثبت خروج و کسر مصرف</span>
-</button>
-<button class="w-full h-9 rounded-full bg-white text-on-surface-variant hover:text-primary hover:bg-surface-container border border-pink-200 text-xs font-semibold flex items-center justify-center gap-1 transition-all">
-<span class="material-symbols-outlined text-[17px]">inventory</span>
-<span>سفارش مجدد / شارژ انبار</span>
-</button>
-</div>
-</div>
-<!-- BOTTLE CARD 4: Koda Polygel 60ml (80%) -->
-<div class="rounded-2xl bg-white/95 backdrop-blur-xl p-5 border border-pink-100 shadow-luxury-md hover:shadow-luxury-glow hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
-<div>
-<!-- Badges -->
-<div class="flex items-center justify-between mb-3">
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-pink-50 border border-pink-100 text-secondary text-[11px] font-semibold">
-<span>🇷🇺</span> روسیه اصل
-                </span>
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold border border-emerald-200">
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                  ۸۰٪ مطلوب
-                </span>
-</div>
-<!-- Title -->
-<h3 class="text-base font-bold text-on-surface group-hover:text-primary transition-colors">
-                پلی‌ژل کاشت نود کدا
-              </h3>
-<p class="text-[11px] text-on-surface-variant/80 mt-0.5">
-                Koda Professional 60ml | انقضا: ۲۰۲۵/۰۸
-              </p>
-<!-- Squeeze Tube Graphic -->
-<div class="my-5 flex items-center justify-center gap-5">
-<!-- Squeeze Tube Shape -->
-<div class="relative w-18 h-48 rounded-t-sm rounded-b-2xl bg-gradient-to-b from-white/90 via-surface-container-low to-pink-50/70 p-1.5 border border-pink-200/80 shadow-[inset_0_2px_10px_rgba(177,14,107,0.06)] flex flex-col justify-end overflow-hidden">
-<div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-8 h-3 rounded-b-md bg-secondary shadow-sm z-30"></div>
-<div class="absolute inset-y-2 right-2 w-1.5 bg-white/70 rounded-full z-20 pointer-events-none"></div>
-<!-- Fluid Fill (80%) -->
-<div class="w-full rounded-b-xl bg-gradient-to-t from-pink-700 via-primary to-pink-300 transition-all duration-700 relative overflow-hidden shadow-inner" style="height: 80%;">
-<div class="absolute top-0 inset-x-0 h-1 bg-white/60"></div>
-</div>
-<div class="absolute inset-y-4 left-2 flex flex-col justify-between text-[8px] font-mono font-bold text-on-surface-variant/50 select-none pointer-events-none">
-<span class="flex items-center gap-0.5"><span class="w-2 h-0.5 bg-pink-300"></span>60ml</span>
-<span class="flex items-center gap-0.5"><span class="w-1.5 h-0.5 bg-pink-200"></span>40ml</span>
-<span class="flex items-center gap-0.5"><span class="w-1.5 h-0.5 bg-pink-200"></span>20ml</span>
-<span class="flex items-center gap-0.5"><span class="w-2 h-0.5 bg-pink-300"></span>0</span>
-</div>
-</div>
-<div class="flex flex-col gap-2">
-<div class="flex flex-col">
-<span class="text-[11px] text-on-surface-variant">موجودی دقیق:</span>
-<span class="text-xl font-black text-on-surface font-num">۴۸ <span class="text-xs font-semibold">میلی‌لیتر</span></span>
-</div>
-<div class="flex flex-col">
-<span class="text-[11px] text-on-surface-variant">ظرفیت کل تیوپ:</span>
-<span class="text-xs font-bold text-on-surface font-num">۶۰ میلی‌لیتر</span>
-</div>
-<div class="flex flex-col">
-<span class="text-[11px] text-on-surface-variant">تخمین اتمام:</span>
-<span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full w-fit">۱۸ مشتری دیگر</span>
-</div>
-</div>
-</div>
-<!-- Cost breakdown mini strip -->
-<div class="p-2.5 rounded-xl bg-surface-container-low border border-pink-100 mb-4 flex items-center justify-between text-xs">
-<span class="text-on-surface-variant">هر میل: ۳,۹۰۰ ت</span>
-<span class="font-bold text-primary font-num">ارزش: ۱۸۷,۲۰۰ ت</span>
-</div>
-</div>
-<!-- Action Buttons -->
-<div class="flex flex-col gap-2">
-<button class="w-full h-10 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface text-xs font-bold flex items-center justify-center gap-1.5 transition-all">
-<span class="material-symbols-outlined text-[18px]">remove_circle_outline</span>
-<span>ثبت خروج و کسر مصرف</span>
-</button>
-<button class="w-full h-9 rounded-full bg-white text-on-surface-variant hover:text-primary hover:bg-surface-container border border-pink-200 text-xs font-semibold flex items-center justify-center gap-1 transition-all">
-<span class="material-symbols-outlined text-[17px]">inventory</span>
-<span>سفارش مجدد / شارژ انبار</span>
-</button>
-</div>
-</div>
-</div>
-</section>
-<!-- 3. MATERIAL USAGE LOG PER APPOINTMENT -->
-<section class="rounded-3xl bg-white/95 backdrop-blur-2xl p-6 border border-pink-100 shadow-luxury-md">
-<!-- Table Controls Header -->
-<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-pink-100">
-<div>
-<div class="flex items-center gap-2">
-<h2 class="text-lg font-bold text-on-surface tracking-tight">
-                لاگ دقیق مصرف متریال در نوبت‌های سالن (Appointment Material Log)
-              </h2>
-<span class="px-2.5 py-0.5 rounded-full bg-pink-100 text-primary text-[11px] font-bold">زنده / ترازوی هوشمند</span>
-</div>
-<p class="text-xs text-on-surface-variant mt-0.5">
-              محاسبه بهای تمام‌شده، سهم پرسنل و سود خالص سالن با کسر مستقیم از موجودی انبار
-            </p>
-</div>
-<!-- Controls: Filters & Search -->
-<div class="flex flex-wrap items-center gap-3">
-<!-- Search Inside Log -->
-<div class="relative w-64">
-<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-primary/40 text-[18px]">search</span>
-<input class="w-full h-9 pr-9 pl-3 text-xs bg-surface-container-low border border-pink-100 rounded-full text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none focus:border-primary transition-all" placeholder="جستجوی آرتیست یا کلاینت..." type="text"/>
-</div>
-<!-- Date pills -->
-<div class="flex items-center gap-1 p-1 bg-surface-container-low rounded-full border border-pink-100 text-xs">
-<button class="px-3 py-1 rounded-full bg-white text-primary font-bold shadow-sm">امروز</button>
-<button class="px-3 py-1 rounded-full text-on-surface-variant hover:text-on-surface">هفته جاری</button>
-<button class="px-3 py-1 rounded-full text-on-surface-variant hover:text-on-surface">کل ماه</button>
-</div>
-</div>
-</div>
-<!-- Luxury Data Table Container -->
-<div class="w-full overflow-x-auto mt-4">
-<table class="w-full text-right border-collapse min-w-[1100px]">
-<thead>
-<tr class="bg-surface-container-low/80 text-on-surface-variant text-xs font-bold border-b border-pink-100">
-<th class="py-3 px-4 rounded-r-2xl">زمان و نوبت</th>
-<th class="py-3 px-4">مشتری و پرونده</th>
-<th class="py-3 px-4">آرتیست سالن</th>
-<th class="py-3 px-4">فرمول دقیق مواد مصرف‌شده</th>
-<th class="py-3 px-4 text-center">حجم / وزن کل</th>
-<th class="py-3 px-4 text-center">بهای مواد</th>
-<th class="py-3 px-4 text-center">مبلغ فاکتور</th>
-<th class="py-3 px-4 text-center">سود خالص سالن</th>
-<th class="py-3 px-4 rounded-l-2xl text-center">کاردکس انبار</th>
-</tr>
-</thead>
-<tbody class="divide-y divide-pink-100/70 text-xs">
-<!-- ROW 1: Hair Treatment -->
-<tr class="hover:bg-pink-50/40 transition-colors group">
-<td class="py-4 px-4 whitespace-nowrap">
-<div class="flex flex-col">
-<span class="font-bold text-on-surface">۱۸ اردیبهشت - ۱۱:۳۰</span>
-<span class="text-[11px] text-on-surface-variant font-mono">#SRV-9042</span>
-</div>
-</td>
-<td class="py-4 px-4 whitespace-nowrap">
-<div class="flex items-center gap-2.5">
-<div class="w-8 h-8 rounded-full bg-pink-100 text-primary flex items-center justify-center font-bold text-xs shadow-sm">
-                      ف‌‌پ
-                    </div>
-<div class="flex flex-col">
-<span class="font-bold text-on-surface">فرنوش پیروز</span>
-<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-primary">
-<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
-                        VIP طلایی (#GLD-8821)
-                      </span>
-</div>
-</div>
-</td>
-<td class="py-4 px-4 whitespace-nowrap">
-<div class="flex flex-col">
-<span class="font-bold text-on-surface">مهسا تهرانی</span>
-<span class="text-[11px] text-on-surface-variant">مستر رنگ و احیا</span>
-</div>
-</td>
-<td class="py-4 px-4 max-w-xs">
-<div class="flex flex-col gap-1">
-<span class="inline-block p-1.5 rounded-lg bg-surface-container-low text-on-surface font-medium border border-pink-100 leading-relaxed text-[11px]">
-                      ۶۰ میل بوتاکس سرد + ۱۰ قطره پلکس No.1 + ۸۵ میل اکسیدان ۶٪
-                    </span>
-<span class="text-[10px] text-on-surface-variant">پروتکل تراپی موهای آسیب‌دیده با دکلره قبلی</span>
-</div>
-</td>
-<td class="py-4 px-4 whitespace-nowrap text-center font-mono font-bold text-on-surface">
-                  ۱۵۵ گرم کل
-                </td>
-<td class="py-4 px-4 whitespace-nowrap text-center text-red-600 font-bold font-num">
-                  ۲۴۵,۰۰۰ تومان
-                </td>
-<td class="py-4 px-4 whitespace-nowrap text-center font-bold text-on-surface font-num">
-                  ۲,۴۰۰,۰۰۰ تومان
-                </td>
-<td class="py-4 px-4 whitespace-nowrap text-center">
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold font-num border border-emerald-100 shadow-sm">
-<span class="material-symbols-outlined text-[14px]">trending_up</span>
-                    ۱,۳۱۵,۰۰۰ تومان
-                  </span>
-</td>
-<td class="py-4 px-4 whitespace-nowrap text-center">
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
-<span class="material-symbols-outlined text-[14px]">check_circle</span>
-                    کسر خودکار
-                  </span>
-</td>
-</tr>
-<!-- ROW 2: Nail Art / Polygel -->
-<tr class="hover:bg-pink-50/40 transition-colors group">
-<td class="py-4 px-4 whitespace-nowrap">
-<div class="flex flex-col">
-<span class="font-bold text-on-surface">۱۸ اردیبهشت - ۱۳:۱۵</span>
-<span class="text-[11px] text-on-surface-variant font-mono">#SRV-9045</span>
-</div>
-</td>
-<td class="py-4 px-4 whitespace-nowrap">
-<div class="flex items-center gap-2.5">
-<div class="w-8 h-8 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs shadow-sm">
-                      س‌م
-                    </div>
-<div class="flex flex-col">
-<span class="font-bold text-on-surface">سوگل مشیری</span>
-<span class="text-[10px] text-on-surface-variant">مشتری دائم (#GLD-9104)</span>
-</div>
-</div>
-</td>
-<td class="py-4 px-4 whitespace-nowrap">
-<div class="flex flex-col">
-<span class="font-bold text-on-surface">پریسا راد</span>
-<span class="text-[11px] text-on-surface-variant">آرتیست ناخن و اسپا</span>
-</div>
-</td>
-<td class="py-4 px-4 max-w-xs">
-<div class="flex flex-col gap-1">
-<span class="inline-block p-1.5 rounded-lg bg-surface-container-low text-on-surface font-medium border border-pink-100 leading-relaxed text-[11px]">
-                      ۱۴ میل پلی‌ژل نود کدا + ۳ میل بیس‌ژل کوکو + تاپ‌شاین دیاموند
-                    </span>
-<span class="text-[10px] text-on-surface-variant">ترمیم تخصصی ژورنالی دست و دیزاین فرنچ دائم</span>
-</div>
-</td>
-<td class="py-4 px-4 whitespace-nowrap text-center font-mono font-bold text-on-surface">
-                  ۱۹ گرم کل
-                </td>
-<td class="py-4 px-4 whitespace-nowrap text-center text-red-600 font-bold font-num">
-                  ۷۸,۰۰۰ تومان
-                </td>
-<td class="py-4 px-4 whitespace-nowrap text-center font-bold text-on-surface font-num">
-                  ۷۵۰,۰۰۰ تومان
-                </td>
-<td class="py-4 px-4 whitespace-nowrap text-center">
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold font-num border border-emerald-100 shadow-sm">
-<span class="material-symbols-outlined text-[14px]">trending_up</span>
-                    ۴۳۲,۰۰۰ تومان
-                  </span>
-</td>
-<td class="py-4 px-4 whitespace-nowrap text-center">
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
-<span class="material-symbols-outlined text-[14px]">check_circle</span>
-                    کسر خودکار
-                  </span>
-</td>
-</tr>
-<!-- ROW 3: Full Keratin Prime Treatment -->
-<tr class="hover:bg-pink-50/40 transition-colors group">
-<td class="py-4 px-4 whitespace-nowrap">
-<div class="flex flex-col">
-<span class="font-bold text-on-surface">۱۸ اردیبهشت - ۱۵:۰۰</span>
-<span class="text-[11px] text-on-surface-variant font-mono">#SRV-9048</span>
-</div>
-</td>
-<td class="py-4 px-4 whitespace-nowrap">
-<div class="flex items-center gap-2.5">
-<div class="w-8 h-8 rounded-full bg-rose-100 text-primary flex items-center justify-center font-bold text-xs shadow-sm">
-                      ن‌ر
-                    </div>
-<div class="flex flex-col">
-<span class="font-bold text-on-surface">نگین راستین</span>
-<span class="inline-flex items-center gap-1 text-[10px] font-semibold text-primary">
-<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
-                        VIP الماس (#GLD-7210)
-                      </span>
-</div>
-</div>
-</td>
-<td class="py-4 px-4 whitespace-nowrap">
-<div class="flex flex-col">
-<span class="font-bold text-on-surface">نگار رادفر</span>
-<span class="text-[11px] text-on-surface-variant">سرپرست لاین تراپی</span>
-</div>
-</td>
-<td class="py-4 px-4 max-w-xs">
-<div class="flex flex-col gap-1">
-<span class="inline-block p-1.5 rounded-lg bg-surface-container-low text-on-surface font-medium border border-pink-100 leading-relaxed text-[11px]">
-                      ۱۱۰ میل کراتین پرایم بیوتانیکس + ۲۰ میل روغن آرگان خالص
-                    </span>
-<span class="text-[10px] text-on-surface-variant">صافی شلاقی موهای بسیار پرپشت تا گودی کمر</span>
-</div>
-</td>
-<td class="py-4 px-4 whitespace-nowrap text-center font-mono font-bold text-on-surface">
-                  ۱۳۰ میلی‌لیتر
-                </td>
-<td class="py-4 px-4 whitespace-nowrap text-center text-red-600 font-bold font-num">
-                  ۳۵۴,۰۰۰ تومان
-                </td>
-<td class="py-4 px-4 whitespace-nowrap text-center font-bold text-on-surface font-num">
-                  ۳,۹۰۰,۰۰۰ تومان
-                </td>
-<td class="py-4 px-4 whitespace-nowrap text-center">
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold font-num border border-emerald-100 shadow-sm">
-<span class="material-symbols-outlined text-[14px]">trending_up</span>
-                    ۲,۲۱۰,۰۰۰ تومان
-                  </span>
-</td>
-<td class="py-4 px-4 whitespace-nowrap text-center">
-<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">
-<span class="material-symbols-outlined text-[14px]">check_circle</span>
-                    کسر خودکار
-                  </span>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-<!-- Table Footer & Pagination -->
-<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-5 mt-2 border-t border-pink-100 text-xs">
-<div class="flex items-center gap-2 text-on-surface-variant">
-<span>نمایش ۱ تا ۳ از کل ۲۸ تراکنش مصرف امروز</span>
-<span class="w-1 h-1 rounded-full bg-pink-300"></span>
-<span class="text-emerald-700 font-semibold flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px]">sensors</span>
-              ترازوی هوشمند سالن با سیستم همگام است
-            </span>
-</div>
-<div class="flex items-center gap-1.5">
-<button class="w-8 h-8 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center hover:bg-pink-100 transition-all">
-<span class="material-symbols-outlined text-[18px]">chevron_right</span>
-</button>
-<span class="w-8 h-8 rounded-full bg-primary text-white font-bold flex items-center justify-center shadow-sm">۱</span>
-<button class="w-8 h-8 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-pink-100 font-medium flex items-center justify-center transition-all">۲</button>
-<button class="w-8 h-8 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-pink-100 font-medium flex items-center justify-center transition-all">۳</button>
-<button class="w-8 h-8 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center hover:bg-pink-100 transition-all">
-<span class="material-symbols-outlined text-[18px]">chevron_left</span>
-</button>
-</div>
-</div>
-</section>
-</main>
-</div>
-</body></html>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <a href="inventory-advanced.html" class="btn btn-outline h-9 px-3 rounded-xl text-xs font-semibold text-slate-700 border-slate-200 hover:bg-slate-50 flex items-center gap-1.5 whitespace-nowrap">
+              <span class="material-symbols-outlined text-[16px] text-[#d23284]">scale</span>
+              <span>پایش میلی‌گرمی فرمولاسیون</span>
+            </a>
+            <button id="openGoodsEntryModalBtn" type="button" class="btn btn-primary h-9 px-4 rounded-xl text-xs font-semibold shadow-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>ثبت فاکتور ورود کالا</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. KPI Cards Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-2">
+            <span class="text-xs text-slate-500">کل تنوع اقلام موجود:</span>
+            <div class="flex items-baseline gap-1">
+              <span id="kpiTotalItems" class="text-2xl font-bold text-slate-900 price-val">۱۴۲</span>
+              <span class="text-xs text-slate-500">قلم کالا</span>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-2">
+            <span class="text-xs text-slate-500">اقلام در وضعیت بحرانی:</span>
+            <div class="flex items-baseline gap-1">
+              <span id="kpiCriticalItems" class="text-2xl font-bold text-red-500 price-val">۱</span>
+              <span class="text-xs text-slate-500">قلم زیر حداقل موجودی</span>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-2">
+            <span class="text-xs text-slate-500">ارزش کل ریالی انبار:</span>
+            <div class="flex items-baseline gap-1">
+              <span id="kpiInventoryValue" class="text-2xl font-bold text-[#d23284] price-val">۴۳,۳۸۰,۰۰۰</span>
+              <span class="text-xs text-slate-500">تومان</span>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-2">
+            <span class="text-xs text-slate-500">سفارشات در حال ارسال:</span>
+            <div class="flex items-baseline gap-1">
+              <span id="kpiPendingOrders" class="text-2xl font-bold text-emerald-600 price-val">۰</span>
+              <span class="text-xs text-slate-500">پارت جدید از برزیل</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Inventory Table -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h2 class="text-sm font-bold text-slate-800">موجودی انبار مرکزی شعبه الهیه</h2>
+            <div class="relative w-48 sm:w-64">
+              <input id="inventorySearchInput" class="placeholder:text-slate-400 input-field w-full h-8 pr-3 pl-8 text-xs bg-slate-50 border border-slate-200 rounded-xl" placeholder="فیلتر بر اساس نام کالا..." type="text"/>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse min-w-[700px] text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-700 font-bold">
+                  <th class="py-3 px-3 whitespace-nowrap">کد انبار (SKU)</th>
+                  <th class="py-3 px-3 whitespace-nowrap">نام کالا</th>
+                  <th class="py-3 px-3 whitespace-nowrap">دسته‌بندی</th>
+                  <th class="py-3 px-3 whitespace-nowrap">موجودی فعلی</th>
+                  <th class="py-3 px-3 whitespace-nowrap">حداقل آلارم</th>
+                  <th class="py-3 px-3 whitespace-nowrap">وضعیت تامین</th>
+                  <th class="py-3 px-3 whitespace-nowrap">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryTableBody" class="divide-y divide-slate-100 text-slate-600">
+                <tr>
+                  <td class="py-3 px-3 font-mono whitespace-nowrap">OLX-N3-100</td>
+                  <td class="py-3 px-3 font-bold text-slate-800 whitespace-nowrap">اولاپلکس No.3 هیر پرفکتور</td>
+                  <td class="py-3 px-3 whitespace-nowrap">هوم‌کر</td>
+                  <td class="py-3 px-3 font-mono font-bold whitespace-nowrap">۱۸ عدد</td>
+                  <td class="py-3 px-3 font-mono text-slate-400 whitespace-nowrap">۵ عدد</td>
+                  <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-bold">موجودی امن ✓</span></td>
+                  <td class="py-3 px-3 whitespace-nowrap"><button class="text-[#d23284] hover:underline font-semibold">ویرایش</button></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-mono whitespace-nowrap">KPRO-COL-500</td>
+                  <td class="py-3 px-3 font-bold text-slate-800 whitespace-nowrap">ماسک کلاژن K-Pro برزیلی</td>
+                  <td class="py-3 px-3 whitespace-nowrap">مصرف سالنی</td>
+                  <td class="py-3 px-3 font-mono font-bold text-red-600 whitespace-nowrap">۲ عدد</td>
+                  <td class="py-3 px-3 font-mono text-slate-400 whitespace-nowrap">۴ عدد</td>
+                  <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-red-50 text-red-700 text-[11px] font-bold">نیاز به سفارش فوری!</span></td>
+                  <td class="py-3 px-3 whitespace-nowrap"><button class="text-[#d23284] hover:underline font-semibold">سفارش کالا</button></td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-3 font-mono whitespace-nowrap">BRAE-SER-260</td>
+                  <td class="py-3 px-3 font-bold text-slate-800 whitespace-nowrap">سرم دوفاز محافظ حرارت Braé</td>
+                  <td class="py-3 px-3 whitespace-nowrap">هوم‌کر</td>
+                  <td class="py-3 px-3 font-mono font-bold whitespace-nowrap">۱۴ عدد</td>
+                  <td class="py-3 px-3 font-mono text-slate-400 whitespace-nowrap">۶ عدد</td>
+                  <td class="py-3 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-bold">موجودی امن ✓</span></td>
+                  <td class="py-3 px-3 whitespace-nowrap"><button class="text-[#d23284] hover:underline font-semibold">ویرایش</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+    </main>
+  </div>
+
+  <!-- Goods Entry Modal -->
+  <div id="goodsEntryModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 hidden overflow-y-auto">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200/80 shadow-2xl sm:max-w-xl w-full p-6 text-right space-y-5 sm:my-8 max-h-[90vh] overflow-y-auto animate-in fade-in duration-200">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-pink-50 border border-pink-100 text-[#d23284] flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">inventory</span>
+          </div>
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-800">ثبت فاکتور خرید و ورود اقلام جدید به انبار مرکزی</h3>
+            <p class="text-[11px] text-slate-400">ثبت محموله ورودی، بروزرسانی SKU و افزایش خودکار موجودی کاردکس</p>
+          </div>
+        </div>
+        <button id="closeGoodsEntryModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-700 flex items-center justify-center transition-colors">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <!-- Form Body -->
+      <form id="goodsEntryForm" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- انتخاب تامین‌کننده -->
+          <div class="space-y-1">
+            <label class="block text-xs font-semibold text-slate-700">شرکت تامین‌کننده / بازرگانی</label>
+            <select id="entrySupplier" class="input-field w-full h-10 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:border-[#d23284] focus:outline-none">
+              <option value="شرکت واردکننده اولاپلکس (پیشگامان زیبایی)">شرکت واردکننده اولاپلکس (پیشگامان زیبایی)</option>
+              <option value="هومن توکیو - بازرگانی متریال اورجینال ژاپن">هومن توکیو - بازرگانی متریال اورجینال ژاپن</option>
+              <option value="نمایندگی رسمی برزیل کاکائو بیوتی کیش">نمایندگی رسمی برزیل کاکائو بیوتی کیش</option>
+              <option value="کی‌پرو ایتالیا - شرکت آروین طب">کی‌پرو ایتالیا - شرکت آروین طب</option>
+            </select>
+          </div>
+
+          <!-- شماره فاکتور خرید -->
+          <div class="space-y-1">
+            <label class="block text-xs font-semibold text-slate-700">شماره فاکتور / حواله ورود</label>
+            <input id="entryInvoiceNumber" type="text" required placeholder="مثلاً INV-1403-882" value="INV-1403-882" class="input-field w-full h-10 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:border-[#d23284] focus:outline-none font-mono">
+          </div>
+
+          <!-- تاریخ خرید -->
+          <div class="space-y-1">
+            <label class="block text-xs font-semibold text-slate-700">تاریخ ثبت فاکتور</label>
+            <input id="entryInvoiceDate" type="text" required value="۱۴۰۳/۰۲/۲۸" class="input-field w-full h-10 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:border-[#d23284] focus:outline-none">
+          </div>
+
+          <!-- دسته‌بندی کالا -->
+          <div class="space-y-1">
+            <label class="block text-xs font-semibold text-slate-700">دسته‌بندی در انبار</label>
+            <select id="entryItemCategory" class="input-field w-full h-10 px-3 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:border-[#d23284] focus:outline-none">
+              <option value="مصرف سالنی">مصرف سالنی (مواد کراتین، رنگ، پلکس)</option>
+              <option value="هوم‌کر">هوم‌کر (مراقبت خانگی کلاینت)</option>
+              <option value="ابزار و تجهیزات">ابزار و ملزومات مصرفی</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- اقلام کالا -->
+        <div class="p-3.5 bg-slate-50/70 border border-slate-200/80 rounded-2xl space-y-3">
+          <div class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-[#d23284]">post_add</span>
+            <span>مشخصات قلم کالای ورودی:</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="block text-[11px] font-semibold text-slate-600">نام کامل کالا / متریال</label>
+              <input id="entryItemName" type="text" required placeholder="مثلاً بوتاکس مو کلاژن ریچس هیر" value="بوتاکس مو کلاژن ریچس هیر" class="input-field w-full h-9 px-3 text-xs bg-white border border-slate-200 rounded-xl focus:border-[#d23284] focus:outline-none">
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-[11px] font-semibold text-slate-600">کد انبار (SKU)</label>
+              <input id="entryItemSku" type="text" required placeholder="RCH-BTX-1000" value="RCH-BTX-1000" class="input-field w-full h-9 px-3 text-xs bg-white border border-slate-200 rounded-xl focus:border-[#d23284] focus:outline-none font-mono">
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-[11px] font-semibold text-slate-600">تعداد واحد ورودی</label>
+              <input id="entryItemQuantity" type="number" min="1" required value="12" class="input-field w-full h-9 px-3 text-xs bg-white border border-slate-200 rounded-xl focus:border-[#d23284] focus:outline-none font-mono">
+            </div>
+
+            <div class="space-y-1">
+              <label class="block text-[11px] font-semibold text-slate-600">حداقل نقطه سفارش (آلارم)</label>
+              <input id="entryItemMinAlarm" type="number" min="1" required value="4" class="input-field w-full h-9 px-3 text-xs bg-white border border-slate-200 rounded-xl focus:border-[#d23284] focus:outline-none font-mono">
+            </div>
+
+            <div class="sm:col-span-2 space-y-1">
+              <label class="block text-[11px] font-semibold text-slate-600">قیمت خرید هر واحد (تومان)</label>
+              <input id="entryItemUnitPrice" type="text" required value="۲,۴۰۰,۰۰۰" class="input-field w-full h-9 px-3 text-xs bg-white border border-slate-200 rounded-xl focus:border-[#d23284] focus:outline-none">
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Actions -->
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+          <button id="cancelGoodsEntryBtn" type="button" class="btn btn-outline h-10 px-4 rounded-xl text-xs font-semibold text-slate-600 border-slate-200 hover:bg-slate-50 cursor-pointer">
+            انصراف
+          </button>
+          <button id="submitGoodsEntryBtn" type="submit" class="btn btn-primary h-10 px-5 rounded-xl text-xs font-bold shadow-sm flex items-center gap-2 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">done_all</span>
+            <span>ثبت و بروزرسانی موجودی انبار</span>
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div id="inventoryToast" class="fixed bottom-6 left-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-800 text-xs">
+    <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+      <span class="material-symbols-outlined text-[16px]">check_circle</span>
+    </div>
+    <span id="inventoryToastMsg" class="font-medium">پیام سیستم</span>
+  </div>
+
+  <!-- Edit Inventory Item Modal (#editInventoryModal) -->
+  <div id="editInventoryModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 hidden overflow-y-auto">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200/80 shadow-2xl sm:max-w-md w-full p-6 text-right space-y-4 sm:my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-sm sm:text-base font-bold text-slate-800">ویرایش موجودی و مشخصات کالا</h3>
+        <button id="closeEditInventoryBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs cursor-pointer">✕</button>
+      </div>
+      <form id="editInventoryForm" class="space-y-3 text-xs">
+        <input type="hidden" id="editItemSkuHidden" />
+        <div class="space-y-1">
+          <label class="font-bold text-slate-700 block">نام کالا / متریال:</label>
+          <input id="editItemName" type="text" required class="w-full h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#d23284] focus:outline-none" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-700 block">دسته‌بندی:</label>
+            <select id="editItemCategory" class="w-full h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#d23284] focus:outline-none">
+              <option value="هوم‌کر">هوم‌کر</option>
+              <option value="مصرف سالنی">مصرف سالنی</option>
+              <option value="ابزار و تجهیزات">ابزار و تجهیزات</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-700 block">قیمت واحد (تومان):</label>
+            <input id="editItemPrice" type="number" min="0" required class="w-full h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#d23284] focus:outline-none font-mono" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-700 block">موجودی فعلی (عدد):</label>
+            <input id="editItemQty" type="number" min="0" required class="w-full h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#d23284] focus:outline-none font-mono font-bold" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-700 block">حداقل نقطه آلارم:</label>
+            <input id="editItemMinAlarm" type="number" min="1" required class="w-full h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#d23284] focus:outline-none font-mono" />
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" id="cancelEditInventoryBtn" class="h-9 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer">انصراف</button>
+          <button type="submit" class="btn btn-primary h-9 px-5 rounded-xl font-bold cursor-pointer">ذخیره تغییرات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Purchase Order Modal (#purchaseOrderModal) -->
+  <div id="purchaseOrderModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 hidden overflow-y-auto">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200/80 shadow-2xl sm:max-w-md w-full p-6 text-right space-y-4 sm:my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-sm sm:text-base font-bold text-slate-800">ثبت سفارش شارژ کالا به تامین‌کننده</h3>
+        <button id="closePurchaseOrderBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center text-xs cursor-pointer">✕</button>
+      </div>
+      <form id="purchaseOrderForm" class="space-y-3 text-xs">
+        <div class="p-3 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-between">
+          <span id="poItemNameLabel" class="font-bold text-slate-900">—</span>
+          <span id="poItemSkuLabel" class="font-mono text-[#d23284] font-bold">—</span>
+        </div>
+        <div class="space-y-1">
+          <label class="font-bold text-slate-700 block">تامین‌کننده رسمی:</label>
+          <select id="poSupplierSelect" class="w-full h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#d23284] focus:outline-none">
+            <option value="کی‌پرو ایتالیا - شرکت آروین طب">کی‌پرو ایتالیا - شرکت آروین طب</option>
+            <option value="شرکت واردکننده اولاپلکس">شرکت واردکننده اولاپلکس</option>
+            <option value="نمایندگی برزیل کاکائو بیوتی">نمایندگی برزیل کاکائو بیوتی</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-700 block">تعداد سفارش جدید:</label>
+            <input id="poOrderQty" type="number" min="1" value="12" required class="w-full h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#d23284] focus:outline-none font-mono font-bold" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-700 block">زمان تحویل پیش‌بینی‌شده:</label>
+            <input id="poExpectedDate" type="text" value="۳ روز کاری آینده" required class="w-full h-9 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:border-[#d23284] focus:outline-none" />
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" id="cancelPurchaseOrderBtn" class="h-9 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold cursor-pointer">انصراف</button>
+          <button type="submit" class="btn btn-primary h-9 px-5 rounded-xl font-bold cursor-pointer">ارسال درخواست سفارش</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      function toFa(num) {
+        return window.Security?.toPersianDigits ? window.Security.toPersianDigits(String(num)) : String(num);
+      }
+      function toEn(str) {
+        return window.Security?.toLatinDigits ? window.Security.toLatinDigits(String(str)) : String(str);
+      }
+      function esc(v) {
+        return window.Security?.sanitizeHTML ? window.Security.sanitizeHTML(String(v ?? '')) : String(v ?? '');
+      }
+      function fmtPrice(num) {
+        return window.Security?.formatToman ? window.Security.formatToman(Math.round(num)) : String(Math.round(num));
+      }
+
+      function showToast(message) {
+        var toast = document.getElementById('inventoryToast');
+        var msg = document.getElementById('inventoryToastMsg');
+        if (!toast || !msg) return;
+        msg.textContent = message;
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        clearTimeout(window._invToastTimer);
+        window._invToastTimer = setTimeout(function() {
+          toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 3500);
+      }
+
+      function getInventoryState() {
+        var db = window.SogandDB ? window.SogandDB.get() : null;
+        return {
+          items: Array.isArray(db?.inventory) ? db.inventory : [],
+          orders: Array.isArray(db?.purchaseOrders) ? db.purchaseOrders : []
+        };
+      }
+
+      function renderInventoryTable(filterTerm = '') {
+        var tableBody = document.getElementById('inventoryTableBody');
+        var kpiTotal = document.getElementById('kpiTotalItems');
+        var kpiCritical = document.getElementById('kpiCriticalItems');
+        var kpiValue = document.getElementById('kpiInventoryValue');
+        var kpiOrders = document.getElementById('kpiPendingOrders');
+        if (!tableBody) return;
+
+        var state = getInventoryState();
+        var q = String(filterTerm || '').trim().toLowerCase();
+        var filtered = !q ? state.items : state.items.filter(function(item) {
+          return [item.sku, item.name, item.category].join(' ').toLowerCase().includes(q);
+        });
+
+        var criticalCount = state.items.filter(i => Number(i.qty) < Number(i.minAlarm)).length;
+        var totalValuation = state.items.reduce((sum, i) => sum + ((Number(i.qty) || 0) * (Number(i.unitPrice) || 0)), 0);
+
+        if (kpiTotal) kpiTotal.textContent = toFa(state.items.length);
+        if (kpiCritical) kpiCritical.textContent = toFa(criticalCount);
+        if (kpiValue) kpiValue.textContent = fmtPrice(totalValuation);
+        if (kpiOrders) kpiOrders.textContent = toFa(state.orders.length);
+
+        if (filtered.length === 0) {
+          tableBody.innerHTML = '<tr><td colspan="7" class="py-8 text-center text-slate-400 text-xs">کالایی مطابق فیلتر یافت نشد.</td></tr>';
+          return;
+        }
+
+        tableBody.innerHTML = filtered.map(function(item) {
+          var isLow = Number(item.qty) < Number(item.minAlarm);
+          var statusBadge = isLow
+            ? '<span class="px-2 py-0.5 rounded-md bg-red-50 text-red-700 text-[11px] font-bold">نیاز به سفارش فوری!</span>'
+            : '<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 text-[11px] font-bold">موجودی امن ✓</span>';
+
+          return '<tr class="hover:bg-slate-50/70 transition-colors">'
+            + '<td class="py-3 px-3 font-mono whitespace-nowrap">' + esc(item.sku) + '</td>'
+            + '<td class="py-3 px-3 font-bold text-slate-800 whitespace-nowrap">' + esc(item.name) + '</td>'
+            + '<td class="py-3 px-3 whitespace-nowrap">' + esc(item.category) + '</td>'
+            + '<td class="py-3 px-3 font-mono font-bold ' + (isLow ? 'text-red-600' : 'text-slate-900') + ' whitespace-nowrap">' + toFa(item.qty) + ' عدد</td>'
+            + '<td class="py-3 px-3 font-mono text-slate-400 whitespace-nowrap">' + toFa(item.minAlarm) + ' عدد</td>'
+            + '<td class="py-3 px-3 whitespace-nowrap">' + statusBadge + '</td>'
+            + '<td class="py-3 px-3 whitespace-nowrap flex items-center gap-3">'
+            +   '<button type="button" onclick="window.openEditInventoryModal(\'' + esc(item.sku) + '\')" class="text-[#d23284] hover:underline font-semibold cursor-pointer">ویرایش</button>'
+            +   (isLow ? '<button type="button" onclick="window.openPurchaseOrderModal(\'' + esc(item.sku) + '\')" class="text-amber-700 hover:underline font-semibold cursor-pointer">سفارش کالا</button>' : '')
+            + '</td>'
+            + '</tr>';
+        }).join('');
+      }
+
+      window.openEditInventoryModal = function(sku) {
+        var state = getInventoryState();
+        var item = state.items.find(i => i.sku === sku);
+        if (!item) return;
+        document.getElementById('editItemSkuHidden').value = item.sku;
+        document.getElementById('editItemName').value = item.name;
+        document.getElementById('editItemCategory').value = item.category;
+        document.getElementById('editItemPrice').value = item.unitPrice || 1000000;
+        document.getElementById('editItemQty').value = item.qty;
+        document.getElementById('editItemMinAlarm').value = item.minAlarm;
+        document.getElementById('editInventoryModal')?.classList.remove('hidden');
+      };
+
+      window.openPurchaseOrderModal = function(sku) {
+        var state = getInventoryState();
+        var item = state.items.find(i => i.sku === sku);
+        if (!item) return;
+        document.getElementById('poItemNameLabel').textContent = item.name;
+        document.getElementById('poItemSkuLabel').textContent = item.sku;
+        document.getElementById('purchaseOrderModal')?.classList.remove('hidden');
+      };
+
+      document.addEventListener('DOMContentLoaded', function() {
+        var goodsModal = document.getElementById('goodsEntryModal');
+        var editModal = document.getElementById('editInventoryModal');
+        var poModal = document.getElementById('purchaseOrderModal');
+        var searchInput = document.getElementById('inventorySearchInput');
+
+        renderInventoryTable('');
+
+        document.getElementById('openGoodsEntryModalBtn')?.addEventListener('click', () => goodsModal?.classList.remove('hidden'));
+        document.getElementById('closeGoodsEntryModalBtn')?.addEventListener('click', () => goodsModal?.classList.add('hidden'));
+        document.getElementById('cancelGoodsEntryBtn')?.addEventListener('click', () => goodsModal?.classList.add('hidden'));
+
+        document.getElementById('closeEditInventoryBtn')?.addEventListener('click', () => editModal?.classList.add('hidden'));
+        document.getElementById('cancelEditInventoryBtn')?.addEventListener('click', () => editModal?.classList.add('hidden'));
+
+        document.getElementById('closePurchaseOrderBtn')?.addEventListener('click', () => poModal?.classList.add('hidden'));
+        document.getElementById('cancelPurchaseOrderBtn')?.addEventListener('click', () => poModal?.classList.add('hidden'));
+
+        [goodsModal, editModal, poModal].forEach(m => {
+          m?.addEventListener('click', (e) => { if (e.target === m) m.classList.add('hidden'); });
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            [goodsModal, editModal, poModal].forEach(m => m?.classList.add('hidden'));
+          }
+        });
+
+        searchInput?.addEventListener('input', () => renderInventoryTable(searchInput.value));
+
+        document.getElementById('goodsEntryForm')?.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          var sku = document.getElementById('entryItemSku').value.trim();
+          var name = document.getElementById('entryItemName').value.trim();
+          var category = document.getElementById('entryItemCategory').value;
+          var quantity = parseInt(document.getElementById('entryItemQuantity').value, 10) || 1;
+          var minAlarm = parseInt(document.getElementById('entryItemMinAlarm').value, 10) || 4;
+          var priceRaw = document.getElementById('entryItemUnitPrice').value;
+          var unitPrice = parseInt(toEn(priceRaw).replace(/[^0-9]/g, ''), 10) || 2400000;
+          if (!sku || !name) return;
+
+          if (window.SogandAPI?.isHttpEnvironment() && window.SogandAPI.getStoredToken('admin')) {
+            await window.SogandAPI.request('/api/v1/inventory/entries', {
+              method: 'POST',
+              body: {
+                sku,
+                title: name,
+                category,
+                supplier: document.getElementById('entrySupplier')?.value || 'تامین‌کننده سالن',
+                invoiceNumber: document.getElementById('entryInvoiceNumber')?.value || 'INV-1403',
+                invoiceDate: document.getElementById('entryInvoiceDate')?.value || '۱۴۰۳/۰۲/۲۸',
+                quantityAdded: quantity,
+                minAlarmQty: minAlarm,
+                unitPrice
+              },
+              authMode: 'admin'
+            });
+          }
+
+          var state = getInventoryState();
+          var items = [...state.items];
+          var existingIdx = items.findIndex(i => i.sku.toUpperCase() === sku.toUpperCase());
+          if (existingIdx !== -1) {
+            items[existingIdx] = { ...items[existingIdx], qty: Number(items[existingIdx].qty) + quantity, unitPrice };
+          } else {
+            items.unshift({ sku, name, category, qty: quantity, minAlarm, unitPrice });
+          }
+          if (window.SogandDB) window.SogandDB.save({ inventory: items });
+          goodsModal?.classList.add('hidden');
+          renderInventoryTable(searchInput?.value || '');
+          showToast('فاکتور ورود کالا با موفقیت ثبت و موجودی انبار مرکزی به‌روزرسانی شد.');
+        });
+
+        document.getElementById('editInventoryForm')?.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          var sku = document.getElementById('editItemSkuHidden').value;
+          var nextData = {
+            title: document.getElementById('editItemName').value.trim(),
+            category: document.getElementById('editItemCategory').value,
+            unitCost: parseInt(document.getElementById('editItemPrice').value, 10) || 0,
+            stockQty: Math.max(0, parseInt(document.getElementById('editItemQty').value, 10) || 0),
+            minAlarmQty: Math.max(1, parseInt(document.getElementById('editItemMinAlarm').value, 10) || 1)
+          };
+          if (window.SogandAPI?.isHttpEnvironment() && window.SogandAPI.getStoredToken('admin')) {
+            await window.SogandAPI.request('/api/v1/inventory/items/' + encodeURIComponent(sku), {
+              method: 'PATCH',
+              body: nextData,
+              authMode: 'admin'
+            });
+          }
+          var state = getInventoryState();
+          var items = state.items.map(function(i) {
+            if (i.sku !== sku) return i;
+            return {
+              ...i,
+              name: document.getElementById('editItemName').value.trim(),
+              category: document.getElementById('editItemCategory').value,
+              unitPrice: parseInt(document.getElementById('editItemPrice').value, 10) || 0,
+              qty: Math.max(0, parseInt(document.getElementById('editItemQty').value, 10) || 0),
+              minAlarm: Math.max(1, parseInt(document.getElementById('editItemMinAlarm').value, 10) || 1)
+            };
+          });
+          if (window.SogandDB) window.SogandDB.save({ inventory: items });
+          editModal?.classList.add('hidden');
+          renderInventoryTable(searchInput?.value || '');
+          showToast('موجودی و اطلاعات کالا با موفقیت ویرایش گردید.');
+        });
+
+        document.getElementById('purchaseOrderForm')?.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          var sku = document.getElementById('poItemSkuLabel').textContent;
+          var name = document.getElementById('poItemNameLabel').textContent;
+          var supplier = document.getElementById('poSupplierSelect').value;
+          var qty = parseInt(document.getElementById('poOrderQty').value, 10) || 10;
+          var expected = document.getElementById('poExpectedDate').value.trim();
+
+          if (window.SogandAPI?.isHttpEnvironment() && window.SogandAPI.getStoredToken('admin')) {
+            await window.SogandAPI.request('/api/v1/inventory/purchase-orders', {
+              method: 'POST',
+              body: { sku, supplier, requestedQty: qty, notes: expected },
+              authMode: 'admin'
+            });
+          }
+
+          var state = getInventoryState();
+          var orders = [{ id: 'PO-' + Date.now(), sku, name, supplier, qty, expected, status: 'pending' }, ...state.orders];
+          if (window.SogandDB) {
+            window.SogandDB.save({ purchaseOrders: orders });
+            window.SogandDB.addAuditLog(
+              'ثبت سفارش شارژ انبار (' + toFa(qty) + ' عدد ' + name + ') از ' + supplier,
+              window.AdminCore?.getSession()?.fullName || 'مدیر انبار',
+              'info'
+            );
+          }
+          poModal?.classList.add('hidden');
+          renderInventoryTable(searchInput?.value || '');
+          showToast('سفارش شارژ «' + name + '» (' + toFa(qty) + ' عدد) به تامین‌کننده ارسال شد.');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -88,19 +88,19 @@ module.exports = {
         "margin-mobile": "1.25rem"
       },
       fontFamily: {
-        sans: ["Vazirmatn", "Be Vietnam Pro", "sans-serif"],
-        display: ["Plus Jakarta Sans", "Vazirmatn", "sans-serif"],
-        "display-lg": ["Plus Jakarta Sans", "Vazirmatn", "sans-serif"],
-        "headline-xl": ["Plus Jakarta Sans", "Vazirmatn", "sans-serif"],
-        "headline-lg": ["Plus Jakarta Sans", "Vazirmatn", "sans-serif"],
-        "headline-md": ["Plus Jakarta Sans", "Vazirmatn", "sans-serif"],
-        "headline-sm": ["Plus Jakarta Sans", "Vazirmatn", "sans-serif"],
-        "body-lg": ["Be Vietnam Pro", "Vazirmatn", "sans-serif"],
-        "body-md": ["Be Vietnam Pro", "Vazirmatn", "sans-serif"],
-        "body-sm": ["Be Vietnam Pro", "Vazirmatn", "sans-serif"],
-        "label-lg": ["Be Vietnam Pro", "Vazirmatn", "sans-serif"],
-        "label-md": ["Be Vietnam Pro", "Vazirmatn", "sans-serif"],
-        "label-sm": ["Be Vietnam Pro", "Vazirmatn", "sans-serif"]
+        sans: ["Vazirmatn", "system-ui", "sans-serif"],
+        display: ["Vazirmatn", "system-ui", "sans-serif"],
+        "display-lg": ["Vazirmatn", "system-ui", "sans-serif"],
+        "headline-xl": ["Vazirmatn", "system-ui", "sans-serif"],
+        "headline-lg": ["Vazirmatn", "system-ui", "sans-serif"],
+        "headline-md": ["Vazirmatn", "system-ui", "sans-serif"],
+        "headline-sm": ["Vazirmatn", "system-ui", "sans-serif"],
+        "body-lg": ["Vazirmatn", "system-ui", "sans-serif"],
+        "body-md": ["Vazirmatn", "system-ui", "sans-serif"],
+        "body-sm": ["Vazirmatn", "system-ui", "sans-serif"],
+        "label-lg": ["Vazirmatn", "Be Vietnam Pro", "sans-serif"],
+        "label-md": ["Vazirmatn", "Be Vietnam Pro", "sans-serif"],
+        "label-sm": ["Vazirmatn", "Be Vietnam Pro", "sans-serif"]
       }
     }
   },

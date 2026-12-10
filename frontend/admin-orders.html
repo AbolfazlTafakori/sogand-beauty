@@ -1,0 +1,2231 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدیریت سفارشات فروشگاه هوم‌کر و ارسال مرسولات | پنل مدیریت سالن سوگند</title>
+  
+  <!-- Enterprise Security & Meta Tags -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="سامانه یکپارچه پردازش سفارشات آنلاین فروشگاه هوم‌کر، صدور حواله ارسال پیک تهران و کدهای رهگیری تیپاکس" />
+
+  <!-- Typography: Official Google Font Vazirmatn & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Tailwind CSS Engine & Global Theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#b10e6b",
+            "primary-container": "#d23284",
+            "primary-fixed": "#ffd9e4",
+            "primary-fixed-dim": "#ffb0cd",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#fffbff",
+            secondary: "#795649",
+            "secondary-container": "#ffd0bf",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#7a574a",
+            tertiary: "#38645c",
+            "tertiary-container": "#517d75",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#f4fffb",
+            surface: "#fff8f8",
+            "surface-container": "#ffe8ee",
+            "surface-container-low": "#fff0f3",
+            "surface-container-high": "#ffe0ea",
+            "surface-container-highest": "#fadae4",
+            "on-surface": "#28161d",
+            "on-surface-variant": "#574048",
+            background: "#fff8f8",
+            outline: "#8b7079",
+            "outline-variant": "#debec8"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="src/css/theme.css" />
+  <script type="module" src="src/js/main.js"></script>
+  <script type="module" src="src/js/navigator.js"></script>
+  <!-- Specialized Postal Print Styling -->
+  <style>
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printablePostalLabelsSheet, #printablePostalLabelsSheet * {
+        visibility: visible !important;
+      }
+      #printablePostalLabelsSheet {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 8mm !important;
+        background: white !important;
+      }
+    }
+  </style>
+</head>
+<body class="app-shell antialiased min-h-screen bg-[#fdf8fa] text-on-surface p-4 sm:p-6 lg:p-8 overflow-x-hidden">
+  
+  <!-- Ambient Lighting Accents -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 right-1/4 h-96 w-96 rounded-full bg-pink-100/50 blur-3xl"></div>
+    <div class="absolute top-1/3 -left-20 h-96 w-96 rounded-full bg-rose-100/30 blur-3xl"></div>
+  </div>
+
+  <!-- UNIFIED SIDEBAR-ONLY ADMIN LAYOUT SHELL (Max-1440px) -->
+  <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row gap-6 items-start w-full relative z-10">
+    
+    <!-- Right Admin Navigation Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 lg:sticky lg:top-6 bg-white p-5 rounded-2xl border border-[#debec8]/60 shadow-sm flex flex-col justify-between gap-6 text-right">
+      <div class="space-y-4">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-3 px-1 pb-3 border-b border-slate-100">
+          <div class="w-10 h-10 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center text-[#d23284] shrink-0 font-black text-sm">
+            SD
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">سالن و آکادمی سوگند</h2>
+            <p class="text-[11px] text-slate-500">پنل مدیریت یکپارچه سالن</p>
+          </div>
+        </div>
+
+        <!-- Primary CTA: ثبت سریع نوبت تلفنی -->
+        <a href="admin-quick-booking.html" class="btn btn-primary h-10 w-full rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">add_call</span>
+          <span>📞 ثبت سریع نوبت تلفنی</span>
+        </a>
+
+        <!-- Navigation Menu Links (13 Complete Links) -->
+                        <nav class="flex flex-col gap-1 text-xs">
+          <a href="admin-reception.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">grid_view</span>
+            <span>داشبورد پذیرش</span>
+          </a>
+          <a href="admin-quick-booking.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">phone_in_talk</span>
+            <span>ثبت سریع نوبت تلفنی</span>
+          </a>
+          <a href="admin-calendar.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+            <span>تقویم و نوبت‌دهی</span>
+          </a>
+          <a href="admin-services.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">design_services</span>
+            <span>تعرفه خدمات و تخفیف‌ها</span>
+          </a>
+          <a href="admin-orders.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap bg-[#d23284]/10 text-[#d23284] font-bold">
+            <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+            <span>سفارشات فروشگاه هوم‌کر</span>
+          </a>
+          <a href="admin-cms.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">post_add</span>
+            <span>مدیریت محتوا و مقالات (CMS)</span>
+          </a>
+          <a href="pos-cashier.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">payments</span>
+            <span>صندوق و پوز فروش</span>
+          </a>
+          <a href="client-crm.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">perm_contact_calendar</span>
+            <span>پرونده کلاینت‌ها (CRM)</span>
+          </a>
+          <a href="staff-shifts.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">schedule</span>
+            <span>شیفت و حضور پرسنل</span>
+          </a>
+          <a href="staff-portal.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">badge</span>
+            <span>پورتال آرتیست</span>
+          </a>
+          <a href="staff-commission.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">price_change</span>
+            <span>پورسانت و مالی</span>
+          </a>
+          <a href="inventory.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+            <span>انبار و ملزومات</span>
+          </a>
+          <a href="inventory-advanced.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">science</span>
+            <span>فرمولاسیون و میلی‌گرم</span>
+          </a>
+          <a href="admin-roles.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+            <span>مدیران و دسترسی‌ها (RBAC)</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom of Sidebar -->
+      <div class="pt-4 border-t border-slate-100 space-y-3">
+        <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="w-8 h-8 rounded-full bg-pink-100 text-[#d23284] flex items-center justify-center font-bold text-xs shrink-0">
+            س
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-slate-800 text-xs truncate">سوگند احمدی</div>
+            <div class="text-[10px] text-slate-400 truncate">مالک سالن (Super Admin)</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <a href="index.html" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors whitespace-nowrap text-[11px]" title="مشاهده سایت عمومی">
+            <span class="material-symbols-outlined text-[15px]">public</span>
+            <span>سایت عمومی</span>
+          </a>
+          <a href="admin-login.html" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium transition-colors whitespace-nowrap text-[11px]" title="خروج به پرتال ورود">
+            <span class="material-symbols-outlined text-[15px]">logout</span>
+            <span>خروج امن</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Left Main Workspace -->
+    <main class="flex-1 min-w-0 w-full space-y-6 text-right">
+      
+      <!-- Top Page Title Bar -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 text-xs text-[#d23284] font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#d23284] animate-pulse"></span>
+            <span>ماژول انبارداری، لجستیک و ارسال مرسولات هوم‌کر</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+            مدیریت سفارشات فروشگاه هوم‌کر و وضعیت ارسال
+          </h1>
+          <p class="text-xs text-slate-500">
+            بررسی فاکتورها، صدور برچسب پستی، پیگیری پیک اختصاصی تهران و ثبت کدهای رهگیری مرسولات شهرستان
+          </p>
+        </div>
+
+        <!-- Action Buttons (Only Primary CTA In Header) -->
+        <div class="flex items-center gap-2.5">
+          <button id="openNewOrderModalBtn" type="button" onclick="openNewOrderModal()" class="bg-[#d23284] hover:bg-[#b0246c] text-white px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2 shadow-sm cursor-pointer transition-all" title="ثبت سفارش جدید دستی">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            <span>+ ثبت سفارش جدید</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Quick Stat KPIs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
+          <div class="space-y-1">
+            <span class="text-xs text-slate-500 font-medium">سفارشات ثبت شده امروز</span>
+            <div id="kpiTodayOrdersCount" class="text-xl font-black text-slate-800">۱۸ سفارش</div>
+            <span class="text-[10px] text-emerald-600 font-bold">۱۲,۴۰۰,۰۰۰ تومان</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-pink-50 text-[#b10e6b] flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">shopping_bag</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
+          <div class="space-y-1">
+            <span class="text-xs text-slate-500 font-medium">در انتظار پردازش و بسته‌بندی</span>
+            <div id="kpiPendingOrdersCount" class="text-xl font-black text-amber-600">۶ مرسوله</div>
+            <span class="text-[10px] text-amber-700 font-bold">نیاز به اقدام انبار</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">inventory</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
+          <div class="space-y-1">
+            <span class="text-xs text-slate-500 font-medium">ارسال شده با پیک (تهران)</span>
+            <div class="text-xl font-black text-blue-700">۸ مرسوله</div>
+            <span class="text-[10px] text-slate-400">تحویل ۲ الی ۴ ساعته</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">moped</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
+          <div class="space-y-1">
+            <span class="text-xs text-slate-500 font-medium">تحویل تیپاکس و پست</span>
+            <div class="text-xl font-black text-purple-700">۴ بسته</div>
+            <span class="text-[10px] text-purple-700 font-bold">کد رهگیری صادر شد</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">local_shipping</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ORDERS TABLE SECTION -->
+      <section id="ordersTableSection" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden space-y-4 p-5">
+        
+        <!-- Filter Tabs Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-1.5 overflow-x-auto text-xs scrollbar-none" id="orderStatusFilters">
+            <button type="button" data-order-status="all" onclick="filterOrdersByStatus('all')" class="status-filter-btn px-3 py-1.5 rounded-lg bg-[#d23284] text-white font-bold shadow-xs whitespace-nowrap cursor-pointer transition-all">همه سفارش‌ها (<span id="filterCountAll">۴۲</span>)</button>
+            <button type="button" data-order-status="pending" onclick="filterOrdersByStatus('pending')" class="status-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-pink-50 whitespace-nowrap cursor-pointer transition-all">در انتظار پردازش (<span id="filterCountPending">۶</span>)</button>
+            <button type="button" data-order-status="shipped" onclick="filterOrdersByStatus('shipped')" class="status-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-pink-50 whitespace-nowrap cursor-pointer transition-all">ارسال شده (<span id="filterCountShipped">۲۸</span>)</button>
+            <button type="button" data-order-status="delivered" onclick="filterOrdersByStatus('delivered')" class="status-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-pink-50 whitespace-nowrap cursor-pointer transition-all">تحویل شده (<span id="filterCountDelivered">۵</span>)</button>
+            <button type="button" data-order-status="returned" onclick="filterOrdersByStatus('returned')" class="status-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-pink-50 whitespace-nowrap cursor-pointer transition-all">مرجوعی (<span id="filterCountReturned">۳</span>)</button>
+          </div>
+
+          <div class="relative w-full sm:w-64">
+            <input type="text" id="orderSearchInput" oninput="handleOrderSearch(this.value)" placeholder="جستجو با کد سفارش یا نام مشتری..." class="bg-white text-slate-900 placeholder:text-slate-400 w-full h-9 pr-9 pl-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+            <span class="material-symbols-outlined absolute right-2.5 top-2 text-slate-400 text-[18px]">search</span>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="overflow-x-auto scrollbar-thin scrollbar-thumb-pink-200">
+          <table class="w-full text-right border-collapse min-w-[700px] text-xs">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                <th class="p-3">کد سفارش و تاریخ</th>
+                <th class="p-3">مشتری و شماره تماس</th>
+                <th class="p-3">اقلام فاکتور</th>
+                <th class="p-3">مبلغ پرداختی</th>
+                <th class="p-3">وضعیت پرداخت</th>
+                <th class="p-3">روش و کد رهگیری ارسال</th>
+                <th class="p-3">وضعیت پردازش</th>
+                <th class="p-3 text-left">عملیات</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100" id="ordersTableBody">
+              <!-- Populated dynamically by Pagination Engine -->
+            </tbody>
+          </table>
+        </div>
+        <!-- Unified Table Footer Bar: Relocated Export/Print Actions & 25-Item Pagination Controls (NO footer tag) -->
+        <div id="ordersTableFooter" class="border-t border-slate-100 bg-slate-50/70 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-b-2xl">
+          
+          <!-- Left / Action Group (Bulk & Export Tools) -->
+          <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-start">
+            <button id="printPostalLabelsBtn" type="button" onclick="openPostalLabelsModal()" class="bg-white hover:bg-[#fff0f6] text-[#d23284] border border-[#f5c2da] px-4 py-2 rounded-xl font-bold text-xs flex items-center gap-2 shadow-2xs transition-all cursor-pointer" title="مشاهده و چاپ برچسب‌های پستی">
+              <span class="material-symbols-outlined text-[18px]">print</span>
+              <span>چاپ برچسب‌های پستی امروز</span>
+            </button>
+            <button id="exportExcelBtn" type="button" onclick="exportOrdersToExcel()" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 px-4 py-2 rounded-xl font-bold text-xs flex items-center gap-2 shadow-2xs transition-all cursor-pointer" title="دریافت فایل اکسل سفارشات">
+              <span class="material-symbols-outlined text-[18px] text-emerald-600">download</span>
+              <span>خروجی اکسل</span>
+            </button>
+          </div>
+
+          <!-- Right / Pagination Group -->
+          <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto justify-end text-xs" id="ordersPaginationContainer">
+            <span id="ordersRangeLabel" class="text-slate-500 font-medium whitespace-nowrap text-[11px] sm:text-xs">
+              نمایش ۱ تا ۲۵ از ۴۲ مرسوله (۲۵ مرسوله در هر صفحه)
+            </span>
+            <div class="flex items-center gap-1.5" id="ordersPagination">
+              <!-- Rendered dynamically by JavaScript Pagination Engine -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- POSTAL SHIPPING LABELS PRINT MODAL -->
+  <div id="printPostalLabelsModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+    <div class="bg-white w-full sm:max-w-4xl rounded-t-3xl sm:rounded-2xl p-5 sm:p-7 shadow-2xl space-y-5 text-right sm:my-8 border border-slate-100 max-h-[90vh] overflow-y-auto">
+      
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-pink-50 text-[#d23284] flex items-center justify-center font-bold">
+            <span class="material-symbols-outlined text-[22px]">local_shipping</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-slate-800">برچسب‌های پستی استاندارد مرسولات هوم‌کر</h3>
+            <p class="text-[11px] text-slate-400">صفحه چاپی استاندارد A4 شامل ۴ برچسب مشخصات فرستنده و گیرنده</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="triggerPostalPrint()" class="btn btn-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">print</span>
+            <span>پرینت برچسب‌ها (A4)</span>
+          </button>
+          <button type="button" onclick="closePostalLabelsModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs transition-colors cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable A4 Labels Container -->
+      <div id="printablePostalLabelsSheet" class="space-y-4">
+        
+        <!-- Sheet Header Info -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between text-xs text-slate-600">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>تاریخ صدور حواله: <strong>پنج‌شنبه، ۲۰ اردیبهشت ۱۴۰۳</strong></span>
+          </div>
+          <div>مرکز توزیع: <strong>انبار مرکزی سالن سوگند (الهیه تهران)</strong></div>
+        </div>
+
+        <!-- 4 Standardized Shipping Labels Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <!-- Label 1: ORD-8421 -->
+          <div class="border-2 border-dashed border-slate-300 rounded-2xl p-4 bg-white space-y-3 relative overflow-hidden shadow-2xs">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-pink-100 text-[#d23284]">🛵 پیک اکسپرس تهران</span>
+                <span class="font-mono text-xs font-bold text-slate-800">#ORD-8421</span>
+              </div>
+              <div class="text-[10px] text-slate-400 font-mono">BARCODE: 84210091</div>
+            </div>
+            
+            <!-- Sender -->
+            <div class="text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-100 space-y-0.5">
+              <div class="font-bold text-slate-700">فرستنده: سالن و آکادمی تخصصی زیبایی سوگند</div>
+              <div class="text-slate-500 text-[10px]">تهران، الهیه، خیابان آصف، برج بیوتی، طبقه ۳ • تلفن: ۰۲۱-۲۲۰۰۳۳۴۴</div>
+            </div>
+
+            <!-- Receiver -->
+            <div class="text-[11px] space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800">تحویل‌گیرنده: سحر رادمنش</span>
+                <span class="font-mono text-slate-600 font-bold" dir="ltr">0912-345-6789</span>
+              </div>
+              <div class="text-slate-600 leading-relaxed text-[11px]">نشانی: تهران، زعفرانیه، خیابان آصف، کوچه سوم، پلاک ۱۲، واحد ۴</div>
+              <div class="text-[10px] text-slate-400">کد پستی: ۱۹۸۵۷۳۴۲۱۱</div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-2 flex items-center justify-between text-[10px] text-slate-500">
+              <span>محتوا: پکیج هوم‌کر K-Pro (۳ عددی)</span>
+              <span>وزن: ۱۲۵۰ گرم</span>
+            </div>
+          </div>
+
+          <!-- Label 2: ORD-8420 -->
+          <div class="border-2 border-dashed border-slate-300 rounded-2xl p-4 bg-white space-y-3 relative overflow-hidden shadow-2xs">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">📦 تیپاکس پیشتاز</span>
+                <span class="font-mono text-xs font-bold text-slate-800">#ORD-8420</span>
+              </div>
+              <div class="text-[10px] text-amber-700 font-mono font-bold">TPX-982144510</div>
+            </div>
+            
+            <!-- Sender -->
+            <div class="text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-100 space-y-0.5">
+              <div class="font-bold text-slate-700">فرستنده: سالن و آکادمی تخصصی زیبایی سوگند</div>
+              <div class="text-slate-500 text-[10px]">تهران، الهیه، خیابان آصف، برج بیوتی، طبقه ۳ • تلفن: ۰۲۱-۲۲۰۰۳۳۴۴</div>
+            </div>
+
+            <!-- Receiver -->
+            <div class="text-[11px] space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800">تحویل‌گیرنده: دکتر بهناز صبوری</span>
+                <span class="font-mono text-slate-600 font-bold" dir="ltr">0912-888-2244</span>
+              </div>
+              <div class="text-slate-600 leading-relaxed text-[11px]">نشانی: اصفهان، خیابان چهارباغ بالا، مجتمع کوثر، طبقه ۲، واحد ۲۰</div>
+              <div class="text-[10px] text-slate-400">کد پستی: ۸۱۴۶۷۲۳۱۱۹</div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-2 flex items-center justify-between text-[10px] text-slate-500">
+              <span>محتوا: شامپو بدون سولفات مکس لیدی (۲ عدد)</span>
+              <span>وزن: ۹۰۰ گرم</span>
+            </div>
+          </div>
+
+          <!-- Label 3: ORD-8419 -->
+          <div class="border-2 border-dashed border-slate-300 rounded-2xl p-4 bg-white space-y-3 relative overflow-hidden shadow-2xs">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-900">📮 پست پیشتاز</span>
+                <span class="font-mono text-xs font-bold text-slate-800">#ORD-8419</span>
+              </div>
+              <div class="text-[10px] text-blue-700 font-mono font-bold">PST-7749102</div>
+            </div>
+            
+            <!-- Sender -->
+            <div class="text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-100 space-y-0.5">
+              <div class="font-bold text-slate-700">فرستنده: سالن و آکادمی تخصصی زیبایی سوگند</div>
+              <div class="text-slate-500 text-[10px]">تهران، الهیه، خیابان آصف، برج بیوتی، طبقه ۳ • تلفن: ۰۲۱-۲۲۰۰۳۳۴۴</div>
+            </div>
+
+            <!-- Receiver -->
+            <div class="text-[11px] space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800">تحویل‌گیرنده: مونا حسینی</span>
+                <span class="font-mono text-slate-600 font-bold" dir="ltr">0935-123-9988</span>
+              </div>
+              <div class="text-slate-600 leading-relaxed text-[11px]">نشانی: شیراز، معالی آباد، کوچه دوستان، پلاک ۵، واحد ۲</div>
+              <div class="text-[10px] text-slate-400">کد پستی: ۷۱۸۲۹۳۴۱۱۰</div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-2 flex items-center justify-between text-[10px] text-slate-500">
+              <span>محتوا: ماسک کوتیکول کلاژن فلورا اکتیو</span>
+              <span>وزن: ۶۵۰ گرم</span>
+            </div>
+          </div>
+
+          <!-- Label 4: ORD-8422 -->
+          <div class="border-2 border-dashed border-slate-300 rounded-2xl p-4 bg-white space-y-3 relative overflow-hidden shadow-2xs">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">📦 تیپاکس اکسپرس</span>
+                <span class="font-mono text-xs font-bold text-slate-800">#ORD-8422</span>
+              </div>
+              <div class="text-[10px] text-amber-700 font-mono font-bold">TPX-982144880</div>
+            </div>
+            
+            <!-- Sender -->
+            <div class="text-[11px] bg-slate-50 p-2.5 rounded-xl border border-slate-100 space-y-0.5">
+              <div class="font-bold text-slate-700">فرستنده: سالن و آکادمی تخصصی زیبایی سوگند</div>
+              <div class="text-slate-500 text-[10px]">تهران، الهیه، خیابان آصف، برج بیوتی، طبقه ۳ • تلفن: ۰۲۱-۲۲۰۰۳۳۴۴</div>
+            </div>
+
+            <!-- Receiver -->
+            <div class="text-[11px] space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-slate-800">تحویل‌گیرنده: نیلوفر کاظمی</span>
+                <span class="font-mono text-slate-600 font-bold" dir="ltr">0912-777-8899</span>
+              </div>
+              <div class="text-slate-600 leading-relaxed text-[11px]">نشانی: کرج، جهانشهر، خیابان کسری، ساختمان پزشکان میلاد، واحد ۵</div>
+              <div class="text-[10px] text-slate-400">کد پستی: ۳۱۴۹۸۷۲۱۱۰</div>
+            </div>
+
+            <div class="border-t border-slate-100 pt-2 flex items-center justify-between text-[10px] text-slate-500">
+              <span>محتوا: کرم کوتیکول و احیا فلورا اکتیو</span>
+              <span>وزن: ۸۵۰ گرم</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING SUCCESS TOAST NOTIFICATION -->
+  <div id="ordersToast" class="fixed bottom-6 left-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700 max-w-md">
+    <span id="ordersToastIcon" class="material-symbols-outlined text-emerald-400 text-[20px]">check_circle</span>
+    <span id="ordersToastMsg" class="text-xs font-medium">عملیات با موفقیت انجام شد.</span>
+  </div>
+
+  <!-- ORDER DETAILS & SHIPPING ADDRESS MODAL -->
+  <div id="viewAddressModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl p-6 shadow-xl space-y-5 text-right sm:my-8 max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-bold text-base text-slate-800 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[#b10e6b]">local_shipping</span>
+          <span>جزئیات مرسوله و نشانی تحویل گیرنده</span>
+        </h3>
+        <button onclick="closeOrderModal()" class="text-slate-400 hover:text-slate-600">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        
+        <!-- Order Header Info -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+          <div>
+            <span class="text-slate-400 block text-[10px]">شماره سفارش:</span>
+            <span id="modalOrderCode" class="font-mono font-bold text-slate-800">#ORD-8421</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[10px]">روش ارسال:</span>
+            <span id="modalShippingMethod" class="font-bold text-blue-700">پیک فوری تهران</span>
+          </div>
+        </div>
+
+        <!-- Recipient Details -->
+        <div class="space-y-1">
+          <span class="font-bold text-slate-700 block">نام تحویل‌گیرنده:</span>
+          <p id="modalCustomerName" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 font-semibold"></p>
+        </div>
+
+        <div class="space-y-1">
+          <span class="font-bold text-slate-700 block">شماره تماس اضطراری پیک:</span>
+          <p id="modalCustomerPhone" class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 font-mono text-left" dir="ltr"></p>
+        </div>
+
+        <div class="space-y-1">
+          <span class="font-bold text-slate-700 block">آدرس دقیق پستی:</span>
+          <p id="modalCustomerAddress" class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-slate-800 leading-relaxed"></p>
+        </div>
+
+        <div class="space-y-1">
+          <span class="font-bold text-slate-700 block">اقلام سفارش:</span>
+          <p id="modalOrderItems" class="p-2.5 rounded-xl bg-pink-50/50 border border-pink-100 text-[#b10e6b] font-medium"></p>
+        </div>
+
+        <!-- Live Order Status & Tracking Update -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <span class="font-bold text-slate-800 block">بروزرسانی وضعیت ارسال و رهگیری مرسوله:</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <select id="modalOrderStatusSelect" class="h-9 px-3 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs outline-none cursor-pointer">
+              <option value="pending">در انتظار پردازش و بسته‌بندی</option>
+              <option value="shipped">ارسال شده (پیک / تیپاکس)</option>
+              <option value="delivered">تحویل شده به مشتری</option>
+              <option value="returned">مرجوعی / عودت وجه</option>
+            </select>
+            <input id="modalTrackingCodeInput" type="text" placeholder="کد رهگیری پستی / پیک..." class="h-9 px-3 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs font-mono outline-none"/>
+          </div>
+          <button type="button" onclick="saveOrderStatusFromModal()" class="btn btn-primary w-full h-9 rounded-lg text-xs font-bold cursor-pointer">ذخیره وضعیت سفارش</button>
+        </div>
+
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-3 border-t border-slate-100">
+        <button onclick="copyModalAddress()" class="flex-1 py-2 rounded-xl border border-slate-300 font-bold text-xs hover:bg-slate-50 text-slate-700 flex items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">content_copy</span>
+          <span>کپی آدرس</span>
+        </button>
+        <button onclick="window.print()" class="flex-1 btn btn-primary py-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1">
+          <span class="material-symbols-outlined text-[16px]">print</span>
+          <span>چاپ برچسب پستی</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- MANUAL NEW ORDER CREATION MODAL -->
+  <div id="addNewOrderModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto" onclick="handleBackdropClick(event)">
+    <div class="bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-2xl p-5 sm:p-7 shadow-2xl space-y-5 text-right sm:my-8 border border-slate-100 max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
+      
+      <!-- Modal Header (div container, NO header tag to respect admin guardrails) -->
+      <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-pink-50 text-[#d23284] flex items-center justify-center font-bold">
+            <span class="material-symbols-outlined text-[22px]">add_shopping_cart</span>
+          </div>
+          <div>
+            <h3 class="font-bold text-base text-slate-800">ثبت سفارش جدید فروشگاه هومکر (ثبت دستی توسط ادمین)</h3>
+            <p class="text-[11px] text-slate-400">ثبت فاکتور سفارش دستی، حواله انبارداری و اختصاص کد رهگیری مرسوله</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeNewOrderModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs transition-colors cursor-pointer" title="بستن فرم">
+          ✕
+        </button>
+      </div>
+
+      <!-- Order Creation Form -->
+      <form id="newOrderForm" onsubmit="handleNewOrderSubmit(event)" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          
+          <!-- 1. Customer Name -->
+          <div class="space-y-1.5">
+            <label for="newOrderCustomerName" class="block text-xs font-bold text-slate-700">نام و نام خانوادگی مشتری <span class="text-rose-500">*</span></label>
+            <div class="relative">
+              <input type="text" id="newOrderCustomerName" required placeholder="مثال: پریناز کمالی" class="w-full h-10 pr-9 pl-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none bg-white text-slate-900" />
+              <span class="material-symbols-outlined absolute right-2.5 top-2.5 text-slate-400 text-[18px]">person</span>
+            </div>
+          </div>
+
+          <!-- 2. Mobile Phone -->
+          <div class="space-y-1.5">
+            <label for="newOrderCustomerPhone" class="block text-xs font-bold text-slate-700">شماره موبایل <span class="text-rose-500">*</span></label>
+            <div class="relative">
+              <input type="tel" id="newOrderCustomerPhone" required placeholder="0912-345-6789" dir="ltr" class="w-full h-10 pr-3 pl-9 rounded-xl border border-slate-300 text-xs font-mono focus:ring-2 focus:ring-[#d23284] focus:outline-none bg-white text-slate-900 text-left" />
+              <span class="material-symbols-outlined absolute left-2.5 top-2.5 text-slate-400 text-[18px]">call</span>
+            </div>
+          </div>
+
+          <!-- 3. Product Selection -->
+          <div class="space-y-1.5">
+            <label for="newOrderProductSelect" class="block text-xs font-bold text-slate-700">انتخاب اقلام سفارش (محصولات هومکر) <span class="text-rose-500">*</span></label>
+            <select id="newOrderProductSelect" onchange="handleProductSelectChange(this)" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none bg-white text-slate-900 cursor-pointer">
+              <option value="روغن موی اولاپلکس No.7 (۲ عدد)" data-price="۱,۴۵۰,۰۰۰">روغن موی اولاپلکس No.7 (۲ عدد)</option>
+              <option value="کرم کوتیکول و احیا فلورا اکتیو (۵۰۰ میل)" data-price="۲,۳۵۰,۰۰۰">کرم کوتیکول و احیا فلورا اکتیو (۵۰۰ میل)</option>
+              <option value="پکیج هوم‌کر K-Pro (۳ عددی) + سرم کریستال" data-price="۱,۸۵۰,۰۰۰">پکیج هوم‌کر K-Pro (۳ عددی) + سرم کریستال</option>
+              <option value="پک ترمیم اولاپلکس No.3 & No.4" data-price="۳,۲۰۰,۰۰۰">پک ترمیم اولاپلکس No.3 & No.4</option>
+              <option value="شامپو بدون سولفات مکس لیدی (۲ عدد)" data-price="۹۸۰,۰۰۰">شامپو بدون سولفات مکس لیدی (۲ عدد)</option>
+              <option value="ماسک موی کراتین کلاژن فلورا اکتیو" data-price="۱,۱۰۰,۰۰۰">ماسک موی کراتین کلاژن فلورا اکتیو</option>
+              <option value="روغن آرگان خالص مراکشی اصل" data-price="۷۵۰,۰۰۰">روغن آرگان خالص مراکشی اصل</option>
+              <option value="اسپری دوفاز ضدحرارت کراتین" data-price="۶۲۰,۰۰۰">اسپری دوفاز ضدحرارت کراتین</option>
+            </select>
+          </div>
+
+          <!-- 4. Amount Paid -->
+          <div class="space-y-1.5">
+            <label for="newOrderAmount" class="block text-xs font-bold text-slate-700">مبلغ پرداختی (تومان) <span class="text-rose-500">*</span></label>
+            <div class="relative">
+              <input type="text" id="newOrderAmount" required value="۱,۴۵۰,۰۰۰" placeholder="مثال: ۱,۴۵۰,۰۰۰" class="w-full h-10 pr-9 pl-3 rounded-xl border border-slate-300 text-xs font-mono font-bold focus:ring-2 focus:ring-[#d23284] focus:outline-none bg-white text-slate-900" />
+              <span class="material-symbols-outlined absolute right-2.5 top-2.5 text-slate-400 text-[18px]">payments</span>
+            </div>
+          </div>
+
+          <!-- 5. Payment Status -->
+          <div class="space-y-1.5">
+            <label for="newOrderPaymentStatus" class="block text-xs font-bold text-slate-700">وضعیت پرداخت <span class="text-rose-500">*</span></label>
+            <select id="newOrderPaymentStatus" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none bg-white text-slate-900 cursor-pointer">
+              <option value="online_success">آنلاین - موفق</option>
+              <option value="card_to_card">کارت به کارت</option>
+              <option value="cod">پرداخت در محل</option>
+            </select>
+          </div>
+
+          <!-- 6. Shipping Method -->
+          <div class="space-y-1.5">
+            <label for="newOrderShippingMethod" class="block text-xs font-bold text-slate-700">روش ارسال <span class="text-rose-500">*</span></label>
+            <select id="newOrderShippingMethod" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none bg-white text-slate-900 cursor-pointer">
+              <option value="courier">پیک فوری تهران</option>
+              <option value="tipax">تیپاکس پیشتاز</option>
+              <option value="post">پست پیشتاز</option>
+            </select>
+          </div>
+
+          <!-- Customer Address -->
+          <div class="sm:col-span-2 space-y-1.5">
+            <label for="newOrderAddress" class="block text-xs font-bold text-slate-700">آدرس دقیق پستی و مقصد تحویل (جهت صدور بارنامه)</label>
+            <textarea id="newOrderAddress" rows="2" placeholder="تهران، الهیه، خیابان فرشته، پلاک ۱۲، واحد ۴" class="w-full p-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none bg-white text-slate-900"></textarea>
+          </div>
+
+        </div>
+
+        <!-- Submit & Actions -->
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeNewOrderModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 font-bold text-xs text-slate-700 hover:bg-slate-50 transition-colors cursor-pointer">
+            انصراف
+          </button>
+          <button type="submit" id="submitNewOrderBtn" class="bg-[#d23284] hover:bg-[#b0246c] text-white px-5 py-2.5 rounded-xl font-bold text-xs shadow-md transition-all flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">check</span>
+            <span>ثبت نهایی سفارش و درج در جدول</span>
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. DATASET: 42 REALISTIC STORE ORDERS
+    // ==========================================
+    const ITEMS_PER_PAGE = 25;
+    let currentPage = 1;
+    let currentFilterStatus = 'all';
+    let currentSearchQuery = '';
+    let nextOrderCodeNum = 8424;
+    let serverOrdersMode = false;
+    let serverOrderCounts = null;
+    let serverPagination = null;
+    let serverProductsList = [];
+
+    function mapServerOrderToUi(o) {
+      const uiStatus = String(o.orderStatus || 'PENDING').toLowerCase();
+      const statusBadgeMap = {
+        pending: 'در انتظار بسته‌بندی',
+        shipped: 'ارسال شده',
+        delivered: 'تحویل شده به مشتری',
+        returned: 'مرجوع و تسویه شد'
+      };
+      const payMap = {
+        PAID: 'online_success',
+        PENDING: 'online_success',
+        CARD_TO_CARD: 'card_to_card',
+        COD: 'cod',
+        FAILED: 'returned'
+      };
+      const shipTitleMap = {
+        COURIER: 'پیک فوری تهران',
+        TIPAX: 'تیپاکس اکسپرس',
+        POST: 'پست پیشتاز'
+      };
+      const shipKey = String(o.shippingMethod || 'COURIER').toUpperCase();
+      const firstItem = Array.isArray(o.items) && o.items[0] ? o.items[0].title : 'سفارش فروشگاه';
+      const extraCount = Array.isArray(o.items) && o.items.length > 1 ? `+ ${toPersianDigits(o.items.length - 1)} قلم دیگر` : '';
+      return {
+        dbId: o.id,
+        code: String(o.orderCode || '').replace(/^#/, ''),
+        date: o.createdAt ? new Date(o.createdAt).toLocaleDateString('fa-IR') : 'امروز',
+        excelDate: o.createdAt ? new Date(o.createdAt).toISOString().slice(0, 10) : '۱۴۰۳/۰۲/۲۰',
+        clientName: o.customerName || 'مشتری',
+        clientPhone: o.customerPhone || '',
+        items: firstItem,
+        itemsSub: extraCount,
+        amount: String(o.totalAmount || 0),
+        paymentStatus: uiStatus === 'returned' ? 'returned' : (payMap[o.paymentStatus] || 'online_success'),
+        shippingMethod: shipKey.toLowerCase(),
+        shippingTitle: shipTitleMap[shipKey] || 'ارسال اکسپرس',
+        shippingSub: o.postalTrackingCode || (uiStatus === 'pending' ? 'در صف صدور بارنامه' : 'ثبت سیستمی'),
+        shippingSubClass: o.postalTrackingCode ? 'text-slate-500 font-mono' : 'text-amber-600 font-medium',
+        orderStatus: uiStatus,
+        statusBadgeText: statusBadgeMap[uiStatus] || 'در انتظار پردازش',
+        address: o.shippingAddress || 'تهران'
+      };
+    }
+
+    async function hydrateOrdersProductsSelect() {
+      if (!window.SogandAPI?.isHttpEnvironment?.()) return;
+      const res = await window.SogandAPI.getProducts();
+      if (res?.ok && Array.isArray(res.data) && res.data.length > 0) {
+        serverProductsList = res.data;
+        const sel = document.getElementById('newOrderProductSelect');
+        if (sel) {
+          sel.innerHTML = res.data.map(p =>
+            `<option value="${p.title}" data-product-id="${p.id}" data-price="${toPersianDigits(Number(p.price).toLocaleString('en-US'))}">${p.title} (${toPersianDigits(Number(p.price).toLocaleString('en-US'))} ت)</option>`
+          ).join('');
+          const firstOpt = sel.options[0];
+          const amtIn = document.getElementById('newOrderAmount');
+          if (firstOpt?.dataset.price && amtIn) amtIn.value = firstOpt.dataset.price;
+        }
+      }
+    }
+
+    async function fetchOrdersFromServer() {
+      if (!window.SogandAPI?.isHttpEnvironment?.() || !window.AdminCore?.getToken?.()) return false;
+      const statusParam = currentFilterStatus === 'all' ? 'all' : currentFilterStatus.toUpperCase();
+      const url = `/api/v1/orders?page=${currentPage}&limit=${ITEMS_PER_PAGE}&status=${encodeURIComponent(statusParam)}&search=${encodeURIComponent(currentSearchQuery)}`;
+      const res = await window.SogandAPI.request(url, { authMode: 'admin' });
+      if (!res?.ok || !res.data) return false;
+
+      serverOrdersMode = true;
+      serverOrderCounts = res.data.counts || { all: 0, PENDING: 0, SHIPPED: 0, DELIVERED: 0, RETURNED: 0 };
+      serverPagination = res.data.pagination || { page: currentPage, limit: ITEMS_PER_PAGE, totalItems: 0, totalPages: 1 };
+      const mapped = (res.data.orders || []).map(mapServerOrderToUi);
+      ALL_ORDERS.splice(0, ALL_ORDERS.length, ...mapped);
+      renderOrdersTable();
+      return true;
+    }
+
+    const ALL_ORDERS = [
+      // 1-6: Pending Orders (6 orders)
+      {
+        code: 'ORD-8423',
+        date: 'امروز - ۱۵:۴۰',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - ۱۵:۴۰',
+        clientName: 'المیرا شایگان',
+        clientPhone: '0936-554-4321',
+        items: 'روغن موی اولاپلکس No.7 (۲ عدد)',
+        itemsSub: '+ لوسیون آبرسان هیدراته',
+        amount: '۱,۴۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'post',
+        shippingTitle: 'پست پیشتاز (مشهد)',
+        shippingSub: 'در صف صدور بارنامه',
+        shippingSubClass: 'text-amber-600 font-medium',
+        orderStatus: 'pending',
+        statusBadgeText: 'در انتظار بسته‌بندی',
+        address: 'مشهد، بلوار سجاد، خیابان بهار، پلاک ۴۲، واحد ۱'
+      },
+      {
+        code: 'ORD-8422',
+        date: 'امروز - ۱۴:۵۰',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - ۱۴:۵۰',
+        clientName: 'نیلوفر کاظمی',
+        clientPhone: '0912-777-8899',
+        items: 'کرم کوتیکول و احیا فلورا اکتیو (۵۰۰ میل)',
+        itemsSub: '',
+        amount: '۲,۳۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'tipax',
+        shippingTitle: 'تیپاکس اکسپرس (کرج)',
+        shippingSub: 'آماده الصاق لیبل پستی',
+        shippingSubClass: 'text-amber-600 font-medium',
+        orderStatus: 'pending',
+        statusBadgeText: 'در صف آماده‌سازی',
+        address: 'کرج، جهانشهر، خیابان کسری، ساختمان پزشکان میلاد، واحد ۵'
+      },
+      {
+        code: 'ORD-8421',
+        date: 'امروز - ۱۴:۲۰',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - ۱۴:۲۰',
+        clientName: 'سحر رادمنش',
+        clientPhone: '0912-345-6789',
+        items: 'پکیج هوم‌کر K-Pro (۳ عددی)',
+        itemsSub: '+ سرم کریستال احیا',
+        amount: '۱,۸۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'در صف اعزام سفیر',
+        shippingSubClass: 'text-blue-600 font-mono',
+        orderStatus: 'pending',
+        statusBadgeText: 'در انتظار بسته‌بندی',
+        address: 'تهران، زعفرانیه، خیابان آصف، کوچه سوم، پلاک ۱۲، واحد ۴'
+      },
+      {
+        code: 'ORD-8420',
+        date: 'امروز - ۱۳:۴۵',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - ۱۳:۴۵',
+        clientName: 'مهسا انصاری',
+        clientPhone: '0935-444-2211',
+        items: 'شامپو بدون سولفات مکس لیدی (۲ عدد)',
+        itemsSub: '',
+        amount: '۹۸۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'tipax',
+        shippingTitle: 'تیپاکس پیشتاز (قزوین)',
+        shippingSub: 'در صف بسته‌بندی انبار',
+        shippingSubClass: 'text-amber-600 font-medium',
+        orderStatus: 'pending',
+        statusBadgeText: 'در صف آماده‌سازی',
+        address: 'قزوین، خیابان خیام شمالی، کوچه پرواز، پلاک ۱۸'
+      },
+      {
+        code: 'ORD-8419',
+        date: 'امروز - ۱۲:۳۰',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - ۱۲:۳۰',
+        clientName: 'بهاره یزدانی',
+        clientPhone: '0913-222-7788',
+        items: 'ماسک موی کراتین کلاژن فلورا اکتیو',
+        itemsSub: '',
+        amount: '۱,۱۰۰,۰۰۰',
+        paymentStatus: 'card_to_card',
+        shippingMethod: 'post',
+        shippingTitle: 'پست پیشتاز (یزد)',
+        shippingSub: 'در انتظار بارنامه پستی',
+        shippingSubClass: 'text-amber-600 font-medium',
+        orderStatus: 'pending',
+        statusBadgeText: 'در انتظار بسته‌بندی',
+        address: 'یزد، صفائیه، بلوار دانشگاه، مجتمع نگین، واحد ۳'
+      },
+      {
+        code: 'ORD-8418',
+        date: 'امروز - ۱۱:۵۰',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - ۱۱:۵۰',
+        clientName: 'شیدا صالحی',
+        clientPhone: '0912-666-4433',
+        items: 'روغن آرگان خالص مراکشی اصل',
+        itemsSub: '',
+        amount: '۷۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'هماهنگی اعزام سفیر',
+        shippingSubClass: 'text-blue-600 font-medium',
+        orderStatus: 'pending',
+        statusBadgeText: 'در صف آماده‌سازی',
+        address: 'تهران، سعادت‌آباد، خیابان صرافها، پلاک ۸'
+      },
+
+      // 7-34: Shipped Orders (28 orders)
+      {
+        code: 'ORD-8417',
+        date: 'امروز - ۱۳:۱۰',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - ۱۳:۱۰',
+        clientName: 'دکتر بهناز صبوری',
+        clientPhone: '0912-888-2244',
+        items: 'شامپو بدون سولفات مکس لیدی (۲ عدد)',
+        itemsSub: '',
+        amount: '۹۸۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'tipax',
+        shippingTitle: 'تیپاکس پیشتاز (اصفهان)',
+        shippingSub: 'TPX-982144510',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'کد رهگیری صادر شد',
+        address: 'اصفهان، خیابان چهارباغ بالا، مجتمع کوثر، طبقه ۲، واحد ۲۰'
+      },
+      {
+        code: 'ORD-8416',
+        date: 'امروز - ۱۱:۴۵',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - ۱۱:۴۵',
+        clientName: 'مونا حسینی',
+        clientPhone: '0935-123-9988',
+        items: 'ماسک کوتیکول کلاژن فلورا اکتیو',
+        itemsSub: '',
+        amount: '۱,۱۰۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'post',
+        shippingTitle: 'پست پیشتاز (شیراز)',
+        shippingSub: 'PST-7749102',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل باجه پست',
+        address: 'شیراز، معالی آباد، کوچه دوستان، پلاک ۵، واحد ۲'
+      },
+      {
+        code: 'ORD-8415',
+        date: 'امروز - ۱۰:۴۰',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - ۱۰:۴۰',
+        clientName: 'غزل فرامرزی',
+        clientPhone: '0912-555-8833',
+        items: 'پک ترمیم اولاپلکس No.3 & No.4',
+        itemsSub: '',
+        amount: '۳,۲۰۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'سفیر: علی رحمانی',
+        shippingSubClass: 'text-blue-600 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل سفیر پیک',
+        address: 'تهران، میرداماد، میدان مادر، خیابان وزیری‌پور، پلاک ۷'
+      },
+      {
+        code: 'ORD-8414',
+        date: 'امروز - ۱۰:۰۵',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - ۱۰:۰۵',
+        clientName: 'زهرا صادقی',
+        clientPhone: '0938-111-2233',
+        items: 'روغن موی اولاپلکس No.7',
+        itemsSub: '',
+        amount: '۷۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'post',
+        shippingTitle: 'پست پیشتاز (کرمانشاه)',
+        shippingSub: 'PST-9941028',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل باجه پست',
+        address: 'کرمانشاه، بلوار نوبهار، کوچه ۱۱۴، پلاک ۱۲'
+      },
+      {
+        code: 'ORD-8413',
+        date: 'امروز - ۰۹:۳۰',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - ۰۹:۳۰',
+        clientName: 'فرنوش امینی',
+        clientPhone: '0912-444-9900',
+        items: 'کرم کوتیکول فلورا اکتیو',
+        itemsSub: '',
+        amount: '۲,۳۵۰,۰۰۰',
+        paymentStatus: 'card_to_card',
+        shippingMethod: 'tipax',
+        shippingTitle: 'تیپاکس اکسپرس (قم)',
+        shippingSub: 'TPX-3329188',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'کد رهگیری صادر شد',
+        address: 'قم، سالاریه، فلکه میثم، خیابان بهاران، پلاک ۱۱'
+      },
+      {
+        code: 'ORD-8412',
+        date: 'امروز - ۰۸:۵۰',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - ۰۸:۵۰',
+        clientName: 'نگار حسینیان',
+        clientPhone: '0917-333-6677',
+        items: 'پکیج هوم‌کر K-Pro (۳ عددی)',
+        itemsSub: '',
+        amount: '۱,۸۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'سفیر: حسین باقری',
+        shippingSubClass: 'text-blue-600 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل سفیر پیک',
+        address: 'تهران، تجریش، خیابان فناخسرو، پلاک ۲۲'
+      },
+      {
+        code: 'ORD-8411',
+        date: 'دیروز - ۱۹:۱۰',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۹:۱۰',
+        clientName: 'الهام توکلی',
+        clientPhone: '0914-777-5544',
+        items: 'اسپری دوفاز ضدحرارت کراتین',
+        itemsSub: '',
+        amount: '۶۲۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'post',
+        shippingTitle: 'پست پیشتاز (ارومیه)',
+        shippingSub: 'PST-8812390',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل باجه پست',
+        address: 'ارومیه، خیابان دانشکده، کوچه چهاردهم، ساختمان افق'
+      },
+      {
+        code: 'ORD-8410',
+        date: 'دیروز - ۱۸:۴۰',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۸:۴۰',
+        clientName: 'پانته‌آ نادری',
+        clientPhone: '0912-999-1122',
+        items: 'کیت رنگساژ دودی نقره‌ای حرفه‌ای',
+        itemsSub: '',
+        amount: '۵۴۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'سفیر: مهدی قاسمی',
+        shippingSubClass: 'text-blue-600 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل سفیر پیک',
+        address: 'تهران، پاسداران، بوستان دوم، پلاک ۹'
+      },
+      {
+        code: 'ORD-8409',
+        date: 'دیروز - ۱۸:۱۵',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۸:۱۵',
+        clientName: 'سمیرا باقری',
+        clientPhone: '0937-222-4455',
+        items: 'روغن آرگان خالص مراکشی اصل',
+        itemsSub: '',
+        amount: '۷۵۰,۰۰۰',
+        paymentStatus: 'card_to_card',
+        shippingMethod: 'tipax',
+        shippingTitle: 'تیپاکس اکسپرس (سمنان)',
+        shippingSub: 'TPX-6619023',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'کد رهگیری صادر شد',
+        address: 'سمنان، میدان سعدی، خیابان باغ فردوس، پلاک ۳'
+      },
+      {
+        code: 'ORD-8408',
+        date: 'دیروز - ۱۷:۳۰',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۷:۳۰',
+        clientName: 'ملیکا رضوانی',
+        clientPhone: '0912-111-7788',
+        items: 'پک ترمیم اولاپلکس No.3 & No.4',
+        itemsSub: '',
+        amount: '۳,۲۰۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'سفیر: علی رحمانی',
+        shippingSubClass: 'text-blue-600 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل سفیر پیک',
+        address: 'تهران، نیاوران، خیابان یاسر، کوچه تبریزی، پلاک ۴'
+      },
+      {
+        code: 'ORD-8407',
+        date: 'دیروز - ۱۶:۴۵',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۶:۴۵',
+        clientName: 'کیمیا اسدی',
+        clientPhone: '0918-333-2211',
+        items: 'ماسک موی کراتین کلاژن فلورا اکتیو',
+        itemsSub: '',
+        amount: '۱,۱۰۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'post',
+        shippingTitle: 'پست پیشتاز (همدان)',
+        shippingSub: 'PST-4419082',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل باجه پست',
+        address: 'همدان، خیابان بوعلی، کوچه دادگستری، پلاک ۱۶'
+      },
+      {
+        code: 'ORD-8406',
+        date: 'دیروز - ۱۶:۱۰',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۶:۱۰',
+        clientName: 'عسل مقدسی',
+        clientPhone: '0912-888-5522',
+        items: 'پکیج هوم‌کر K-Pro (۳ عددی)',
+        itemsSub: '',
+        amount: '۱,۸۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'سفیر: حسین باقری',
+        shippingSubClass: 'text-blue-600 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل سفیر پیک',
+        address: 'تهران، ونک، خیابان ملاصدرا، کوچه شاد، پلاک ۲۰'
+      },
+      {
+        code: 'ORD-8405',
+        date: 'دیروز - ۱۵:۲۰',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۵:۲۰',
+        clientName: 'ترانه میرزایی',
+        clientPhone: '0936-777-1199',
+        items: 'روغن موی اولاپلکس No.7 (۲ عدد)',
+        itemsSub: '',
+        amount: '۱,۴۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'tipax',
+        shippingTitle: 'تیپاکس پیشتاز (اهواز)',
+        shippingSub: 'TPX-9982143',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'کد رهگیری صادر شد',
+        address: 'اهواز، کیانپارس، خیابان ۵ غربی، مجتمع فارابی'
+      },
+      {
+        code: 'ORD-8404',
+        date: 'دیروز - ۱۴:۳۵',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۴:۳۵',
+        clientName: 'رومینا کیانی',
+        clientPhone: '0913-666-3344',
+        items: 'شامپو بدون سولفات مکس لیدی (۲ عدد)',
+        itemsSub: '',
+        amount: '۹۸۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'post',
+        shippingTitle: 'پست پیشتاز (کاشان)',
+        shippingSub: 'PST-1192840',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل باجه پست',
+        address: 'کاشان، خیابان امیرکبیر، کوچه بوستان، پلاک ۵'
+      },
+      {
+        code: 'ORD-8403',
+        date: 'دیروز - ۱۳:۵۰',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۳:۵۰',
+        clientName: 'یاسمن معتمدی',
+        clientPhone: '0912-555-1234',
+        items: 'کرم کوتیکول و احیا فلورا اکتیو',
+        itemsSub: '',
+        amount: '۲,۳۵۰,۰۰۰',
+        paymentStatus: 'card_to_card',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'سفیر: مهدی قاسمی',
+        shippingSubClass: 'text-blue-600 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل سفیر پیک',
+        address: 'تهران، شهرک غرب، فاز ۱، خیابان ایران‌زمین، پلاک ۳'
+      },
+      {
+        code: 'ORD-8402',
+        date: 'دیروز - ۱۲:۴۰',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۲:۴۰',
+        clientName: 'تارا خسروی',
+        clientPhone: '0911-333-8899',
+        items: 'اسپری دوفاز ضدحرارت کراتین',
+        itemsSub: '',
+        amount: '۶۲۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'post',
+        shippingTitle: 'پست پیشتاز (گرگان)',
+        shippingSub: 'PST-5529184',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'مرسوله ارسال شد',
+        address: 'گرگان، خیابان شالیکوبی، عدالت ۲۱، ساختمان امید'
+      },
+      {
+        code: 'ORD-8401',
+        date: 'دیروز - ۱۱:۱۵',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۱:۱۵',
+        clientName: 'نیکی افشار',
+        clientPhone: '0912-444-1188',
+        items: 'پک ترمیم اولاپلکس No.3 & No.4',
+        itemsSub: '',
+        amount: '۳,۲۰۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'سفیر: علی رحمانی',
+        shippingSubClass: 'text-blue-600 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل سفیر پیک',
+        address: 'تهران، ولنجک، خیابان چهاردهم، پلاک ۱۸، واحد ۲'
+      },
+      {
+        code: 'ORD-8400',
+        date: 'دیروز - ۱۰:۰۰',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۰:۰۰',
+        clientName: 'طناز ابراهیمی',
+        clientPhone: '0935-888-9922',
+        items: 'ماسک کوتیکول کلاژن فلورا اکتیو',
+        itemsSub: '',
+        amount: '۱,۱۰۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'tipax',
+        shippingTitle: 'تیپاکس اکسپرس (زنجان)',
+        shippingSub: 'TPX-8829103',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'کد رهگیری صادر شد',
+        address: 'زنجان، شهرک کارمندان، فاز ۲، خیابان هفتم'
+      },
+      {
+        code: 'ORD-8399',
+        date: 'دیروز - ۰۹:۲۰',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۰۹:۲۰',
+        clientName: 'درسا شفیعی',
+        clientPhone: '0912-333-7744',
+        items: 'روغن آرگان خالص مراکشی اصل',
+        itemsSub: '',
+        amount: '۷۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'سفیر: حسین باقری',
+        shippingSubClass: 'text-blue-600 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل سفیر پیک',
+        address: 'تهران، گیشا، خیابان بیست و یکم، پلاک ۳۰'
+      },
+      // Items 26 to 42 (Page 2 on 25 items-per-page)
+      {
+        code: 'ORD-8398',
+        date: 'پریروز - ۱۹:۴۰',
+        excelDate: '۱۴۰۳/۰۲/۱۸ - ۱۹:۴۰',
+        clientName: 'بیتا پارسا',
+        clientPhone: '0915-222-8811',
+        items: 'پکیج هوم‌کر K-Pro (۳ عددی)',
+        itemsSub: '',
+        amount: '۱,۸۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'post',
+        shippingTitle: 'پست پیشتاز (نیشابور)',
+        shippingSub: 'PST-1102938',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل باجه مبدا',
+        address: 'نیشابور، خیابان فردوسی جنوبی، کوچه شقایق'
+      },
+      {
+        code: 'ORD-8397',
+        date: 'پریروز - ۱۸:۳۰',
+        excelDate: '۱۴۰۳/۰۲/۱۸ - ۱۸:۳۰',
+        clientName: 'آیناز حیدری',
+        clientPhone: '0912-999-3355',
+        items: 'شامپو بدون سولفات مکس لیدی',
+        itemsSub: '',
+        amount: '۹۸۰,۰۰۰',
+        paymentStatus: 'card_to_card',
+        shippingMethod: 'tipax',
+        shippingTitle: 'تیپاکس پیشتاز (ساری)',
+        shippingSub: 'TPX-4491028',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'کد رهگیری صادر شد',
+        address: 'ساری، خیابان فرهنگ، کوچه پیوندی، پلاک ۱۱'
+      },
+      {
+        code: 'ORD-8396',
+        date: 'پریروز - ۱۷:۵۰',
+        excelDate: '۱۴۰۳/۰۲/۱۸ - ۱۷:۵۰',
+        clientName: 'تینا یوسفی',
+        clientPhone: '0936-444-1177',
+        items: 'روغن موی اولاپلکس No.7',
+        itemsSub: '',
+        amount: '۱,۴۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'سفیر: مهدی قاسمی',
+        shippingSubClass: 'text-blue-600 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل سفیر پیک',
+        address: 'تهران، یوسف‌آباد، خیابان اسدآبادی، نبش خیابان ۳۴'
+      },
+      {
+        code: 'ORD-8395',
+        date: 'پریروز - ۱۶:۴۰',
+        excelDate: '۱۴۰۳/۰۲/۱۸ - ۱۶:۴۰',
+        clientName: 'پروانه سلیمی',
+        clientPhone: '0917-888-2233',
+        items: 'کرم کوتیکول و احیا فلورا اکتیو',
+        itemsSub: '',
+        amount: '۲,۳۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'post',
+        shippingTitle: 'پست پیشتاز (بوشهر)',
+        shippingSub: 'PST-7729103',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'ارسال با بارنامه هوایی',
+        address: 'بوشهر، خیابان بهشت صادق، کوچه دریا ۱۲'
+      },
+      {
+        code: 'ORD-8394',
+        date: 'پریروز - ۱۵:۲۰',
+        excelDate: '۱۴۰۳/۰۲/۱۸ - ۱۵:۲۰',
+        clientName: 'سودابه نوری',
+        clientPhone: '0912-777-6655',
+        items: 'پک ترمیم اولاپلکس No.3 & No.4',
+        itemsSub: '',
+        amount: '۳,۲۰۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'سفیر: علی رحمانی',
+        shippingSubClass: 'text-blue-600 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل سفیر شد',
+        address: 'تهران، خیابان شریعتی، بالاتر از پل رومی، پلاک ۴'
+      },
+      {
+        code: 'ORD-8393',
+        date: 'پریروز - ۱۴:۰۰',
+        excelDate: '۱۴۰۳/۰۲/۱۸ - ۱۴:۰۰',
+        clientName: 'هنگامه مرادی',
+        clientPhone: '0938-555-7722',
+        items: 'اسپری دوفاز ضدحرارت کراتین',
+        itemsSub: '',
+        amount: '۶۲۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'tipax',
+        shippingTitle: 'تیپاکس پیشتاز (خرم‌آباد)',
+        shippingSub: 'TPX-3319028',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'در صف ارسال جاده‌ای',
+        address: 'خرم‌آباد، خیابان انقلاب، نبش کوچه دلفان'
+      },
+      {
+        code: 'ORD-8392',
+        date: 'پریروز - ۱۲:۳۰',
+        excelDate: '۱۴۰۳/۰۲/۱۸ - ۱۲:۳۰',
+        clientName: 'پردیس دادخواه',
+        clientPhone: '0912-222-9944',
+        items: 'روغن آرگان خالص اصل',
+        itemsSub: '',
+        amount: '۷۵۰,۰۰۰',
+        paymentStatus: 'card_to_card',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'سفیر: حسین باقری',
+        shippingSubClass: 'text-blue-600 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'سفیر تحویل گرفت',
+        address: 'تهران، سیدخندان، خیابان جلفا، پلاک ۱۱'
+      },
+      {
+        code: 'ORD-8391',
+        date: 'پریروز - ۱۱:۰۰',
+        excelDate: '۱۴۰۳/۰۲/۱۸ - ۱۱:۰۰',
+        clientName: 'شقایق فلاح',
+        clientPhone: '0914-111-8833',
+        items: 'ماسک موی کراتین کلاژن',
+        itemsSub: '',
+        amount: '۱,۱۰۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'post',
+        shippingTitle: 'پست پیشتاز (اردبیل)',
+        shippingSub: 'PST-9918234',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل اداره پست',
+        address: 'اردبیل، خیابان امام خمینی، کوچه طوی، پلاک ۷'
+      },
+      {
+        code: 'ORD-8390',
+        date: 'پریروز - ۰۹:۴۰',
+        excelDate: '۱۴۰۳/۰۲/۱۸ - ۰۹:۴۰',
+        clientName: 'شیوا جاوید',
+        clientPhone: '0912-888-3311',
+        items: 'پکیج هوم‌کر K-Pro (۳ عددی)',
+        itemsSub: '',
+        amount: '۱,۸۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'tipax',
+        shippingTitle: 'تیپاکس پیشتاز (بندرعباس)',
+        shippingSub: 'TPX-7749102',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'shipped',
+        statusBadgeText: 'تحویل مرکز توزیع شد',
+        address: 'بندرعباس، بلوار امام خمینی، روبروی مصلی، پلاک ۱۴'
+      },
+
+      // 35-39: Delivered Orders (5 orders)
+      {
+        code: 'ORD-8389',
+        date: 'امروز - ۱۰:۱۵',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - ۱۰:۱۵',
+        clientName: 'پریسا گودرزی',
+        clientPhone: '0912-777-1122',
+        items: 'روغن آرگان خالص مراکشی اصل',
+        itemsSub: '',
+        amount: '۷۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'تحویل داده شد',
+        shippingSubClass: 'text-emerald-600 font-bold',
+        orderStatus: 'delivered',
+        statusBadgeText: 'تکمیل شده',
+        address: 'تهران، فرمانیه، خیابان سنبل، پلاک ۸، واحد ۳'
+      },
+      {
+        code: 'ORD-8388',
+        date: 'دیروز - ۱۸:۳۰',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۸:۳۰',
+        clientName: 'فاطمه نوری',
+        clientPhone: '0915-333-4455',
+        items: 'پک ترمیم اولاپلکس No.3 & No.4',
+        itemsSub: '',
+        amount: '۳,۲۰۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'tipax',
+        shippingTitle: 'تیپاکس پیشتاز (تبریز)',
+        shippingSub: 'تحویل گیرنده شد',
+        shippingSubClass: 'text-emerald-600 font-bold',
+        orderStatus: 'delivered',
+        statusBadgeText: 'تکمیل شده',
+        address: 'تبریز، خیابان ولیعصر، فلکه بزرگ، کوچه سینا، پلاک ۹'
+      },
+      {
+        code: 'ORD-8387',
+        date: 'پریروز - ۱۶:۱۰',
+        excelDate: '۱۴۰۳/۰۲/۱۸ - ۱۶:۱۰',
+        clientName: 'هما اشرفی',
+        clientPhone: '0912-666-1188',
+        items: 'کرم کوتیکول فلورا اکتیو',
+        itemsSub: '',
+        amount: '۲,۳۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'تحویل داده شد',
+        shippingSubClass: 'text-emerald-600 font-bold',
+        orderStatus: 'delivered',
+        statusBadgeText: 'تکمیل شده',
+        address: 'تهران، ولنجک، خیابان ساسان، پلاک ۱۰'
+      },
+      {
+        code: 'ORD-8386',
+        date: '۳ روز پیش - ۱۱:۲۰',
+        excelDate: '۱۴۰۳/۰۲/۱۷ - ۱۱:۲۰',
+        clientName: 'فرزانه جهان‌بخش',
+        clientPhone: '0935-777-4422',
+        items: 'شامپو بدون سولفات مکس لیدی (۲ عدد)',
+        itemsSub: '',
+        amount: '۹۸۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'post',
+        shippingTitle: 'پست پیشتاز (کیش)',
+        shippingSub: 'تحویل موفق به گیرنده',
+        shippingSubClass: 'text-emerald-600 font-bold',
+        orderStatus: 'delivered',
+        statusBadgeText: 'تکمیل شده',
+        address: 'کیش، شهرک صدف، فاز ۴، خیابان مروارید، برج آوا'
+      },
+      {
+        code: 'ORD-8385',
+        date: '۴ روز پیش - ۱۴:۳۰',
+        excelDate: '۱۴۰۳/۰۲/۱۶ - ۱۴:۳۰',
+        clientName: 'آوا مظاهری',
+        clientPhone: '0912-333-5566',
+        items: 'روغن موی اولاپلکس No.7',
+        itemsSub: '',
+        amount: '۱,۴۵۰,۰۰۰',
+        paymentStatus: 'online_success',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک فوری تهران',
+        shippingSub: 'تحویل موفق به مشتری',
+        shippingSubClass: 'text-emerald-600 font-bold',
+        orderStatus: 'delivered',
+        statusBadgeText: 'تکمیل شده',
+        address: 'تهران، پاسداران، خیابان گلستان پنجم، پلاک ۱۲'
+      },
+
+      // 40-42: Returned Orders (3 orders)
+      {
+        code: 'ORD-8384',
+        date: 'دیروز - ۱۲:۱۰',
+        excelDate: '۱۴۰۳/۰۲/۱۹ - ۱۲:۱۰',
+        clientName: 'سحر بیات',
+        clientPhone: '0939-222-3344',
+        items: 'اسپری دوفاز ضدحرارت کراتین',
+        itemsSub: 'آسیب کارتن در حمل',
+        amount: '۶۲۰,۰۰۰',
+        paymentStatus: 'returned',
+        shippingMethod: 'tipax',
+        shippingTitle: 'مرجوعی تیپاکس (رشت)',
+        shippingSub: 'RET-44910',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'returned',
+        statusBadgeText: 'مرجوع و تسویه شد',
+        address: 'رشت، گلسار، خیابان ۱۰۸، پلاک ۱۴'
+      },
+      {
+        code: 'ORD-8383',
+        date: 'پریروز - ۱۷:۴۵',
+        excelDate: '۱۴۰۳/۰۲/۱۸ - ۱۷:۴۵',
+        clientName: 'رویا مرادی',
+        clientPhone: '0919-555-6677',
+        items: 'کیت رنگساژ دودی نقره‌ای حرفه‌ای',
+        itemsSub: 'انصراف قبل از خروج انبار',
+        amount: '۵۴۰,۰۰۰',
+        paymentStatus: 'returned',
+        shippingMethod: 'courier',
+        shippingTitle: 'پیک تهران (لغو شده)',
+        shippingSub: 'بدون ارسال',
+        shippingSubClass: 'text-slate-400',
+        orderStatus: 'returned',
+        statusBadgeText: 'سفارش لغوشده',
+        address: 'تهران، شهرک غرب، بلوار فرحزادی، بن‌بست سوم، پلاک ۲'
+      },
+      {
+        code: 'ORD-8382',
+        date: '۳ روز پیش - ۱۳:۰۰',
+        excelDate: '۱۴۰3/۰۲/۱۷ - ۱۳:۰۰',
+        clientName: 'مریم قنبری',
+        clientPhone: '0912-777-4400',
+        items: 'پک ترمیم اولاپلکس No.3 & No.4',
+        itemsSub: 'مرجوعی آسیب بسته',
+        amount: '۳,۲۰۰,۰۰۰',
+        paymentStatus: 'returned',
+        shippingMethod: 'tipax',
+        shippingTitle: 'مرجوعی تیپاکس (اهواز)',
+        shippingSub: 'RET-88192',
+        shippingSubClass: 'text-slate-500 font-mono',
+        orderStatus: 'returned',
+        statusBadgeText: 'مرجوع و تسویه شد',
+        address: 'اهواز، زیتون کارمندی، خیابان کمیل، پلاک ۴۰'
+      }
+    ];
+
+    // ==========================================
+    // 2. UTILITIES: PERSIAN DIGITS & PRICES
+    // ==========================================
+    function toPersianDigits(n) {
+      if (n === null || n === undefined) return '';
+      const farsiDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return n.toString().replace(/\d/g, x => farsiDigits[x]);
+    }
+
+    function formatPriceToman(val) {
+      if (!val) return '۰';
+      const enStr = val.toString().replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^\d]/g, '');
+      if (!enStr) return toPersianDigits(val);
+      const num = parseInt(enStr, 10);
+      return toPersianDigits(num.toLocaleString('en-US'));
+    }
+
+    // Global Toast Function
+    let ordersToastTimeout = null;
+    function showOrdersToast(msg, isSuccess = true) {
+      const toast = document.getElementById('ordersToast');
+      const msgEl = document.getElementById('ordersToastMsg');
+      const iconEl = document.getElementById('ordersToastIcon');
+      if (!toast || !msgEl) return;
+      
+      if (ordersToastTimeout) clearTimeout(ordersToastTimeout);
+      msgEl.textContent = msg;
+      if (iconEl) {
+        iconEl.textContent = isSuccess ? 'check_circle' : 'info';
+        iconEl.className = isSuccess ? 'material-symbols-outlined text-emerald-400 text-[20px]' : 'material-symbols-outlined text-amber-400 text-[20px]';
+      }
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      ordersToastTimeout = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 4000);
+    }
+
+    // ==========================================
+    // 3. PAGINATION & RENDERING ENGINE
+    // ==========================================
+    function getFilteredOrders() {
+      return ALL_ORDERS.filter(order => {
+        const matchesStatus = (currentFilterStatus === 'all' || order.orderStatus === currentFilterStatus);
+        if (!matchesStatus) return false;
+
+        if (currentSearchQuery) {
+          const q = currentSearchQuery.toLowerCase();
+          const code = (order.code || '').toLowerCase();
+          const name = (order.clientName || '').toLowerCase();
+          const phone = (order.clientPhone || '').toLowerCase();
+          const items = (order.items || '').toLowerCase();
+          return code.includes(q) || name.includes(q) || phone.includes(q) || items.includes(q);
+        }
+        return true;
+      });
+    }
+
+    function getPaymentBadgeHtml(status) {
+      if (status === 'card_to_card') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-50 text-blue-800 font-bold text-[10px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
+          <span>کارت به کارت</span>
+        </span>`;
+      } else if (status === 'cod') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold text-[10px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          <span>پرداخت در محل</span>
+        </span>`;
+      } else if (status === 'returned') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-50 text-rose-800 font-bold text-[10px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+          <span>عودت وجه</span>
+        </span>`;
+      } else {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-bold text-[10px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span>آنلاین - موفق</span>
+        </span>`;
+      }
+    }
+
+    function getOrderStatusBadgeHtml(status, badgeText) {
+      let badgeClass = 'bg-amber-50 text-amber-800';
+      if (status === 'shipped') badgeClass = 'bg-blue-50 text-blue-700';
+      else if (status === 'delivered') badgeClass = 'bg-emerald-50 text-emerald-800';
+      else if (status === 'returned') badgeClass = 'bg-rose-50 text-rose-700';
+      return `<span class="px-2 py-0.5 rounded ${badgeClass} font-bold text-[10px]">${badgeText || 'در انتظار پردازش'}</span>`;
+    }
+
+    function buildOrderRowHtml(order) {
+      const safeName = (order.clientName || '').replace(/'/g, "\\'");
+      const safeAddr = (order.address || '').replace(/'/g, "\\'");
+      const safeItems = (order.items || '').replace(/'/g, "\\'");
+      const safeShipping = (order.shippingTitle || '').replace(/'/g, "\\'");
+
+      return `
+        <tr class="order-row hover:bg-slate-50/80 transition-colors" data-order-status="${order.orderStatus}" data-order-code="${order.code}" data-client-name="${order.clientName}">
+          <td class="p-3">
+            <div class="font-mono font-bold text-slate-800">#${order.code}</div>
+            <span class="text-[10px] text-slate-400">${order.date}</span>
+          </td>
+          <td class="p-3">
+            <div class="font-bold text-slate-800">${order.clientName}</div>
+            <span class="font-mono text-[10px] text-slate-500" dir="ltr">${toPersianDigits(order.clientPhone)}</span>
+          </td>
+          <td class="p-3">
+            <div class="font-semibold text-slate-700">${order.items}</div>
+            <span class="text-[10px] text-slate-400">${order.itemsSub || ''}</span>
+          </td>
+          <td class="p-3 font-mono font-bold text-slate-800">${formatPriceToman(order.amount)} تومان</td>
+          <td class="p-3">
+            ${getPaymentBadgeHtml(order.paymentStatus)}
+          </td>
+          <td class="p-3">
+            <div class="font-bold text-slate-700">${order.shippingTitle}</div>
+            <span class="text-[10px] ${order.shippingSubClass || 'text-slate-400'}">${order.shippingSub || ''}</span>
+          </td>
+          <td class="p-3">
+            ${getOrderStatusBadgeHtml(order.orderStatus, order.statusBadgeText)}
+          </td>
+          <td class="p-3 text-left whitespace-nowrap">
+            <button onclick="openOrderModal('${order.code}', '${safeName}', '${safeAddr}', '${order.clientPhone}', '${safeItems}', '${safeShipping}')" class="p-1 rounded-lg text-slate-500 hover:text-[#d23284] hover:bg-pink-50 cursor-pointer" title="مشاهده آدرس و فاکتور">
+              <span class="material-symbols-outlined text-[18px]">receipt_long</span>
+            </button>
+          </td>
+        </tr>`;
+    }
+
+    function renderOrdersTable() {
+      const filtered = serverOrdersMode ? ALL_ORDERS : getFilteredOrders();
+      const totalItems = serverOrdersMode && serverPagination ? serverPagination.totalItems : filtered.length;
+      const totalPages = serverOrdersMode && serverPagination ? (serverPagination.totalPages || 1) : (Math.ceil(totalItems / ITEMS_PER_PAGE) || 1);
+
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+      const currentSlice = serverOrdersMode ? ALL_ORDERS : filtered.slice(startIndex, Math.min(startIndex + ITEMS_PER_PAGE, totalItems));
+      const endIndex = serverOrdersMode ? Math.min(startIndex + currentSlice.length, totalItems) : Math.min(startIndex + ITEMS_PER_PAGE, totalItems);
+
+      // 1. Render Table Rows
+      const tableBody = document.getElementById('ordersTableBody');
+      if (tableBody) {
+        if (currentSlice.length === 0) {
+          tableBody.innerHTML = `
+            <tr>
+              <td colspan="8" class="p-8 text-center text-slate-400">
+                <span class="material-symbols-outlined text-4xl mb-2 text-slate-300 block mx-auto">inbox</span>
+                <p class="text-xs">هیچ سفارشی مطابق جستجو یا فیلتر یافت نشد.</p>
+              </td>
+            </tr>`;
+        } else {
+          tableBody.innerHTML = currentSlice.map(order => buildOrderRowHtml(order)).join('');
+        }
+      }
+
+      // 2. Update Range Label
+      const rangeLabel = document.getElementById('ordersRangeLabel');
+      if (rangeLabel) {
+        if (totalItems === 0) {
+          rangeLabel.textContent = 'هیچ سفارشی یافت نشد';
+        } else {
+          const startDisplay = toPersianDigits(startIndex + 1);
+          const endDisplay = toPersianDigits(endIndex);
+          const totalDisplay = toPersianDigits(totalItems);
+          rangeLabel.textContent = `نمایش ${startDisplay} تا ${endDisplay} از ${totalDisplay} مرسوله (۲۵ مرسوله در هر صفحه)`;
+        }
+      }
+
+      // 3. Render Pagination Controls
+      renderPaginationControls(totalPages);
+      syncAllOrderFilterCounts();
+    }
+
+    function syncAllOrderFilterCounts() {
+      const total = serverOrdersMode && serverOrderCounts ? (serverOrderCounts.all ?? 0) : ALL_ORDERS.length;
+      const pending = serverOrdersMode && serverOrderCounts ? (serverOrderCounts.PENDING ?? 0) : ALL_ORDERS.filter(o => o.orderStatus === 'pending').length;
+      const shipped = serverOrdersMode && serverOrderCounts ? (serverOrderCounts.SHIPPED ?? 0) : ALL_ORDERS.filter(o => o.orderStatus === 'shipped').length;
+      const delivered = serverOrdersMode && serverOrderCounts ? (serverOrderCounts.DELIVERED ?? 0) : ALL_ORDERS.filter(o => o.orderStatus === 'delivered').length;
+      const returned = serverOrdersMode && serverOrderCounts ? (serverOrderCounts.RETURNED ?? 0) : ALL_ORDERS.filter(o => o.orderStatus === 'returned').length;
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = toPersianDigits(val); };
+      setTxt('filterCountAll', total);
+      setTxt('filterCountPending', pending);
+      setTxt('filterCountShipped', shipped);
+      setTxt('filterCountDelivered', delivered);
+      setTxt('filterCountReturned', returned);
+
+      const kpiPend = document.getElementById('kpiPendingOrdersCount');
+      if (kpiPend) kpiPend.textContent = `${toPersianDigits(pending)} مرسوله`;
+      const kpiToday = document.getElementById('kpiTodayOrdersCount');
+      if (kpiToday) kpiToday.textContent = `${toPersianDigits(total)} سفارش`;
+    }
+
+    function renderPaginationControls(totalPages) {
+      const container = document.getElementById('ordersPagination');
+      if (!container) return;
+
+      if (totalPages <= 1) {
+        container.innerHTML = '';
+        return;
+      }
+
+      let html = '';
+
+      // Prev Button
+      const isPrevDisabled = (currentPage === 1);
+      html += `
+        <button type="button" onclick="goToPage(${currentPage - 1})" ${isPrevDisabled ? 'disabled' : ''} class="px-2.5 h-8 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${isPrevDisabled ? 'opacity-40 cursor-not-allowed bg-slate-100 text-slate-400' : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer shadow-2xs'}">
+          <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+          <span>صفحه قبل</span>
+        </button>`;
+
+      // Numbered Buttons
+      for (let p = 1; p <= totalPages; p++) {
+        const isActive = (p === currentPage);
+        if (isActive) {
+          html += `
+            <button type="button" class="bg-[#d23284] text-white font-bold w-8 h-8 rounded-lg shadow-xs flex items-center justify-center text-xs">
+              ${toPersianDigits(p)}
+            </button>`;
+        } else {
+          html += `
+            <button type="button" onclick="goToPage(${p})" class="bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 w-8 h-8 rounded-lg font-bold text-xs flex items-center justify-center transition-all cursor-pointer">
+              ${toPersianDigits(p)}
+            </button>`;
+        }
+      }
+
+      // Next Button
+      const isNextDisabled = (currentPage === totalPages);
+      html += `
+        <button type="button" onclick="goToPage(${currentPage + 1})" ${isNextDisabled ? 'disabled' : ''} class="px-2.5 h-8 rounded-lg text-xs font-bold transition-all flex items-center gap-1 ${isNextDisabled ? 'opacity-40 cursor-not-allowed bg-slate-100 text-slate-400' : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer shadow-2xs'}">
+          <span>صفحه بعد</span>
+          <span class="material-symbols-outlined text-[14px]">chevron_left</span>
+        </button>`;
+
+      container.innerHTML = html;
+    }
+
+    async function goToPage(p) {
+      const totalPages = serverOrdersMode && serverPagination
+        ? (serverPagination.totalPages || 1)
+        : (Math.ceil(getFilteredOrders().length / ITEMS_PER_PAGE) || 1);
+      if (p < 1 || p > totalPages) return;
+      currentPage = p;
+      if (serverOrdersMode) {
+        await fetchOrdersFromServer();
+      } else {
+        renderOrdersTable();
+      }
+
+      // Smoothly scroll table top into view
+      const tableSection = document.getElementById('ordersTableSection');
+      if (tableSection) {
+        tableSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // ==========================================
+    // 4. FILTER PILLS & SEARCH ENGINE
+    // ==========================================
+    async function filterOrdersByStatus(status) {
+      currentFilterStatus = status;
+      currentPage = 1; // Reset to page 1
+
+      // Update pills styling
+      const buttons = document.querySelectorAll('.status-filter-btn');
+      buttons.forEach(btn => {
+        if (btn.dataset.orderStatus === status) {
+          btn.className = 'status-filter-btn px-3 py-1.5 rounded-lg bg-[#d23284] text-white font-bold shadow-xs whitespace-nowrap cursor-pointer transition-all';
+        } else {
+          btn.className = 'status-filter-btn px-3 py-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-pink-50 whitespace-nowrap cursor-pointer transition-all';
+        }
+      });
+
+      if (serverOrdersMode) {
+        await fetchOrdersFromServer();
+      } else {
+        renderOrdersTable();
+      }
+
+      const statusLabels = {
+        'all': 'همه سفارش‌ها',
+        'pending': 'سفارش‌های در انتظار پردازش',
+        'shipped': 'سفارش‌های ارسال شده',
+        'delivered': 'سفارش‌های تحویل شده',
+        'returned': 'سفارش‌های مرجوعی'
+      };
+      const filteredCount = serverOrdersMode && serverPagination ? serverPagination.totalItems : getFilteredOrders().length;
+      showOrdersToast(`نمایش ${statusLabels[status] || status} (${toPersianDigits(filteredCount)} سفارش)`, true);
+    }
+
+    async function handleOrderSearch(query) {
+      currentSearchQuery = query.trim();
+      currentPage = 1; // Reset to page 1
+      if (serverOrdersMode) {
+        await fetchOrdersFromServer();
+      } else {
+        renderOrdersTable();
+      }
+    }
+
+    // ==========================================
+    // 5. NEW ORDER MODAL & SUBMISSION
+    // ==========================================
+    function openNewOrderModal() {
+      const modal = document.getElementById('addNewOrderModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        const nameInput = document.getElementById('newOrderCustomerName');
+        if (nameInput) setTimeout(() => nameInput.focus(), 100);
+      }
+    }
+
+    function closeNewOrderModal() {
+      const modal = document.getElementById('addNewOrderModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target && event.target.id === 'addNewOrderModal') {
+        closeNewOrderModal();
+      }
+    }
+
+    function handleProductSelectChange(selectEl) {
+      const opt = selectEl.options[selectEl.selectedIndex];
+      if (opt && opt.dataset.price) {
+        const amountInput = document.getElementById('newOrderAmount');
+        if (amountInput) amountInput.value = opt.dataset.price;
+      }
+    }
+
+    async function handleNewOrderSubmit(e) {
+      e.preventDefault();
+      
+      const nameInput = document.getElementById('newOrderCustomerName');
+      const phoneInput = document.getElementById('newOrderCustomerPhone');
+      const productSelect = document.getElementById('newOrderProductSelect');
+      const amountInput = document.getElementById('newOrderAmount');
+      const paymentSelect = document.getElementById('newOrderPaymentStatus');
+      const shippingSelect = document.getElementById('newOrderShippingMethod');
+      const addressInput = document.getElementById('newOrderAddress');
+
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const product = productSelect.value;
+      const selectedProductOpt = productSelect.options[productSelect.selectedIndex];
+      const productId = selectedProductOpt?.dataset.productId || serverProductsList[0]?.id || '';
+      const amountVal = amountInput.value.trim();
+      const paymentVal = paymentSelect.value;
+      const shippingVal = shippingSelect.value;
+      const address = (addressInput && addressInput.value.trim()) ? addressInput.value.trim() : 'تهران، دفتر سالن سوگند (تحویل حضوری)';
+
+      if (!name || !phone) {
+        showOrdersToast('لطفاً نام مشتری و شماره موبایل را وارد نمایید.', false);
+        return;
+      }
+
+      if (window.SogandAPI?.isHttpEnvironment?.() && window.AdminCore?.getToken?.() && productId) {
+        const payServerMap = { online_success: 'PAID', card_to_card: 'CARD_TO_CARD', cod: 'COD' };
+        const shipServerMap = { courier: 'COURIER', tipax: 'TIPAX', post: 'POST' };
+        const cleanPhone = String(phone).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[^0-9+]/g, '');
+        const res = await window.SogandAPI.request('/api/v1/orders/admin', {
+          method: 'POST',
+          authMode: 'admin',
+          body: {
+            customerName: name,
+            customerPhone: cleanPhone,
+            shippingAddress: address,
+            shippingMethod: shipServerMap[shippingVal] || 'COURIER',
+            productId,
+            quantity: 1,
+            paymentStatus: payServerMap[paymentVal] || 'PAID'
+          }
+        });
+        if (!res?.offline && !res?.ok) {
+          showOrdersToast(res?.error?.message || 'خطا در ثبت سفارش در دیتابیس', false);
+          return;
+        }
+        if (res?.ok) {
+          currentPage = 1;
+          await fetchOrdersFromServer();
+          document.getElementById('newOrderForm').reset();
+          closeNewOrderModal();
+          showOrdersToast(`سفارش ${res.data.orderCode || 'جدید'} با موفقیت در دیتابیس ثبت شد.`, true);
+          return;
+        }
+      }
+
+      const orderCode = `ORD-${nextOrderCodeNum++}`;
+      const formattedPrice = formatPriceToman(amountVal);
+
+      let shippingTitle = 'پیک فوری تهران';
+      let shippingSub = 'در صف اعزام سفیر';
+      let shippingSubClass = 'text-blue-600 font-medium';
+      if (shippingVal === 'tipax') {
+        shippingTitle = 'تیپاکس پیشتاز';
+        shippingSub = 'آماده الصاق لیبل پستی';
+        shippingSubClass = 'text-amber-600 font-medium';
+      } else if (shippingVal === 'post') {
+        shippingTitle = 'پست پیشتاز';
+        shippingSub = 'در صف صدور بارنامه';
+        shippingSubClass = 'text-amber-600 font-medium';
+      }
+
+      const newOrder = {
+        code: orderCode,
+        date: 'امروز - هم‌اکنون',
+        excelDate: '۱۴۰۳/۰۲/۲۰ - هم‌اکنون',
+        clientName: name,
+        clientPhone: phone,
+        items: product,
+        itemsSub: 'ثبت دستی توسط ادمین',
+        amount: formattedPrice,
+        paymentStatus: paymentVal,
+        shippingMethod: shippingVal,
+        shippingTitle: shippingTitle,
+        shippingSub: shippingSub,
+        shippingSubClass: shippingSubClass,
+        orderStatus: 'pending',
+        statusBadgeText: 'در انتظار بسته‌بندی',
+        address: address
+      };
+
+      // Unshift to active orders dataset
+      ALL_ORDERS.unshift(newOrder);
+
+      // Update badge counters
+      const pendingCount = ALL_ORDERS.filter(o => o.orderStatus === 'pending').length;
+      const totalCount = ALL_ORDERS.length;
+
+      const filterAll = document.getElementById('filterCountAll');
+      if (filterAll) filterAll.textContent = toPersianDigits(totalCount);
+
+      const filterPending = document.getElementById('filterCountPending');
+      if (filterPending) filterPending.textContent = toPersianDigits(pendingCount);
+
+      const kpiPending = document.getElementById('kpiPendingOrdersCount');
+      if (kpiPending) kpiPending.textContent = `${toPersianDigits(pendingCount)} مرسوله`;
+
+      // Reset to page 1 and re-render
+      currentPage = 1;
+      renderOrdersTable();
+
+      // Reset form and close modal
+      document.getElementById('newOrderForm').reset();
+      closeNewOrderModal();
+
+      showOrdersToast('سفارش جدید با موفقیت ثبت و به لیست مرسولات اضافه شد.', true);
+    }
+
+    // ==========================================
+    // 6. POSTAL LABELS MODAL & EXCEL EXPORT
+    // ==========================================
+    function openPostalLabelsModal() {
+      const modal = document.getElementById('printPostalLabelsModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        showOrdersToast('برچسب‌های پستی سفارشات امروز آماده پرینت شد.', true);
+      }
+    }
+
+    function closePostalLabelsModal() {
+      const modal = document.getElementById('printPostalLabelsModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function triggerPostalPrint() {
+      showOrdersToast('در حال ارسال برچسب‌های پستی به چاپگر...', true);
+      window.print();
+    }
+
+    async function exportOrdersToExcel() {
+      if (serverOrdersMode && window.SogandAPI?.isHttpEnvironment?.() && window.AdminCore?.getToken?.()) {
+        try {
+          const token = window.AdminCore.getToken();
+          const res = await fetch(`${window.SogandAPI.getApiBase()}/api/v1/orders/export.csv`, {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          if (res.ok) {
+            const csvText = await res.text();
+            const blob = new Blob([csvText], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'sogand_orders_export.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showOrdersToast('خروجی اکسل سفارشات از دیتابیس با موفقیت دانلود شد.', true);
+            return;
+          }
+        } catch { /* fallback to client export */ }
+      }
+      const headers = ['کد سفارش', 'تاریخ', 'مشتری', 'شماره تماس', 'اقلام سفارش', 'مبلغ پرداختی (تومان)', 'وضعیت پرداخت', 'روش ارسال', 'وضعیت پردازش'];
+
+      let csvContent = '\uFEFF';
+      csvContent += headers.map(h => `"${h}"`).join(',') + '\r\n';
+
+      const dataset = getFilteredOrders();
+      dataset.forEach(order => {
+        let paymentText = 'آنلاین - موفق';
+        if (order.paymentStatus === 'card_to_card') paymentText = 'کارت به کارت';
+        else if (order.paymentStatus === 'cod') paymentText = 'پرداخت در محل';
+        else if (order.paymentStatus === 'returned') paymentText = 'عودت وجه';
+
+        const row = [
+          order.code,
+          order.excelDate || order.date,
+          order.clientName,
+          order.clientPhone,
+          order.items,
+          order.amount,
+          paymentText,
+          order.shippingTitle,
+          order.statusBadgeText || order.orderStatus
+        ];
+        csvContent += row.map(cell => `"${(cell || '').toString().replace(/"/g, '""')}"`).join(',') + '\r\n';
+      });
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.setAttribute('href', url);
+      link.setAttribute('download', 'orders_report_1403.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showOrdersToast('خروجی اکسل سفارشات با موفقیت دانلود شد.', true);
+    }
+
+    // ==========================================
+    // 7. ORDER DETAILS MODAL
+    // ==========================================
+    let activeModalOrderCode = null;
+    function openOrderModal(code, name, address, phone, items, method) {
+      activeModalOrderCode = String(code).replace(/^#/, '');
+      document.getElementById('modalOrderCode').textContent = '#' + activeModalOrderCode;
+      document.getElementById('modalCustomerName').textContent = name;
+      document.getElementById('modalCustomerAddress').textContent = address;
+      document.getElementById('modalCustomerPhone').textContent = phone;
+      document.getElementById('modalOrderItems').textContent = items;
+      document.getElementById('modalShippingMethod').textContent = method;
+
+      const matched = ALL_ORDERS.find(o => String(o.code).replace(/^#/, '') === activeModalOrderCode);
+      const statusSel = document.getElementById('modalOrderStatusSelect');
+      const trackIn = document.getElementById('modalTrackingCodeInput');
+      if (matched && statusSel) statusSel.value = matched.orderStatus || 'pending';
+      if (matched && trackIn) trackIn.value = matched.shippingSub || '';
+
+      document.getElementById('viewAddressModal').classList.remove('hidden');
+    }
+
+    async function saveOrderStatusFromModal() {
+      const matched = ALL_ORDERS.find(o => String(o.code).replace(/^#/, '') === activeModalOrderCode);
+      if (!matched) return;
+      const newStatus = document.getElementById('modalOrderStatusSelect')?.value || matched.orderStatus;
+      const newTrack = document.getElementById('modalTrackingCodeInput')?.value.trim() || '';
+      const badgeLabels = {
+        pending: 'در انتظار بسته‌بندی',
+        shipped: 'ارسال شده',
+        delivered: 'تحویل شده به مشتری',
+        returned: 'مرجوع و تسویه شد'
+      };
+
+      if (matched.dbId && window.SogandAPI?.isHttpEnvironment?.() && window.AdminCore?.getToken?.()) {
+        const res = await window.SogandAPI.request(`/api/v1/orders/${encodeURIComponent(matched.dbId)}/status`, {
+          method: 'PATCH',
+          authMode: 'admin',
+          body: {
+            orderStatus: newStatus.toUpperCase(),
+            postalTrackingCode: newTrack || null
+          }
+        });
+        if (!res?.offline && !res?.ok) {
+          showOrdersToast(res?.error?.message || 'خطا در بروزرسانی وضعیت سفارش', false);
+          return;
+        }
+        if (res?.ok) {
+          closeOrderModal();
+          await fetchOrdersFromServer();
+          showOrdersToast(`وضعیت سفارش #${activeModalOrderCode} به «${badgeLabels[newStatus] || newStatus}» بروزرسانی شد ✨`, true);
+          return;
+        }
+      }
+
+      matched.orderStatus = newStatus;
+      matched.statusBadgeText = badgeLabels[newStatus] || matched.statusBadgeText;
+      if (newTrack) matched.shippingSub = newTrack;
+      closeOrderModal();
+      renderOrdersTable();
+      showOrdersToast(`وضعیت سفارش #${activeModalOrderCode} به «${matched.statusBadgeText}» بروزرسانی شد ✨`, true);
+    }
+
+    function closeOrderModal() {
+      document.getElementById('viewAddressModal').classList.add('hidden');
+    }
+
+    function copyModalAddress() {
+      const addr = document.getElementById('modalCustomerAddress').textContent;
+      navigator.clipboard.writeText(addr);
+      showOrdersToast('نشانی گیرنده با موفقیت کپی گردید.', true);
+    }
+
+    // Keyboard Accessibility & Global Event Listeners
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeNewOrderModal();
+        closePostalLabelsModal();
+        closeOrderModal();
+      }
+    });
+
+    // Window bindings for inline handlers
+    window.openNewOrderModal = openNewOrderModal;
+    window.closeNewOrderModal = closeNewOrderModal;
+    window.handleBackdropClick = handleBackdropClick;
+    window.handleProductSelectChange = handleProductSelectChange;
+    window.handleNewOrderSubmit = handleNewOrderSubmit;
+    window.filterOrdersByStatus = filterOrdersByStatus;
+    window.handleOrderSearch = handleOrderSearch;
+    window.goToPage = goToPage;
+    window.openPostalLabelsModal = openPostalLabelsModal;
+    window.closePostalLabelsModal = closePostalLabelsModal;
+    window.triggerPostalPrint = triggerPostalPrint;
+    window.exportOrdersToExcel = exportOrdersToExcel;
+    window.openOrderModal = openOrderModal;
+    window.saveOrderStatusFromModal = saveOrderStatusFromModal;
+    window.closeOrderModal = closeOrderModal;
+    window.copyModalAddress = copyModalAddress;
+
+    // Initialize Table on Page Load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderOrdersTable();
+      hydrateOrdersProductsSelect();
+      fetchOrdersFromServer();
+    });
+    // Fallback immediate execution
+    renderOrdersTable();
+  </script>
+</body>
+</html>

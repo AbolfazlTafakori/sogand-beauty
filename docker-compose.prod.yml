@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sogand_beauty_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    # Deliberately NOT exposing port 5432 to 0.0.0.0 — private Docker network only
+    volumes:
+      - sogand_beauty_pg_data:/var/lib/postgresql/data
+    networks:
+      - sogand_beauty_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sogand-beauty:latest
+    container_name: sogand_beauty_app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      HOST: 0.0.0.0
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      DATABASE_URL: ${DATABASE_URL}
+      JWT_SECRET: ${JWT_SECRET}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      APP_BASE_URL: ${APP_BASE_URL:-}
+      PAYA_SETTLE_PIN: ${PAYA_SETTLE_PIN:-1234}
+      SMS_PROVIDER: ${SMS_PROVIDER:-console}
+      KAVENEGAR_API_KEY: ${KAVENEGAR_API_KEY:-}
+      SMS_TEMPLATE_OTP: ${SMS_TEMPLATE_OTP:-sogand-otp}
+      SMS_TEMPLATE_BOOKING: ${SMS_TEMPLATE_BOOKING:-sogand-booking}
+      SMS_TEMPLATE_ORDER: ${SMS_TEMPLATE_ORDER:-sogand-order}
+      SMS_TEMPLATE_WORKSHOP: ${SMS_TEMPLATE_WORKSHOP:-sogand-workshop}
+      SMSIR_API_KEY: ${SMSIR_API_KEY:-}
+      SMSIR_TEMPLATE_OTP: ${SMSIR_TEMPLATE_OTP:-}
+      SMSIR_TEMPLATE_BOOKING: ${SMSIR_TEMPLATE_BOOKING:-}
+      SMSIR_TEMPLATE_ORDER: ${SMSIR_TEMPLATE_ORDER:-}
+      SMSIR_TEMPLATE_WORKSHOP: ${SMSIR_TEMPLATE_WORKSHOP:-}
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-mock}
+      ZARINPAL_MERCHANT_ID: ${ZARINPAL_MERCHANT_ID:-}
+      ZARINPAL_SANDBOX: ${ZARINPAL_SANDBOX:-true}
+      ZIBAL_MERCHANT: ${ZIBAL_MERCHANT:-}
+    # Bound ONLY to loopback for isolated Nginx / local reverse proxy termination
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-4000}:4000"
+    volumes:
+      - ${SOGAND_UPLOADS_DIR:-./data/uploads}:/app/backend/uploads
+    networks:
+      - sogand_beauty_net
+
+networks:
+  sogand_beauty_net:
+    name: sogand_beauty_net
+
+volumes:
+  sogand_beauty_pg_data:
+    name: sogand_beauty_pg_data

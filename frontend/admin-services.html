@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مدیریت تعرفه خدمات، زمان‌بندی و کدهای تخفیف | پنل مدیریت سالن سوگند</title>
+  
+  <!-- Enterprise Security & Meta Tags -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="مدیریت نرخ‌نامه رسمی خدمات احیا و رنگ، تعیین درصد بیعانه، زمان‌بندی یونیت‌ها و کدهای تخفیف" />
+
+  <!-- Typography: Official Google Font Vazirmatn & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Tailwind CSS Engine & Global Theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#b10e6b",
+            "primary-container": "#d23284",
+            "primary-fixed": "#ffd9e4",
+            "primary-fixed-dim": "#ffb0cd",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#fffbff",
+            secondary: "#795649",
+            "secondary-container": "#ffd0bf",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#7a574a",
+            tertiary: "#38645c",
+            "tertiary-container": "#517d75",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#f4fffb",
+            surface: "#fff8f8",
+            "surface-container": "#ffe8ee",
+            "surface-container-low": "#fff0f3",
+            "surface-container-high": "#ffe0ea",
+            "surface-container-highest": "#fadae4",
+            "on-surface": "#28161d",
+            "on-surface-variant": "#574048",
+            background: "#fff8f8",
+            outline: "#8b7079",
+            "outline-variant": "#debec8"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="src/css/theme.css" />
+  <script type="module" src="src/js/main.js"></script>
+  <script type="module" src="src/js/navigator.js"></script>
+</head>
+<body class="app-shell antialiased min-h-screen bg-[#fdf8fa] text-on-surface p-4 sm:p-6 lg:p-8 overflow-x-hidden">
+  
+  <!-- Ambient Lighting Accents -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 right-1/4 h-96 w-96 rounded-full bg-pink-100/50 blur-3xl"></div>
+    <div class="absolute top-1/3 -left-20 h-96 w-96 rounded-full bg-rose-100/30 blur-3xl"></div>
+  </div>
+
+  <!-- UNIFIED SIDEBAR-ONLY ADMIN LAYOUT SHELL (Max-1440px) -->
+  <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row gap-6 items-start w-full relative z-10">
+    
+    <!-- Right Admin Navigation Sidebar -->
+    <aside class="w-full lg:w-64 shrink-0 lg:sticky lg:top-6 bg-white p-5 rounded-2xl border border-[#debec8]/60 shadow-sm flex flex-col justify-between gap-6 text-right">
+      <div class="space-y-4">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-3 px-1 pb-3 border-b border-slate-100">
+          <div class="w-10 h-10 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center text-[#d23284] shrink-0 font-black text-sm">
+            SD
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">سالن و آکادمی سوگند</h2>
+            <p class="text-[11px] text-slate-500">پنل مدیریت یکپارچه سالن</p>
+          </div>
+        </div>
+
+        <!-- Primary CTA: ثبت سریع نوبت تلفنی -->
+        <a href="admin-quick-booking.html" class="btn btn-primary h-10 w-full rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">add_call</span>
+          <span>📞 ثبت سریع نوبت تلفنی</span>
+        </a>
+
+        <!-- Navigation Menu Links (13 Complete Links) -->
+                        <nav class="flex flex-col gap-1 text-xs">
+          <a href="admin-reception.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">grid_view</span>
+            <span>داشبورد پذیرش</span>
+          </a>
+          <a href="admin-quick-booking.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">phone_in_talk</span>
+            <span>ثبت سریع نوبت تلفنی</span>
+          </a>
+          <a href="admin-calendar.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+            <span>تقویم و نوبت‌دهی</span>
+          </a>
+          <a href="admin-services.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap bg-[#d23284]/10 text-[#d23284] font-bold">
+            <span class="material-symbols-outlined text-[18px]">design_services</span>
+            <span>تعرفه خدمات و تخفیف‌ها</span>
+          </a>
+          <a href="admin-orders.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+            <span>سفارشات فروشگاه هوم‌کر</span>
+          </a>
+          <a href="admin-cms.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">post_add</span>
+            <span>مدیریت محتوا و مقالات (CMS)</span>
+          </a>
+          <a href="pos-cashier.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">payments</span>
+            <span>صندوق و پوز فروش</span>
+          </a>
+          <a href="client-crm.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">perm_contact_calendar</span>
+            <span>پرونده کلاینت‌ها (CRM)</span>
+          </a>
+          <a href="staff-shifts.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">schedule</span>
+            <span>شیفت و حضور پرسنل</span>
+          </a>
+          <a href="staff-portal.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">badge</span>
+            <span>پورتال آرتیست</span>
+          </a>
+          <a href="staff-commission.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">price_change</span>
+            <span>پورسانت و مالی</span>
+          </a>
+          <a href="inventory.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+            <span>انبار و ملزومات</span>
+          </a>
+          <a href="inventory-advanced.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">science</span>
+            <span>فرمولاسیون و میلی‌گرم</span>
+          </a>
+          <a href="admin-roles.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+            <span>مدیران و دسترسی‌ها (RBAC)</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom of Sidebar: Logged-in Staff Profile + Compact Action Buttons -->
+      <div class="pt-4 border-t border-slate-100 space-y-3">
+        <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="w-8 h-8 rounded-full bg-pink-100 text-[#d23284] flex items-center justify-center font-bold text-xs shrink-0">
+            س
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-slate-800 text-xs truncate">سوگند احمدی</div>
+            <div class="text-[10px] text-slate-400 truncate">مالک سالن (Super Admin)</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <a href="index.html" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors whitespace-nowrap text-[11px]" title="مشاهده سایت عمومی">
+            <span class="material-symbols-outlined text-[15px]">public</span>
+            <span>سایت عمومی</span>
+          </a>
+          <a href="admin-login.html" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium transition-colors whitespace-nowrap text-[11px]" title="خروج به پرتال ورود">
+            <span class="material-symbols-outlined text-[15px]">logout</span>
+            <span>خروج امن</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Left Main Workspace -->
+    <main class="flex-1 min-w-0 w-full space-y-6 text-right">
+      
+      <!-- Top Page Title Bar -->
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 text-xs text-[#d23284] font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#d23284] animate-pulse"></span>
+            <span>ماژول مدیریت تعرفه، مدت زمان خدمات و پروموشن‌ها</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+            تعرفه خدمات سالن، درصد بیعانه و کدهای تخفیف
+          </h1>
+          <p class="text-xs text-slate-500">
+            تنظیم قیمت پایه و زمان رزرواسیون یونیت‌ها برای محاسبه خودکار در فرم رزرو آنلاین و نوبت‌های تلفنی
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-2.5">
+          <button onclick="openModal('addPromoModal')" class="border border-[#debec8] bg-white hover:bg-pink-50 text-slate-700 px-4 h-10 rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]">percent</span>
+            <span>+ کد تخفیف جدید</span>
+          </button>
+          <button onclick="openModal('addServiceModal')" class="btn btn-primary px-4 h-10 rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-1.5 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            <span>+ ثبت خدمت جدید</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Quick Stat KPIs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
+          <div class="space-y-1">
+            <span class="text-xs text-slate-500 font-medium">تعداد خدمات فعال</span>
+            <div id="kpiActiveServices" class="text-xl font-black text-slate-800">۷ خدمت</div>
+            <span class="text-[10px] text-emerald-600 font-bold">۱۰۰٪ آماده رزرواسیون</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-pink-50 text-[#b10e6b] flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">spa</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
+          <div class="space-y-1">
+            <span class="text-xs text-slate-500 font-medium">میانگین مدت زمان نوبت</span>
+            <div id="kpiAvgDuration" class="text-xl font-black text-slate-800">۱۲۴ دقیقه</div>
+            <span class="text-[10px] text-slate-400">بازه: ۴۵ الی ۲۴۰ دقیقه</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">timer</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
+          <div class="space-y-1">
+            <span class="text-xs text-slate-500 font-medium">نرخ بیعانه الزامی</span>
+            <div id="kpiAvgDeposit" class="text-xl font-black text-[#b10e6b]">۲۲٪</div>
+            <span class="text-[10px] text-slate-400">ضمانت عدم کنسلی نوبت</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">payments</span>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between">
+          <div class="space-y-1">
+            <span class="text-xs text-slate-500 font-medium">کدهای تخفیف فعال</span>
+            <div id="kpiPromoCount" class="text-xl font-black text-emerald-700">۳ کمپین</div>
+            <span class="text-[10px] text-emerald-600 font-bold">پاییزه + عروس VIP</span>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center">
+            <span class="material-symbols-outlined text-xl">sell</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SERVICES TARIFF TABLE SECTION -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden space-y-4 p-5">
+        
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[#b10e6b]">table_chart</span>
+            <h3 class="font-extrabold text-sm text-slate-800">نرخ‌نامه و مدت زمان خدمات سالن</h3>
+          </div>
+          <button type="button" onclick="openModal('addServiceModal')" class="btn btn-primary px-3.5 h-9 rounded-xl text-xs font-bold shadow-xs flex items-center gap-1.5 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[17px]">add</span>
+            <span>+ تعریف خدمت جدید</span>
+          </button>
+        </div>
+
+        <!-- 1. Category Filter Tabs (Strictly RTL from Right to Left, starting with 'همه' on the rightmost edge) -->
+        <div dir="rtl" class="flex flex-wrap items-center justify-start gap-2 pt-1 pb-1 text-xs w-full" aria-label="فیلتر دسته‌بندی خدمات">
+          <button type="button" id="servicesAllPill" onclick="filterServices('all', this)" class="category-pill active px-4 py-2 rounded-xl bg-[#d23284] text-white font-bold whitespace-nowrap shadow-xs transition-all">همه (۷)</button>
+          <button type="button" onclick="filterServices('keratin', this)" class="category-pill px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] font-medium whitespace-nowrap transition-all">احیا و کراتین</button>
+          <button type="button" onclick="filterServices('therapy', this)" class="category-pill px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] font-medium whitespace-nowrap transition-all">تراپی و اسپا</button>
+          <button type="button" onclick="filterServices('color', this)" class="category-pill px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] font-medium whitespace-nowrap transition-all">رنگ و لایت</button>
+          <button type="button" onclick="filterServices('haircut', this)" class="category-pill px-4 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] font-medium whitespace-nowrap transition-all">کوپ و براشینگ</button>
+        </div>
+
+        <!-- Table Responsive Container -->
+        <div class="overflow-x-auto scrollbar-thin scrollbar-thumb-pink-200">
+          <table class="w-full text-right border-collapse min-w-[700px] text-xs">
+            <thead>
+              <tr class="bg-slate-50 text-slate-600 font-bold border-b border-slate-200">
+                <th class="p-3.5 text-right whitespace-nowrap">کد و نام خدمت</th>
+                <th class="p-3.5 text-right whitespace-nowrap">دسته‌بندی</th>
+                <th class="p-3.5 text-right whitespace-nowrap">مدت زمان</th>
+                <th class="p-3.5 text-right whitespace-nowrap">تعرفه کل (تومان)</th>
+                <th class="p-3.5 text-right whitespace-nowrap">بیعانه الزامی</th>
+                <th class="p-3.5 text-right whitespace-nowrap">آرتیست‌های مجاز</th>
+                <th class="p-3.5 text-center whitespace-nowrap">وضعیت رزرو آنلاین</th>
+                <th class="p-3.5 text-left whitespace-nowrap">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="servicesTableBody" class="divide-y divide-slate-100">
+              
+              <!-- Row 1 -->
+              <tr data-category="keratin" class="hover:bg-slate-50/80 transition-colors">
+                <td class="p-3.5">
+                  <div class="font-bold text-slate-800 text-xs">نانو کلاژن کراتین VIP برزیلی</div>
+                  <span class="font-mono text-[10px] text-slate-400">SRV-101</span>
+                </td>
+                <td class="p-3.5"><span class="px-2.5 py-1 rounded-lg bg-pink-50 text-[#b10e6b] font-bold text-[10px]">احیا و صافی</span></td>
+                <td class="p-3.5 font-semibold text-slate-700">۲۱۰ دقیقه</td>
+                <td class="p-3.5 font-mono font-bold text-slate-800 price-val">۴,۲۰۰,۰۰۰</td>
+                <td class="p-3.5 font-mono text-emerald-700 font-bold price-val">۲۵٪ (۱,۰۵۰,۰۰۰)</td>
+                <td class="p-3.5 text-slate-600">مستر سوگند، پریناز</td>
+                <td class="p-3.5 text-center">
+                  <div onclick="toggleServiceOnline(this)" role="switch" aria-checked="true" data-checked="true" class="staff-toggle w-11 h-6 bg-emerald-500 rounded-full relative cursor-pointer p-0.5 inline-flex items-center justify-start select-none transition-colors" title="فعال / غیرفعال‌سازی رزرو آنلاین">
+                    <div class="w-5 h-5 bg-white rounded-full shadow-md pointer-events-none transition-all"></div>
+                  </div>
+                </td>
+                <td class="p-3.5 text-left whitespace-nowrap">
+                  <button type="button" onclick="openEditServiceModal('SRV-101', 'نانو کلاژن کراتین VIP برزیلی', '۴,۲۰۰,۰۰۰', '۲۵', '۲۱۰', 'احیا و صافی')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] text-xs font-semibold text-slate-700 transition-all shadow-2xs cursor-pointer" title="ویرایش تعرفه خدمت">
+                    <span class="material-symbols-outlined text-[16px]">edit</span>
+                    <span>ویرایش</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 2 -->
+              <tr data-category="therapy" class="hover:bg-slate-50/80 transition-colors">
+                <td class="p-3.5">
+                  <div class="font-bold text-slate-800 text-xs">نانوبوتاکس سرد و هیدروتراپی</div>
+                  <span class="font-mono text-[10px] text-slate-400">SRV-102</span>
+                </td>
+                <td class="p-3.5"><span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 font-bold text-[10px]">تراپی مو</span></td>
+                <td class="p-3.5 font-semibold text-slate-700">۱۲۰ دقیقه</td>
+                <td class="p-3.5 font-mono font-bold text-slate-800 price-val">۲,۸۰۰,۰۰۰</td>
+                <td class="p-3.5 font-mono text-emerald-700 font-bold price-val">۲۵٪ (۷۰۰,۰۰۰)</td>
+                <td class="p-3.5 text-slate-600">مهسا نوری، مریم</td>
+                <td class="p-3.5 text-center">
+                  <div onclick="toggleServiceOnline(this)" role="switch" aria-checked="true" data-checked="true" class="staff-toggle w-11 h-6 bg-emerald-500 rounded-full relative cursor-pointer p-0.5 inline-flex items-center justify-start select-none transition-colors" title="فعال / غیرفعال‌سازی رزرو آنلاین">
+                    <div class="w-5 h-5 bg-white rounded-full shadow-md pointer-events-none transition-all"></div>
+                  </div>
+                </td>
+                <td class="p-3.5 text-left whitespace-nowrap">
+                  <button type="button" onclick="openEditServiceModal('SRV-102', 'نانوبوتاکس سرد و هیدروتراپی', '۲,۸۰۰,۰۰۰', '۲۵', '۱۲۰', 'تراپی مو')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] text-xs font-semibold text-slate-700 transition-all shadow-2xs cursor-pointer" title="ویرایش تعرفه خدمت">
+                    <span class="material-symbols-outlined text-[16px]">edit</span>
+                    <span>ویرایش</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 3 -->
+              <tr data-category="therapy" class="hover:bg-slate-50/80 transition-colors">
+                <td class="p-3.5">
+                  <div class="font-bold text-slate-800 text-xs">خاویارتراپی بلک گلد فرانسوی</div>
+                  <span class="font-mono text-[10px] text-slate-400">SRV-103</span>
+                </td>
+                <td class="p-3.5"><span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 font-bold text-[10px]">اسپا لاکچری</span></td>
+                <td class="p-3.5 font-semibold text-slate-700">۹۰ دقیقه</td>
+                <td class="p-3.5 font-mono font-bold text-slate-800 price-val">۱,۹۵۰,۰۰۰</td>
+                <td class="p-3.5 font-mono text-emerald-700 font-bold price-val">۲۰٪ (۳۹۰,۰۰۰)</td>
+                <td class="p-3.5 text-slate-600">مریم سعادتی</td>
+                <td class="p-3.5 text-center">
+                  <div onclick="toggleServiceOnline(this)" role="switch" aria-checked="true" data-checked="true" class="staff-toggle w-11 h-6 bg-emerald-500 rounded-full relative cursor-pointer p-0.5 inline-flex items-center justify-start select-none transition-colors" title="فعال / غیرفعال‌سازی رزرو آنلاین">
+                    <div class="w-5 h-5 bg-white rounded-full shadow-md pointer-events-none transition-all"></div>
+                  </div>
+                </td>
+                <td class="p-3.5 text-left whitespace-nowrap">
+                  <button type="button" onclick="openEditServiceModal('SRV-103', 'خاویارتراپی بلک گلد فرانسوی', '۱,۹۵۰,۰۰۰', '۲۰', '۹۰', 'تراپی مو')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] text-xs font-semibold text-slate-700 transition-all shadow-2xs cursor-pointer" title="ویرایش تعرفه خدمت">
+                    <span class="material-symbols-outlined text-[16px]">edit</span>
+                    <span>ویرایش</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 4 -->
+              <tr data-category="color" class="hover:bg-slate-50/80 transition-colors">
+                <td class="p-3.5">
+                  <div class="font-bold text-slate-800 text-xs">بالیاژ و کانتورینگ روسی تخصصی</div>
+                  <span class="font-mono text-[10px] text-slate-400">SRV-104</span>
+                </td>
+                <td class="p-3.5"><span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 font-bold text-[10px]">رنگ و لایت</span></td>
+                <td class="p-3.5 font-semibold text-slate-700">۲۴۰ دقیقه</td>
+                <td class="p-3.5 font-mono font-bold text-slate-800 price-val">۵,۸۰۰,۰۰۰</td>
+                <td class="p-3.5 font-mono text-emerald-700 font-bold price-val">۳۰٪ (۱,۷۴۰,۰۰۰)</td>
+                <td class="p-3.5 text-slate-600">مستر سوگند</td>
+                <td class="p-3.5 text-center">
+                  <div onclick="toggleServiceOnline(this)" role="switch" aria-checked="true" data-checked="true" class="staff-toggle w-11 h-6 bg-emerald-500 rounded-full relative cursor-pointer p-0.5 inline-flex items-center justify-start select-none transition-colors" title="فعال / غیرفعال‌سازی رزرو آنلاین">
+                    <div class="w-5 h-5 bg-white rounded-full shadow-md pointer-events-none transition-all"></div>
+                  </div>
+                </td>
+                <td class="p-3.5 text-left whitespace-nowrap">
+                  <button type="button" onclick="openEditServiceModal('SRV-104', 'بالیاژ و کانتورینگ روسی تخصصی', '۵,۸۰۰,۰۰۰', '۳۰', '۲۴۰', 'رنگ و لایت')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] text-xs font-semibold text-slate-700 transition-all shadow-2xs cursor-pointer" title="ویرایش تعرفه خدمت">
+                    <span class="material-symbols-outlined text-[16px]">edit</span>
+                    <span>ویرایش</span>
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 5 -->
+              <tr data-category="keratin" class="hover:bg-slate-50/80 transition-colors">
+                <td class="p-3.5">
+                  <div class="font-bold text-slate-800 text-xs">پلکس‌تراپی و فست‌ریپیر فوری</div>
+                  <span class="font-mono text-[10px] text-slate-400">SRV-105</span>
+                </td>
+                <td class="p-3.5"><span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 font-bold text-[10px]">احیا اورژانسی</span></td>
+                <td class="p-3.5 font-semibold text-slate-700">۷۵ دقیقه</td>
+                <td class="p-3.5 font-mono font-bold text-slate-800 price-val">۱,۶۰۰,۰۰۰</td>
+                <td class="p-3.5 font-mono text-emerald-700 font-bold price-val">۲۰٪ (۳۲۰,۰۰۰)</td>
+                <td class="p-3.5 text-slate-600">مهسا، پریناز</td>
+                <td class="p-3.5 text-center">
+                  <div onclick="toggleServiceOnline(this)" role="switch" aria-checked="true" data-checked="true" class="staff-toggle w-11 h-6 bg-emerald-500 rounded-full relative cursor-pointer p-0.5 inline-flex items-center justify-start select-none transition-colors" title="فعال / غیرفعال‌سازی رزرو آنلاین">
+                    <div class="w-5 h-5 bg-white rounded-full shadow-md pointer-events-none transition-all"></div>
+                  </div>
+                </td>
+                <td class="p-3.5 text-left whitespace-nowrap">
+                  <button type="button" onclick="openEditServiceModal('SRV-105', 'پلکس‌تراپی و فست‌ریپیر فوری', '۱,۶۰۰,۰۰۰', '۲۰', '۷۵', 'احیا و صافی')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] text-xs font-semibold text-slate-700 transition-all shadow-2xs cursor-pointer" title="ویرایش تعرفه خدمت">
+                    <span class="material-symbols-outlined text-[16px]">edit</span>
+                    <span>ویرایش</span>
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ACTIVE PROMOTION CODES SECTION -->
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden space-y-4 p-5">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-emerald-600">confirmation_number</span>
+            <h3 class="font-extrabold text-sm text-slate-800">کمپین‌ها و کدهای تخفیف فعال (Promo Codes)</h3>
+          </div>
+          <button onclick="openModal('addPromoModal')" class="text-xs text-[#b10e6b] font-bold hover:underline">
+            + تعریف کمپین تخفیف جدید
+          </button>
+        </div>
+
+        <div class="overflow-x-auto scrollbar-thin scrollbar-thumb-pink-200">
+          <table class="w-full text-right border-collapse min-w-[700px] text-xs">
+            <thead>
+              <tr class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                <th class="p-3">کد تخفیف</th>
+                <th class="p-3">میزان تخفیف</th>
+                <th class="p-3">حداقل فاکتور</th>
+                <th class="p-3">تاریخ اعتبار</th>
+                <th class="p-3">تعداد مصرف</th>
+                <th class="p-3">وضعیت</th>
+                <th class="p-3 text-left">عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="promoCodesTableBody" class="divide-y divide-slate-100">
+              
+              <tr class="hover:bg-slate-50/80 transition-colors">
+                <td class="p-3">
+                  <span class="font-mono font-bold bg-pink-50 text-[#b10e6b] px-2.5 py-1 rounded-lg border border-pink-200">AUTUMN1403</span>
+                </td>
+                <td class="p-3 font-bold text-slate-800">۱۵٪ تخفیف (تا سقف ۵۰۰ هزار)</td>
+                <td class="p-3 text-slate-600">۱,۵۰۰,۰۰۰ تومان</td>
+                <td class="p-3 text-slate-600">تا ۳۰ آبان ۱۴۰۳</td>
+                <td class="p-3 font-mono font-bold text-slate-800">۱۴۲ / ۲۰۰</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-bold text-[10px]">فعال</span></td>
+                <td class="p-3 text-left whitespace-nowrap">
+                  <button onclick="copyPromoCode(this)" class="p-1 rounded text-slate-500 hover:text-slate-800" title="کپی کد">
+                    <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50/80 transition-colors">
+                <td class="p-3">
+                  <span class="font-mono font-bold bg-purple-50 text-purple-700 px-2.5 py-1 rounded-lg border border-purple-200">VIPBRIDE</span>
+                </td>
+                <td class="p-3 font-bold text-slate-800">۲۰٪ تخفیف پکیج عروس</td>
+                <td class="p-3 text-slate-600">۵,۰۰۰,۰۰۰ تومان</td>
+                <td class="p-3 text-slate-600">تا پایان دی ۱۴۰۳</td>
+                <td class="p-3 font-mono font-bold text-slate-800">۲۸ / ۵۰</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-bold text-[10px]">فعال</span></td>
+                <td class="p-3 text-left whitespace-nowrap">
+                  <button onclick="copyPromoCode(this)" class="p-1 rounded text-slate-500 hover:text-slate-800" title="کپی کد">
+                    <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                  </button>
+                </td>
+              </tr>
+
+              <tr class="hover:bg-slate-50/80 transition-colors">
+                <td class="p-3">
+                  <span class="font-mono font-bold bg-amber-50 text-amber-800 px-2.5 py-1 rounded-lg border border-amber-200">HOMECARE10</span>
+                </td>
+                <td class="p-3 font-bold text-slate-800">۱۰٪ تخفیف فروشگاه</td>
+                <td class="p-3 text-slate-600">۵۰۰,۰۰۰ تومان</td>
+                <td class="p-3 text-slate-600">نامحدود (مشتریان سالن)</td>
+                <td class="p-3 font-mono font-bold text-slate-800">۳۱۰ / ۵۰۰</td>
+                <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-bold text-[10px]">فعال</span></td>
+                <td class="p-3 text-left whitespace-nowrap">
+                  <button onclick="copyPromoCode(this)" class="p-1 rounded text-slate-500 hover:text-slate-800" title="کپی کد">
+                    <span class="material-symbols-outlined text-[16px]">content_copy</span>
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- MODAL 1: ADD NEW SERVICE -->
+  <div id="addServiceModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl p-6 shadow-xl space-y-4 text-right sm:my-8 max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-bold text-base text-slate-800 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[#b10e6b]">add_circle</span>
+          <span>ثبت تعرفه و خدمت جدید در سالن</span>
+        </h3>
+        <button onclick="closeModal('addServiceModal')" class="text-slate-400 hover:text-slate-600">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form id="addServiceForm" onsubmit="handleAddServiceSubmit(event)" class="space-y-4 text-xs">
+        <div class="space-y-1">
+          <label for="newServiceName" class="font-bold text-slate-700">نام کامل خدمت *</label>
+          <input id="newServiceName" type="text" required placeholder="مثال: بوتاکس درمانی گرم همراه با اوزون" class="bg-white text-slate-900 placeholder:text-slate-400 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="newServiceCat" class="font-bold text-slate-700">دسته‌بندی *</label>
+            <select id="newServiceCat" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-xs bg-white text-slate-900">
+              <option value="keratin" data-label="احیا و صافی">احیا و کراتین</option>
+              <option value="therapy" data-label="تراپی مو">تراپی و اسپا</option>
+              <option value="color" data-label="رنگ و لایت">رنگ و لایت</option>
+              <option value="haircut" data-label="کوپ و براشینگ">کوپ و استایل</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label for="newServiceDuration" class="font-bold text-slate-700">مدت زمان (دقیقه) *</label>
+            <input id="newServiceDuration" type="number" required placeholder="120" value="120" class="bg-white text-slate-900 placeholder:text-slate-400 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="newServicePrice" class="font-bold text-slate-700">تعرفه پایه (تومان) *</label>
+            <input id="newServicePrice" type="text" required placeholder="2500000" value="2,500,000" class="bg-white text-slate-900 placeholder:text-slate-400 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+          </div>
+          <div class="space-y-1">
+            <label for="newServiceDeposit" class="font-bold text-slate-700">درصد بیعانه الزامی *</label>
+            <input id="newServiceDeposit" type="number" required placeholder="25" value="25" min="10" max="100" class="bg-white text-slate-900 placeholder:text-slate-400 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('addServiceModal')" class="px-4 py-2 rounded-xl border border-slate-300 font-bold hover:bg-slate-100">انصراف</button>
+          <button type="submit" class="btn btn-primary px-5 py-2 rounded-xl font-bold">ذخیره خدمت</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADD NEW PROMO CODE -->
+  <div id="addPromoModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl p-6 shadow-xl space-y-4 text-right sm:my-8 max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-bold text-base text-slate-800 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-emerald-600">percent</span>
+          <span>تعریف کد تخفیف جدید</span>
+        </h3>
+        <button onclick="closeModal('addPromoModal')" class="text-slate-400 hover:text-slate-600">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form id="addPromoForm" onsubmit="handleAddPromoSubmit(event)" class="space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="newPromoCode" class="font-bold text-slate-700">کد کوپن (انگلیسی) *</label>
+            <input id="newPromoCode" type="text" required placeholder="WINTER20" dir="ltr" class="bg-white text-slate-900 placeholder:text-slate-400 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs font-mono font-bold uppercase focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+          </div>
+          <div class="space-y-1">
+            <label for="newPromoPercent" class="font-bold text-slate-700">درصد تخفیف *</label>
+            <input id="newPromoPercent" type="number" required placeholder="20" min="1" max="100" class="bg-white text-slate-900 placeholder:text-slate-400 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label for="newPromoMin" class="font-bold text-slate-700">حداقل مبلغ فاکتور (تومان)</label>
+            <input id="newPromoMin" type="text" placeholder="1000000" value="1,000,000" class="bg-white text-slate-900 placeholder:text-slate-400 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+          </div>
+          <div class="space-y-1">
+            <label for="newPromoCap" class="font-bold text-slate-700">حداکثر سقف استفاده (تعداد)</label>
+            <input id="newPromoCap" type="number" placeholder="100" value="100" class="bg-white text-slate-900 placeholder:text-slate-400 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('addPromoModal')" class="px-4 py-2 rounded-xl border border-slate-300 font-bold hover:bg-slate-100">انصراف</button>
+          <button type="submit" class="btn btn-primary px-5 py-2 rounded-xl font-bold">فعال‌سازی کد</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+    <!-- MODAL: EDIT SERVICE -->
+  <div id="editServiceModal" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl p-6 shadow-xl space-y-4 text-right sm:my-8 max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-150">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-bold text-base text-slate-800 flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[#b10e6b]">edit_note</span>
+          <span id="editModalHeaderTitle">ویرایش تعرفه و مشخصات خدمت سالن</span>
+        </h3>
+        <button onclick="closeModal('editServiceModal')" class="text-slate-400 hover:text-slate-600">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form id="editServiceForm" onsubmit="handleEditServiceSubmit(event)" class="space-y-4 text-xs">
+        <div class="space-y-1">
+          <label class="font-bold text-slate-700">نام کامل خدمت *</label>
+          <input type="text" id="editServiceName" required class="bg-white text-slate-900 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-700">دسته‌بندی *</label>
+            <select id="editServiceCategory" class="w-full h-10 px-3 rounded-xl border border-slate-300 text-xs bg-white text-slate-900">
+              <option value="احیا و صافی">احیا و کراتین</option>
+              <option value="تراپی مو">تراپی و اسپا</option>
+              <option value="رنگ و لایت">رنگ و لایت</option>
+              <option value="کوپ و استایل">کوپ و براشینگ</option>
+              <option value="اکستنشن">اکستنشن</option>
+            </select>
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-700">مدت زمان (دقیقه) *</label>
+            <input type="number" id="editServiceDuration" required class="bg-white text-slate-900 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label class="font-bold text-slate-700">تعرفه پایه (تومان) *</label>
+            <input type="text" id="editServicePrice" required class="bg-white text-slate-900 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+          </div>
+          <div class="space-y-1">
+            <label class="font-bold text-slate-700">درصد بیعانه الزامی *</label>
+            <input type="number" id="editServiceDeposit" required min="10" max="100" class="bg-white text-slate-900 w-full h-10 px-3 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-[#d23284] focus:outline-none" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeModal('editServiceModal')" class="px-4 py-2 rounded-xl border border-slate-300 font-bold hover:bg-slate-100">انصراف</button>
+          <button type="submit" class="btn btn-primary px-5 py-2 rounded-xl font-bold">بروزرسانی تعرفه</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Complete SogandDB-Backed Services & Promos CRUD Engine -->
+  <script>
+    let editingServiceCode = null;
+    let activeServiceFilter = 'all';
+
+    const DEFAULT_ADMIN_SERVICES = [
+      { code: 'SRV-101', title: 'نانو کلاژن کراتین VIP برزیلی', category: 'keratin', categoryLabel: 'احیا و صافی', duration: 210, basePrice: 4200000, depositPercent: 25, artists: 'مستر سوگند، پریناز', online: true },
+      { code: 'SRV-102', title: 'نانوبوتاکس سرد و هیدروتراپی', category: 'therapy', categoryLabel: 'تراپی مو', duration: 120, basePrice: 2800000, depositPercent: 25, artists: 'مهسا نوری، مریم', online: true },
+      { code: 'SRV-103', title: 'خاویارتراپی بلک گلد فرانسوی', category: 'therapy', categoryLabel: 'تراپی مو', duration: 90, basePrice: 1950000, depositPercent: 20, artists: 'نگار، الهام', online: true },
+      { code: 'SRV-104', title: 'بالیاژ و کانتورینگ روسی تخصصی', category: 'color', categoryLabel: 'رنگ و لایت', duration: 240, basePrice: 5800000, depositPercent: 30, artists: 'مستر سوگند', online: true },
+      { code: 'SRV-105', title: 'پلکس‌تراپی و فست‌ریپیر فوری', category: 'keratin', categoryLabel: 'احیا و صافی', duration: 75, basePrice: 1600000, depositPercent: 20, artists: 'مهسا، پریناز', online: true },
+      { code: 'SRV-106', title: 'کوتاهی ژورنالی و موخوره‌گیری روسی', category: 'haircut', categoryLabel: 'کوپ و براشینگ', duration: 60, basePrice: 650000, depositPercent: 20, artists: 'مونا کاظمی، نگار', online: true },
+      { code: 'SRV-107', title: 'براشینگ سلطنتی و هالیوودی VIP', category: 'haircut', categoryLabel: 'کوپ و براشینگ', duration: 75, basePrice: 1100000, depositPercent: 20, artists: 'شیوا رضایی، مونا', online: true }
+    ];
+
+    function toFa(n) {
+      return window.Security ? window.Security.toPersianDigits(n) : String(n);
+    }
+
+    function getAdminServices() {
+      const db = window.SogandDB?.get?.();
+      if (db?.services?.length) return db.services;
+      return [...DEFAULT_ADMIN_SERVICES];
+    }
+
+    function saveAdminServices(list) {
+      window.SogandDB?.save?.({ services: list });
+    }
+
+    function getAdminPromos() {
+      const db = window.SogandDB?.get?.();
+      if (db?.promoCodes?.length) return db.promoCodes;
+      return [];
+    }
+
+    function saveAdminPromos(list) {
+      window.SogandDB?.save?.({ promoCodes: list });
+    }
+
+    const CAT_LABELS_MAP = {
+      keratin: 'احیا و صافی',
+      botox: 'بوتاکس و پلکس',
+      therapy: 'تراپی مو',
+      color: 'رنگ و لایت',
+      haircut: 'کوپ و براشینگ',
+      skincare: 'اسکالپ و پوست',
+      styling: 'استایلینگ',
+      nail: 'کاشت ناخن',
+      lash: 'اکستنشن مژه'
+    };
+
+    async function hydrateServicesAndPromosFromServer() {
+      if (!window.SogandAPI?.isHttpEnvironment?.() || !window.AdminCore?.getToken?.()) return;
+      const [srvRes, promoRes] = await Promise.all([
+        window.SogandAPI.getServices(),
+        window.SogandAPI.request('/api/v1/promos', { authMode: 'admin' })
+      ]);
+      const patch = {};
+      if (srvRes?.ok && Array.isArray(srvRes.data) && srvRes.data.length > 0) {
+        patch.services = srvRes.data.map(s => ({
+          dbId: s.id,
+          code: s.code,
+          slug: s.slug,
+          title: s.title,
+          category: s.category,
+          categoryLabel: CAT_LABELS_MAP[s.category] || s.category,
+          duration: s.durationMinutes,
+          basePrice: s.basePrice,
+          depositPercent: s.depositPercent,
+          artists: Array.isArray(s.allowedArtists) ? s.allowedArtists.join('، ') : 'تیم مستری سوگند',
+          online: s.isOnlineBookable !== false
+        }));
+      }
+      if (promoRes?.ok && Array.isArray(promoRes.data)) {
+        patch.promoCodes = promoRes.data.map(p => ({
+          dbId: p.id,
+          code: p.code,
+          discount: p.discountPercent,
+          minInvoice: p.minOrderAmount || 0,
+          expiry: p.expiresAt ? 'کمپین فعال' : 'بدون محدودیت',
+          usedCount: p.usedCount || 0,
+          maxUses: p.maxUses || 200,
+          active: p.isActive !== false,
+          title: 'تخفیف سیستمی'
+        }));
+      }
+      if (Object.keys(patch).length > 0) {
+        window.SogandDB?.save?.(patch);
+        renderServicesAndKpis();
+      }
+    }
+
+    function renderServicesAndKpis() {
+      const services = getAdminServices();
+      const promos = getAdminPromos();
+      const tbody = document.getElementById('servicesTableBody');
+      if (tbody) {
+        tbody.innerHTML = services.map(s => {
+          const depAmount = Math.round((Number(s.basePrice) || 0) * ((Number(s.depositPercent) || 20) / 100));
+          const isVis = activeServiceFilter === 'all' || s.category === activeServiceFilter;
+          return `
+            <tr data-category="${s.category}" class="hover:bg-slate-50/80 transition-colors ${isVis ? '' : 'hidden'}">
+              <td class="p-3.5">
+                <div class="font-bold text-slate-800 text-xs">${s.title}</div>
+                <span class="font-mono text-[10px] text-slate-400">${s.code}</span>
+              </td>
+              <td class="p-3.5"><span class="px-2.5 py-1 rounded-lg bg-pink-50 text-[#b10e6b] font-bold text-[10px]">${s.categoryLabel || s.category}</span></td>
+              <td class="p-3.5 font-semibold text-slate-700">${toFa(s.duration)} دقیقه</td>
+              <td class="p-3.5 font-mono font-bold text-slate-800 price-val">${toFa(Number(s.basePrice).toLocaleString('en-US'))}</td>
+              <td class="p-3.5 font-mono text-emerald-700 font-bold price-val">${toFa(s.depositPercent)}٪ (${toFa(depAmount.toLocaleString('en-US'))})</td>
+              <td class="p-3.5 text-slate-600">${s.artists || 'نگار، مهسا'}</td>
+              <td class="p-3.5 text-center">
+                <button type="button" onclick="toggleServiceOnlineByCode('${s.code}')" role="switch" aria-checked="${s.online !== false}" class="staff-toggle w-11 h-6 ${s.online !== false ? 'bg-emerald-500 justify-start' : 'bg-slate-300 justify-end'} rounded-full relative cursor-pointer p-0.5 inline-flex items-center select-none transition-colors border-0" title="فعال / غیرفعال‌سازی رزرو آنلاین">
+                  <div class="w-5 h-5 bg-white rounded-full shadow-md pointer-events-none transition-all"></div>
+                </button>
+              </td>
+              <td class="p-3.5 text-left whitespace-nowrap">
+                <button type="button" onclick="openEditServiceModal('${s.code}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] text-xs font-semibold text-slate-700 transition-all shadow-2xs cursor-pointer" title="ویرایش تعرفه خدمت">
+                  <span class="material-symbols-outlined text-[16px]">edit</span>
+                  <span>ویرایش</span>
+                </button>
+              </td>
+            </tr>`;
+        }).join('');
+      }
+
+      // Render Promo Codes
+      const pBody = document.getElementById('promoCodesTableBody');
+      if (pBody && promos.length) {
+        pBody.innerHTML = promos.map(p => `
+          <tr class="hover:bg-slate-50/80 transition-colors">
+            <td class="p-3"><span class="promo-code-chip font-mono font-bold bg-pink-50 text-[#b10e6b] px-2.5 py-1 rounded-lg border border-pink-200">${p.code}</span></td>
+            <td class="p-3 font-bold text-slate-800">${toFa(p.discount)}٪ تخفیف${p.title ? ' (' + p.title + ')' : ''}</td>
+            <td class="p-3 text-slate-600">${toFa(Number(p.minInvoice || 0).toLocaleString('en-US'))} تومان</td>
+            <td class="p-3 text-slate-600">${p.expiry || 'تا پایان سال'}</td>
+            <td class="p-3 font-mono font-bold text-slate-800">${toFa(p.usedCount || 0)} / ${toFa(p.maxUses || 200)}</td>
+            <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 font-bold text-[10px]">${p.active !== false ? 'فعال' : 'غیرفعال'}</span></td>
+            <td class="p-3 text-left whitespace-nowrap">
+              <button type="button" onclick="copyPromoCode('${p.code}')" class="p-1.5 rounded-lg text-slate-500 hover:text-[#d23284] hover:bg-pink-50 cursor-pointer" title="کپی کد">
+                <span class="material-symbols-outlined text-[16px]">content_copy</span>
+              </button>
+            </td>
+          </tr>`).join('');
+      }
+
+      // Recompute 4 KPIs & All pill dynamically (Single Source of Truth)
+      const activeCount = services.filter(s => s.online !== false).length;
+      const avgDur = services.length ? Math.round(services.reduce((a, b) => a + (Number(b.duration) || 0), 0) / services.length) : 0;
+      const avgDep = services.length ? Math.round(services.reduce((a, b) => a + (Number(b.depositPercent) || 20), 0) / services.length) : 0;
+      const activePromos = promos.filter(p => p.active !== false).length;
+
+      document.getElementById('kpiActiveServices').textContent = `${toFa(activeCount)} خدمت`;
+      document.getElementById('kpiAvgDuration').textContent = `${toFa(avgDur)} دقیقه`;
+      document.getElementById('kpiAvgDeposit').textContent = `${toFa(avgDep)}٪`;
+      document.getElementById('kpiPromoCount').textContent = `${toFa(activePromos)} کمپین`;
+      const allPill = document.getElementById('servicesAllPill');
+      if (allPill) allPill.textContent = `همه (${toFa(services.length)})`;
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
+    }
+
+    function openEditServiceModal(code) {
+      const s = getAdminServices().find(item => item.code === code);
+      if (!s) return;
+      editingServiceCode = code;
+      document.getElementById('editModalHeaderTitle').textContent = `ویرایش خدمت: ${s.title} (${code})`;
+      document.getElementById('editServiceName').value = s.title;
+      document.getElementById('editServicePrice').value = Number(s.basePrice).toLocaleString('en-US');
+      document.getElementById('editServiceDeposit').value = s.depositPercent;
+      document.getElementById('editServiceDuration').value = s.duration;
+      document.getElementById('editServiceCategory').value = s.categoryLabel || 'احیا و صافی';
+      openModal('editServiceModal');
+    }
+
+    async function handleEditServiceSubmit(e) {
+      e.preventDefault();
+      const list = getAdminServices();
+      const idx = list.findIndex(s => s.code === editingServiceCode);
+      if (idx === -1) return;
+      const catLabel = document.getElementById('editServiceCategory').value;
+      const catMap = { 'احیا و صافی': 'keratin', 'تراپی مو': 'therapy', 'رنگ و لایت': 'color', 'کوپ و براشینگ': 'haircut', 'کوپ و استایل': 'haircut', 'اکستنشن': 'styling' };
+      const parsedPrice = window.Security ? window.Security.parsePriceNumber(document.getElementById('editServicePrice').value) : parseInt(document.getElementById('editServicePrice').value.replace(/[^0-9]/g, ''), 10);
+      const nextTitle = document.getElementById('editServiceName').value.trim();
+      const nextCat = catMap[catLabel] || list[idx].category || 'keratin';
+      const nextDur = parseInt(document.getElementById('editServiceDuration').value, 10) || 120;
+      const nextPrice = parsedPrice || list[idx].basePrice;
+      const nextDep = parseInt(document.getElementById('editServiceDeposit').value, 10) || 25;
+
+      if (list[idx].dbId && window.SogandAPI?.isHttpEnvironment?.() && window.AdminCore?.getToken?.()) {
+        const res = await window.SogandAPI.request(`/api/v1/services/${encodeURIComponent(list[idx].dbId)}`, {
+          method: 'PATCH',
+          authMode: 'admin',
+          body: {
+            title: nextTitle,
+            category: nextCat,
+            durationMinutes: nextDur,
+            basePrice: nextPrice,
+            depositPercent: nextDep
+          }
+        });
+        if (!res?.offline && !res?.ok) {
+          window.showToast?.(res?.error?.message || 'خطا در ویرایش خدمت', 'error');
+          return;
+        }
+      }
+
+      list[idx] = {
+        ...list[idx],
+        title: nextTitle,
+        categoryLabel: catLabel,
+        category: nextCat,
+        duration: nextDur,
+        basePrice: nextPrice,
+        depositPercent: nextDep
+      };
+      saveAdminServices(list);
+      renderServicesAndKpis();
+      closeModal('editServiceModal');
+      window.showToast?.('تغییرات خدمت ذخیره و روی منوی سایت اعمال شد ✨', 'success');
+    }
+
+    async function handleAddServiceSubmit(e) {
+      e.preventDefault();
+      const list = getAdminServices();
+      const catSel = document.getElementById('newServiceCat');
+      const catOpt = catSel.options[catSel.selectedIndex];
+      const priceVal = window.Security ? window.Security.parsePriceNumber(document.getElementById('newServicePrice').value) : 2500000;
+      const nextNum = 101 + list.length + Math.floor(Math.random() * 90);
+      const newCode = 'SRV-' + nextNum;
+      const newSlug = 'service-' + nextNum + '-' + Date.now().toString(36);
+      const newTitle = document.getElementById('newServiceName').value.trim();
+      const newDur = parseInt(document.getElementById('newServiceDuration').value, 10) || 120;
+      const newPrice = priceVal || 2500000;
+      const newDep = parseInt(document.getElementById('newServiceDeposit').value, 10) || 25;
+      const validCats = ['keratin', 'botox', 'color', 'haircut', 'styling', 'nail', 'lash', 'skincare', 'therapy'];
+      const newCat = validCats.includes(catSel.value) ? catSel.value : 'keratin';
+
+      let createdDbId = '';
+      if (window.SogandAPI?.isHttpEnvironment?.() && window.AdminCore?.getToken?.()) {
+        const res = await window.SogandAPI.request('/api/v1/services', {
+          method: 'POST',
+          authMode: 'admin',
+          body: {
+            code: newCode,
+            slug: newSlug,
+            title: newTitle,
+            category: newCat,
+            description: `خدمت تخصصی ${newTitle} با متریال اورجینال سالن سوگند`,
+            durationMinutes: newDur,
+            basePrice: newPrice,
+            depositPercent: newDep,
+            allowedArtists: ['تیم مستری سوگند'],
+            isOnlineBookable: true
+          }
+        });
+        if (!res?.offline && !res?.ok) {
+          window.showToast?.(res?.error?.message || 'خطا در ثبت خدمت جدید', 'error');
+          return;
+        }
+        if (res?.ok && res.data?.id) createdDbId = res.data.id;
+      }
+
+      list.push({
+        dbId: createdDbId,
+        code: newCode,
+        slug: newSlug,
+        title: newTitle,
+        category: newCat,
+        categoryLabel: catOpt?.dataset.label || catOpt?.textContent || 'احیا و صافی',
+        duration: newDur,
+        basePrice: newPrice,
+        depositPercent: newDep,
+        artists: 'تیم مستری سوگند',
+        online: true
+      });
+      saveAdminServices(list);
+      renderServicesAndKpis();
+      closeModal('addServiceModal');
+      e.target.reset();
+      window.showToast?.('خدمت جدید با موفقیت در منوی سالن و پایگاه داده ثبت شد ✨', 'success');
+    }
+
+    async function handleAddPromoSubmit(e) {
+      e.preventDefault();
+      const code = document.getElementById('newPromoCode').value.trim().toUpperCase();
+      const discount = Math.min(80, Math.max(1, parseInt(document.getElementById('newPromoPercent').value, 10) || 10));
+      const minInvoice = window.Security ? window.Security.parsePriceNumber(document.getElementById('newPromoMin').value) : 500000;
+      const maxUses = parseInt(document.getElementById('newPromoCap').value, 10) || 100;
+
+      let dbId = '';
+      if (window.SogandAPI?.isHttpEnvironment?.() && window.AdminCore?.getToken?.()) {
+        const res = await window.SogandAPI.request('/api/v1/promos', {
+          method: 'POST',
+          authMode: 'admin',
+          body: {
+            code,
+            discountPercent: discount,
+            minOrderAmount: minInvoice,
+            maxUses,
+            isActive: true
+          }
+        });
+        if (!res?.offline && !res?.ok) {
+          window.showToast?.(res?.error?.message || 'خطا در ایجاد کد تخفیف', 'error');
+          return;
+        }
+        if (res?.ok && res.data?.id) dbId = res.data.id;
+      }
+
+      const promos = getAdminPromos();
+      promos.unshift({ dbId, code, discount, minInvoice, expiry: 'کمپین ویژه', usedCount: 0, maxUses, active: true, title: 'کمپین جدید' });
+      saveAdminPromos(promos);
+      renderServicesAndKpis();
+      closeModal('addPromoModal');
+      e.target.reset();
+      window.showToast?.(`کد تخفیف ${code} فعال و آماده استفاده در سبد خرید مشتریان شد 🎉`, 'success');
+    }
+
+    async function toggleServiceOnlineByCode(code) {
+      const list = getAdminServices();
+      const item = list.find(s => s.code === code);
+      if (!item) return;
+      const nextOnline = item.online === false;
+      if (item.dbId && window.SogandAPI?.isHttpEnvironment?.() && window.AdminCore?.getToken?.()) {
+        const res = await window.SogandAPI.request(`/api/v1/services/${encodeURIComponent(item.dbId)}`, {
+          method: 'PATCH',
+          authMode: 'admin',
+          body: { isOnlineBookable: nextOnline }
+        });
+        if (!res?.offline && !res?.ok) {
+          window.showToast?.(res?.error?.message || 'خطا در تغییر وضعیت خدمت', 'error');
+          return;
+        }
+      }
+      item.online = nextOnline;
+      saveAdminServices(list);
+      renderServicesAndKpis();
+      window.showToast?.(`رزرو آنلاین «${item.title}» ${item.online ? 'فعال' : 'غیرفعال'} شد`, 'info');
+    }
+
+    function copyPromoCode(codeOrBtn) {
+      const code = typeof codeOrBtn === 'string'
+        ? codeOrBtn
+        : (codeOrBtn.closest('tr')?.querySelector('.promo-code-chip')?.textContent.trim() || 'GLOSS-GIRL');
+      navigator.clipboard?.writeText(code).catch(() => {});
+      window.showToast?.(`کد تخفیف «${code}» در حافظه کپی شد ✨`, 'success');
+    }
+
+    function filterServices(category, btn) {
+      activeServiceFilter = category;
+      document.querySelectorAll('.category-pill').forEach(el => {
+        el.classList.remove('active', 'bg-[#d23284]', 'text-white', 'shadow-xs', 'font-bold');
+        el.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'hover:bg-[#fff5f8]', 'hover:border-[#d23284]', 'hover:text-[#d23284]', 'font-medium');
+      });
+      if (btn) {
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'hover:bg-[#fff5f8]', 'hover:border-[#d23284]', 'hover:text-[#d23284]', 'font-medium');
+        btn.classList.add('active', 'bg-[#d23284]', 'text-white', 'shadow-xs', 'font-bold');
+      }
+      renderServicesAndKpis();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderServicesAndKpis();
+      hydrateServicesAndPromosFromServer();
+    });
+  </script>
+</body>
+</html>

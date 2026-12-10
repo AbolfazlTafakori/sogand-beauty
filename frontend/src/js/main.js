@@ -1,88 +1,140 @@
 /**
  * Sogand Luxury Beauty Salon & Academy (Gloss Dream)
  * Enterprise Production Client Engine
- * Version: 2.0.0
- * Security & Reliability: Zero external dependencies, sanitized inputs, idempotent actions.
+ * Version: 3.0.0
  */
+
+import { SiteConfigStore, DEFAULT_SITE_CONFIG, hydrateSiteContent } from './site-config.js';
+import { AdminCore, SogandDB, ROLE_PRESETS, computeArtistNetCommission, computeCommissionSummary } from './admin-core.js';
+import { SogandAPI } from './api-client.js';
 
 // 1. UTILITIES & SECURITY HELPERS
 export const Security = {
   sanitizeHTML(str) {
     if (!str) return '';
-    const temp = document.createElement('div');
-    temp.textContent = str;
-    return temp.innerHTML;
+    if (typeof document !== 'undefined') {
+      const temp = document.createElement('div');
+      temp.textContent = str;
+      return temp.innerHTML;
+    }
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
   },
   validateIranianMobile(phone) {
-    const cleaned = String(phone).replace(/\s+/g, '').replace(/^(\+98|0098)/, '0');
-    return /^09\d{9}$/.test(cleaned);
+    const normalized = this.toLatinDigits(String(phone || ''))
+      .replace(/[\s\-()]+/g, '')
+      .replace(/^(\+98|0098)/, '0');
+    return /^09\d{9}$/.test(normalized);
   },
   formatToman(amount) {
-    if (isNaN(amount)) return '۰';
+    if (amount === '' || amount === null || amount === undefined || isNaN(amount)) return '۰';
     return Number(amount).toLocaleString('fa-IR') + ' تومان';
   },
   toPersianDigits(n) {
     const farsiDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
     return String(n).replace(/[0-9]/g, (w) => farsiDigits[+w]);
+  },
+  toLatinDigits(str) {
+    return String(str || '')
+      .replace(/[۰-۹]/g, (d) => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))
+      .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  },
+  parsePriceNumber(str) {
+    const clean = this.toLatinDigits(String(str || '0')).replace(/[^0-9]/g, '');
+    return parseInt(clean, 10) || 0;
   }
 };
 
-// 2. REACTIVE CART STORE (LOCALSTORAGE BACKED)
+if (typeof window !== 'undefined') {
+  window.Security = Security;
+}
+
+// 2. REACTIVE CART STORE (LOCALSTORAGE & MEMORY BACKED)
 export const CartStore = {
   STORAGE_KEY: 'sogand_cart_items',
+  COUPON_KEY: 'sogand_cart_coupon',
+  POINTS_KEY: 'sogand_cart_use_points',
+  _memoryItems: null,
+  _memoryCoupon: '',
+  _memoryUsePoints: true,
+  _defaultItems: [
+    {
+      id: 'olaplex-no3',
+      sku: 'OLX-N3-100',
+      title: 'کرم پرفکتور ترمیم پیوندهای مو اولاپلکس No.3',
+      category: 'محصولات هوم‌کر مو',
+      price: 1380000,
+      oldPrice: 1650000,
+      meta: 'حجم: ۱۰۰ میلی‌لیتر • بچ کد USA',
+      quantity: 1,
+      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDbSJXOCBG-PdqiNMuanBzwuwMJlXqrPNS5jUHrHyQF7oHwe_Du4Ujf0gMRUEiybt76FYtYoin4qyByl1gyFyYXfvBP956j3j3q-wbQKhrlE27lrT1PTP9AZFOevDPFeMjBv85jOufI--RrQifJn_bfAigDJhJR9K21_CzENGzpzbLl-HzDst4c2wRgvUTrinW7o4xtEnWBFV6nB4XN-WqRqKFTW5TjWRhxLJYjYJx4b8gy2b9zf3rXXw'
+    },
+    {
+      id: 'keratin-gold-service',
+      sku: 'SRV-101',
+      title: 'بیعانه نوبت کراتین ابریشمی و بوتاکس درمانی مو',
+      category: 'خدمات سالن VIP',
+      price: 500000,
+      oldPrice: 850000,
+      meta: 'شعبه فرشته • مستر نگار رادفر',
+      quantity: 1,
+      image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDasc7ty5OMmuvLS33h5JYhPeBCeMBYVBpN8hgQzyLy3O6cSmWSWSMyQ96X1SooYSAa9jTmL1JlDHe785_mFB454bNf0-FEqsoH3V72qqmS_NacOEZAHpOixSeoIoslHHVfCiwpMnq8tbU8wL4otRVUaisc7KUlkJX9-gPusLvYM47Ufcx7uqdp1nOdni_FO-Oykbxk--0UoyqHcE2pXIXCyfWv8q3rM0LYziu31FVyuuArPw1CYMWJzg'
+    }
+  ],
   getItems() {
     try {
+      if (typeof localStorage === 'undefined') {
+        return this._memoryItems ? [...this._memoryItems] : [...this._defaultItems];
+      }
       const data = localStorage.getItem(this.STORAGE_KEY);
-      return data ? JSON.parse(data) : [
-        {
-          id: 'olaplex-no3',
-          title: 'کرم پرفکتور ترمیم پیوندهای مو اولاپلکس No.3',
-          category: 'محصولات هوم‌کر مو',
-          price: 2450000,
-          quantity: 1,
-          image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDbSJXOCBG-PdqiNMuanBzwuwMJlXqrPNS5jUHrHyQF7oHwe_Du4Ujf0gMRUEiybt76FYtYoin4qyByl1gyFyYXfvBP956j3j3q-wbQKhrlE27lrT1PTP9AZFOevDPFeMjBv85jOufI--RrQifJn_bfAigDJhJR9K21_CzENGzpzbLl-HzDst4c2wRgvUTrinW7o4xtEnWBFV6nB4XN-WqRqKFTW5TjWRhxLJYjYJx4b8gy2b9zf3rXXw'
-        },
-        {
-          id: 'keratin-gold-service',
-          title: 'رزرو بیعانه کراتین و احیای ابریشمی مو',
-          category: 'خدمات سالن VIP',
-          price: 500000,
-          quantity: 1,
-          image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDasc7ty5OMmuvLS33h5JYhPeBCeMBYVBpN8hgQzyLy3O6cSmWSWSMyQ96X1SooYSAa9jTmL1JlDHe785_mFB454bNf0-FEqsoH3V72qqmS_NacOEZAHpOixSeoIoslHHVfCiwpMnq8tbU8wL4otRVUaisc7KUlkJX9-gPusLvYM47Ufcx7uqdp1nOdni_FO-Oykbxk--0UoyqHcE2pXIXCyfWv8q3rM0LYziu31FVyuuArPw1CYMWJzg'
-        }
-      ];
-    } catch (e) {
-      return [];
+      if (data === null) return [...this._defaultItems];
+      const parsed = JSON.parse(data);
+      return Array.isArray(parsed) ? parsed : [...this._defaultItems];
+    } catch {
+      return this._memoryItems ? [...this._memoryItems] : [...this._defaultItems];
     }
   },
   saveItems(items) {
+    this._memoryItems = [...items];
     try {
-      localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(items));
+      }
       this.updateBadges();
-      window.dispatchEvent(new CustomEvent('sogand_cart_updated', { detail: items }));
+      if (typeof window !== 'undefined' && window.dispatchEvent) {
+        window.dispatchEvent(new CustomEvent('sogand_cart_updated', { detail: items }));
+      }
     } catch (e) {
       console.error('Failed to save cart:', e);
     }
   },
   addItem(item) {
     const items = this.getItems();
-    const existing = items.find(i => i.id === item.id);
+    const existing = items.find((i) => i.id === item.id);
     if (existing) {
-      existing.quantity += (item.quantity || 1);
+      existing.quantity += item.quantity || 1;
     } else {
       items.push({ ...item, quantity: item.quantity || 1 });
     }
     this.saveItems(items);
-    window.showToast?.(`«${item.title}» به سبد خرید افزوده شد ✨`, 'success');
+    if (typeof window !== 'undefined' && window.showToast && !item.silent) {
+      window.showToast(`«${item.title}» به سبد خرید افزوده شد ✨`, 'success');
+    }
   },
   removeItem(id) {
-    const items = this.getItems().filter(i => i.id !== id);
+    const items = this.getItems().filter((i) => i.id !== id);
     this.saveItems(items);
-    window.showToast?.('مورد از سبد خرید حذف شد', 'info');
+    if (typeof window !== 'undefined' && window.showToast) {
+      window.showToast('مورد از سبد خرید حذف شد', 'info');
+    }
   },
   updateQuantity(id, delta) {
     const items = this.getItems();
-    const item = items.find(i => i.id === id);
+    const item = items.find((i) => i.id === id);
     if (item) {
       item.quantity += delta;
       if (item.quantity <= 0) {
@@ -91,14 +143,97 @@ export const CartStore = {
       this.saveItems(items);
     }
   },
+  clearCart() {
+    this.saveItems([]);
+  },
   getTotalPrice() {
-    return this.getItems().reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    return this.getItems().reduce((sum, item) => sum + item.price * item.quantity, 0);
+  },
+  getAppliedCoupon() {
+    try {
+      if (typeof localStorage === 'undefined') return this._memoryCoupon || '';
+      return localStorage.getItem(this.COUPON_KEY) ?? 'GLOSS-GIRL';
+    } catch {
+      return this._memoryCoupon || '';
+    }
+  },
+  setAppliedCoupon(code) {
+    this._memoryCoupon = String(code || '').trim().toUpperCase();
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(this.COUPON_KEY, this._memoryCoupon);
+      }
+    } catch { /* ignore */ }
+  },
+  isPointsRedeemed() {
+    try {
+      if (typeof localStorage === 'undefined') return this._memoryUsePoints;
+      const val = localStorage.getItem(this.POINTS_KEY);
+      return val === null ? true : val === 'true';
+    } catch {
+      return this._memoryUsePoints;
+    }
+  },
+  setPointsRedeemed(usePoints) {
+    this._memoryUsePoints = Boolean(usePoints);
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(this.POINTS_KEY, String(Boolean(usePoints)));
+      }
+    } catch { /* ignore */ }
+  },
+  calculateCheckoutBreakdown({ items, couponCode, usePoints, promoList, availablePointsDiscount = 65000 } = {}) {
+    const activeItems = items || this.getItems();
+    const subtotal = activeItems.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.quantity) || 1), 0);
+    const oldSubtotal = activeItems.reduce((sum, i) => sum + (Number(i.oldPrice || i.price) || 0) * (Number(i.quantity) || 1), 0);
+    const campaignDiscount = Math.max(0, oldSubtotal - subtotal);
+
+    const promos = promoList || (SogandDB ? SogandDB.get().promoCodes : []);
+    const normalizedCode = String(couponCode !== undefined ? couponCode : this.getAppliedCoupon()).trim().toUpperCase();
+    const matchedPromo = promos.find((p) => p.active !== false && String(p.code).toUpperCase() === normalizedCode);
+
+    let couponDiscount = 0;
+    let couponPercent = 0;
+    let couponValid = false;
+    let couponError = '';
+
+    if (normalizedCode) {
+      if (!matchedPromo) {
+        couponError = 'کد تخفیف واردشده معتبر نیست یا منقضی شده است.';
+      } else if (subtotal < (matchedPromo.minInvoice || 0)) {
+        couponError = `حداقل مبلغ سبد برای این کد ${Security.formatToman(matchedPromo.minInvoice)} است.`;
+      } else {
+        couponValid = true;
+        couponPercent = Number(matchedPromo.discount) || 0;
+        couponDiscount = Math.round(subtotal * (couponPercent / 100));
+      }
+    }
+
+    const redeemPoints = usePoints !== undefined ? Boolean(usePoints) : this.isPointsRedeemed();
+    const afterCoupon = Math.max(0, subtotal - couponDiscount);
+    const pointsDiscount = redeemPoints && subtotal > 0 ? Math.min(availablePointsDiscount, afterCoupon) : 0;
+    const finalPayable = Math.max(0, afterCoupon - pointsDiscount);
+
+    return {
+      subtotal,
+      oldSubtotal,
+      campaignDiscount,
+      couponCode: normalizedCode,
+      couponValid,
+      couponError,
+      couponPercent,
+      couponDiscount,
+      pointsRedeemed: redeemPoints,
+      pointsDiscount,
+      finalPayable
+    };
   },
   updateBadges() {
+    if (typeof document === 'undefined') return;
     const items = this.getItems();
-    const totalCount = items.reduce((sum, i) => sum + i.quantity, 0);
-    const badges = document.querySelectorAll('a[href="cart.html"] span.bg-primary, button[aria-label="Cart"] span.bg-primary');
-    badges.forEach(b => {
+    const totalCount = items.reduce((sum, i) => sum + (Number(i.quantity) || 0), 0);
+    const badges = document.querySelectorAll('.header-cart-badge, a[href="cart.html"] span.bg-primary, button[aria-label="Cart"] span.bg-primary');
+    badges.forEach((b) => {
       b.textContent = Security.toPersianDigits(totalCount);
       b.style.display = totalCount > 0 ? 'flex' : 'none';
     });
@@ -106,14 +241,18 @@ export const CartStore = {
 };
 
 // 3. TOAST NOTIFICATION SYSTEM
-window.showToast = function(message, type = 'success') {
+export function showToast(message, type = 'success') {
+  if (typeof document === 'undefined') return;
+
   const existing = document.querySelectorAll('.sogand-toast-banner');
-  existing.forEach(t => t.remove());
+  existing.forEach((t) => t.remove());
 
   const toast = document.createElement('div');
-  toast.className = `sogand-toast-banner fixed top-24 left-1/2 -translate-x-1/2 z-[9999999] px-6 py-3.5 rounded-full shadow-[0_12px_36px_rgba(210,50,132,0.35)] flex items-center gap-3 backdrop-blur-2xl border font-bold text-sm transition-all duration-300 transform -translate-y-4 opacity-0 pointer-events-auto ${
-    type === 'success' 
-      ? 'bg-white/95 text-[#28161d] border-[#d23284]/50' 
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  toast.className = `sogand-toast-banner fixed top-24 left-1/2 -translate-x-1/2 z-[9999999] px-5 sm:px-6 py-3 rounded-full shadow-[0_12px_36px_rgba(210,50,132,0.3)] flex items-center gap-2.5 backdrop-blur-2xl border font-bold text-xs sm:text-sm transition-all duration-300 transform -translate-y-4 opacity-0 pointer-events-auto max-w-[92vw] ${
+    type === 'success'
+      ? 'bg-white/95 text-[#28161d] border-[#d23284]/50'
       : type === 'error'
       ? 'bg-rose-50 text-rose-900 border-rose-300'
       : 'bg-indigo-50 text-indigo-900 border-indigo-200'
@@ -121,8 +260,8 @@ window.showToast = function(message, type = 'success') {
 
   const icon = type === 'success' ? '🌸' : type === 'error' ? '⚠️' : 'ℹ️';
   toast.innerHTML = `
-    <span class="text-base">${icon}</span>
-    <span>${Security.sanitizeHTML(message)}</span>
+    <span class="text-base shrink-0">${icon}</span>
+    <span class="leading-snug">${Security.sanitizeHTML(message)}</span>
   `;
 
   document.body.appendChild(toast);
@@ -135,275 +274,316 @@ window.showToast = function(message, type = 'success') {
     toast.classList.remove('translate-y-0', 'opacity-100');
     toast.classList.add('-translate-y-4', 'opacity-0');
     setTimeout(() => toast.remove(), 300);
-  }, 3200);
-};
+  }, 3400);
+}
 
-// 4. MAIN DOM READY HOOKS
-document.addEventListener('DOMContentLoaded', () => {
+// 4. ACCESSIBLE GLOSS DREAM CONFIRMATION MODAL (REPLACES BROWSER confirm() / alert())
+export function showConfirmModal({
+  title = 'تایید عملیات',
+  message = 'آیا از انجام این عملیات مطمئن هستید؟',
+  confirmText = 'بله، تایید می‌کنم',
+  cancelText = 'انصراف',
+  variant = 'danger'
+} = {}) {
+  if (typeof document === 'undefined') return Promise.resolve(true);
+
+  return new Promise((resolve) => {
+    const existing = document.getElementById('sogandConfirmDialogOverlay');
+    if (existing) existing.remove();
+
+    const prevFocused = document.activeElement;
+    const isDanger = variant === 'danger';
+    const overlay = document.createElement('div');
+    overlay.id = 'sogandConfirmDialogOverlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'sogandConfirmTitle');
+    overlay.setAttribute('dir', 'rtl');
+    overlay.className = 'fixed inset-0 z-[999999] bg-slate-900/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200';
+
+    overlay.innerHTML = `
+      <div class="bg-white rounded-t-3xl sm:rounded-2xl border border-[#debec8] shadow-2xl w-full sm:max-w-md p-6 text-right space-y-5 max-h-[90vh] overflow-y-auto">
+        <div class="flex items-start gap-3">
+          <div class="w-11 h-11 rounded-2xl shrink-0 flex items-center justify-center ${
+            isDanger ? 'bg-rose-50 text-[#ba1a1a] border border-rose-200' : 'bg-[#ffe8ee] text-[#b10e6b] border border-[#f5c2da]'
+          }">
+            <span class="material-symbols-outlined text-[24px]">${isDanger ? 'warning' : 'help'}</span>
+          </div>
+          <div class="space-y-1 flex-1">
+            <h3 id="sogandConfirmTitle" class="text-base font-extrabold text-[#28161d]">${Security.sanitizeHTML(title)}</h3>
+            <p class="text-xs sm:text-sm text-[#574048] leading-relaxed">${Security.sanitizeHTML(message)}</p>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+          ${cancelText ? `<button type="button" id="sogandConfirmCancelBtn" class="px-4 h-11 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-[#574048] transition-colors cursor-pointer">${Security.sanitizeHTML(cancelText)}</button>` : ''}
+          <button type="button" id="sogandConfirmOkBtn" class="px-5 h-11 rounded-xl text-xs font-bold text-white shadow-sm transition-all cursor-pointer ${
+            isDanger ? 'bg-[#ba1a1a] hover:bg-rose-800' : 'bg-[#d23284] hover:bg-[#b10e6b]'
+          }">${Security.sanitizeHTML(confirmText)}</button>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(overlay);
+    const okBtn = overlay.querySelector('#sogandConfirmOkBtn');
+    const cancelBtn = overlay.querySelector('#sogandConfirmCancelBtn');
+
+    function cleanup(result) {
+      document.removeEventListener('keydown', onKeyDown);
+      overlay.remove();
+      if (prevFocused && typeof prevFocused.focus === 'function') {
+        prevFocused.focus();
+      }
+      resolve(result);
+    }
+
+    function onKeyDown(e) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        cleanup(false);
+      }
+    }
+
+    document.addEventListener('keydown', onKeyDown);
+    overlay.addEventListener('click', (e) => {
+      if (e.target === overlay) cleanup(false);
+    });
+    okBtn?.addEventListener('click', () => cleanup(true));
+    cancelBtn?.addEventListener('click', () => cleanup(false));
+
+    requestAnimationFrame(() => (cancelBtn || okBtn)?.focus());
+  });
+}
+
+if (typeof window !== 'undefined') {
+  window.CartStore = CartStore;
+  window.showToast = showToast;
+  window.showConfirmModal = showConfirmModal;
+  window.SiteConfigStore = SiteConfigStore;
+  window.DEFAULT_SITE_CONFIG = DEFAULT_SITE_CONFIG;
+  window.hydrateSiteContent = hydrateSiteContent;
+  window.AdminCore = AdminCore;
+  window.SogandDB = SogandDB;
+  window.ROLE_PRESETS = ROLE_PRESETS;
+  window.computeArtistNetCommission = computeArtistNetCommission;
+  window.computeCommissionSummary = computeCommissionSummary;
+  window.SogandAPI = SogandAPI;
+}
+
+// 5. MAIN DOM READY HOOKS
+export function initApp() {
   CartStore.updateBadges();
+  hydrateSiteContent();
+  AdminCore.hydrateAdminShell();
 
-  // A. Anti-Double-Submit Guard on all buttons & forms
-  document.querySelectorAll('button, a.btn, a[href*="booking"]').forEach(btn => {
-    if (btn.closest('#sogand-nav-widget')) return;
+  if (SogandAPI.isHttpEnvironment()) {
+    void SiteConfigStore.syncFromServer?.();
+    if (AdminCore.getToken?.()) {
+      void AdminCore.syncFromServer?.();
+    }
+  }
+
+  // Anti-Double-Submit Guard on booking links & standard action buttons
+  document.querySelectorAll('a.btn, a[href*="booking"]').forEach((btn) => {
+    if (btn.closest('#sogand-nav-widget') || btn.closest('#mobileNavDrawer')) return;
     btn.addEventListener('click', (e) => {
       if (btn.hasAttribute('data-submitting')) {
         e.preventDefault();
         return;
       }
       btn.setAttribute('data-submitting', 'true');
-      setTimeout(() => btn.removeAttribute('data-submitting'), 1200);
+      setTimeout(() => btn.removeAttribute('data-submitting'), 900);
     });
   });
 
-  // B. Handle Add To Cart Buttons dynamically
-  document.querySelectorAll('button:not(#sogand-nav-close):not(#sogand-nav-trigger)').forEach(btn => {
-    const text = btn.textContent.trim();
-    if (text.includes('افزودن به سبد') || text.includes('خرید آنلاین') || text.includes('ثبت سفارش')) {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const card = btn.closest('.group') || btn.closest('div');
-        const titleEl = card ? card.querySelector('h1, h2, h3, h4, .font-bold') : null;
-        const title = titleEl ? titleEl.textContent.trim() : 'محصول تخصصی سالن';
-        
-        CartStore.addItem({
-          id: 'item-' + Date.now(),
-          title: title,
-          category: 'محصولات مراقبتی',
-          price: 1850000,
-          quantity: 1
-        });
-      });
-    }
-  });
-
-  // C. Interactive Cart Page (`cart.html`)
-  if (window.location.pathname.includes('cart.html')) {
-    setupCartPage();
-  }
-
-  // D. Interactive 4-Step Booking Wizard (`booking.html`)
-  if (window.location.pathname.includes('booking.html')) {
-    setupBookingWizard();
-  }
-
-  // E. Interactive AI Hair Consultation Quiz (`hair-quiz.html`)
-  if (window.location.pathname.includes('hair-quiz.html')) {
-    setupHairQuiz();
-  }
-
-  // F. Interactive Cashier & Invoicing (`pos-cashier.html`)
-  if (window.location.pathname.includes('pos-cashier.html')) {
-    setupPosCashier();
-  }
-
-  // G. Interactive Admin Reception Dashboard (`admin-reception.html`)
-  if (window.location.pathname.includes('admin-reception.html')) {
-    setupAdminReception();
-  }
-
-  // H. Mobile Drawer Setup
   setupMobileDrawer();
-});
+  setupBottomNav();
 
-// 5. PAGE-SPECIFIC INTERACTIVE CONTROLLERS
-function setupCartPage() {
-  const container = document.querySelector('main');
-  if (!container) return;
-
-  function renderCart() {
-    const items = CartStore.getItems();
-    const total = CartStore.getTotalPrice();
-
-    // Look for total price display
-    const priceDisplays = container.querySelectorAll('.text-primary, [class*="text-headline"]');
-    priceDisplays.forEach(el => {
-      if (el.textContent.includes('تومان') && !el.closest('header')) {
-        el.innerHTML = Security.toPersianDigits(Number(total).toLocaleString('fa-IR')) + ' <span class="text-xs font-normal">تومان</span>';
+  if (typeof window !== 'undefined') {
+    window.addEventListener('storage', (e) => {
+      if (e.key === CartStore.STORAGE_KEY) {
+        CartStore.updateBadges();
       }
     });
-
-    // Attach quantity and delete handlers
-    container.querySelectorAll('button').forEach(btn => {
-      const txt = btn.textContent.trim();
-      if (txt === '+' || btn.innerHTML.includes('add')) {
-        btn.onclick = () => {
-          const items = CartStore.getItems();
-          if (items.length > 0) CartStore.updateQuantity(items[0].id, 1);
-          renderCart();
-        };
-      } else if (txt === '-' || btn.innerHTML.includes('remove')) {
-        btn.onclick = () => {
-          const items = CartStore.getItems();
-          if (items.length > 0) CartStore.updateQuantity(items[0].id, -1);
-          renderCart();
-        };
-      } else if (btn.innerHTML.includes('delete') || txt.includes('حذف')) {
-        btn.onclick = () => {
-          const items = CartStore.getItems();
-          if (items.length > 0) CartStore.removeItem(items[0].id);
-          renderCart();
-        };
-      }
-    });
+    window.dispatchEvent(new CustomEvent('sogand_app_ready'));
   }
-
-  window.addEventListener('sogand_cart_updated', renderCart);
 }
 
-function setupBookingWizard() {
-  let currentStep = 1;
-  const stepIndicators = document.querySelectorAll('[class*="rounded-full"]');
-  const serviceCards = document.querySelectorAll('.group.cursor-pointer, .border-primary-container');
-  
-  serviceCards.forEach(card => {
-    card.addEventListener('click', () => {
-      serviceCards.forEach(c => c.classList.remove('ring-2', 'ring-primary', 'bg-primary-container/10'));
-      card.classList.add('ring-2', 'ring-primary', 'bg-primary-container/10');
-      const title = card.querySelector('h3, h4, .font-bold')?.textContent.trim() || 'خدمت انتخابی';
-      window.showToast?.(`لاین انتخابی: «${title}»`, 'success');
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
+}
+
+export function openMobileNav() {
+  const drawer = document.getElementById('mobileNavDrawer') || document.getElementById('mobile-nav-drawer');
+  const backdrop = document.getElementById('mobileNavBackdrop') || document.getElementById('mobileMenuBackdrop');
+  if (!drawer) return;
+
+  drawer.classList.remove('translate-x-full');
+  drawer.classList.add('translate-x-0');
+  if (backdrop) {
+    backdrop.classList.remove('hidden');
+    requestAnimationFrame(() => {
+      backdrop.classList.remove('opacity-0');
+      backdrop.classList.add('opacity-100');
+    });
+  }
+  document.body.classList.add('overflow-hidden');
+}
+
+export function closeMobileNav() {
+  const drawer = document.getElementById('mobileNavDrawer') || document.getElementById('mobile-nav-drawer');
+  const backdrop = document.getElementById('mobileNavBackdrop') || document.getElementById('mobileMenuBackdrop');
+  if (!drawer) return;
+
+  drawer.classList.remove('translate-x-0');
+  drawer.classList.add('translate-x-full');
+  if (backdrop) {
+    backdrop.classList.remove('opacity-100');
+    backdrop.classList.add('opacity-0');
+    setTimeout(() => {
+      backdrop.classList.add('hidden');
+    }, 300);
+  }
+  document.body.classList.remove('overflow-hidden');
+}
+
+export function toggleMobileNav() {
+  const drawer = document.getElementById('mobileNavDrawer') || document.getElementById('mobile-nav-drawer');
+  if (!drawer) return;
+  const isOpen = drawer.classList.contains('translate-x-0');
+  if (isOpen) closeMobileNav();
+  else openMobileNav();
+}
+
+export function setupMobileDrawer() {
+  const openDrawer = openMobileNav;
+  const closeDrawer = closeMobileNav;
+  const toggleDrawer = toggleMobileNav;
+
+  if (typeof window !== 'undefined') {
+    window.openMobileNav = openMobileNav;
+    window.closeMobileNav = closeMobileNav;
+    window.toggleMobileNav = toggleMobileNav;
+    window.openDrawer = openDrawer;
+    window.closeDrawer = closeDrawer;
+    window.toggleDrawer = toggleDrawer;
+  }
+
+  document.querySelectorAll('#mobileMenuBtn, #mobile-menu-btn, [data-mobile-menu-btn]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      toggleMobileNav();
     });
   });
 
-  // Next step button
-  const nextBtns = document.querySelectorAll('button:has(.material-symbols-outlined), a[data-path="booking-wizard"], button');
-  nextBtns.forEach(btn => {
-    if (btn.textContent.includes('مرحله بعد') || btn.textContent.includes('تایید و ادامه')) {
-      btn.addEventListener('click', (e) => {
+  document.querySelectorAll('#closeMobileNavBtn, #close-mobile-nav-btn, [data-close-mobile-nav]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeMobileNav();
+    });
+  });
+
+  document.querySelectorAll('#mobileNavBackdrop, #mobileMenuBackdrop').forEach((backdrop) => {
+    backdrop.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      closeMobileNav();
+    });
+  });
+
+  if (typeof document !== 'undefined' && !document._mobileNavDelegationAttached) {
+    document._mobileNavDelegationAttached = true;
+
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('#mobileMenuBtn, #mobile-menu-btn, [data-mobile-menu-btn]');
+      if (trigger) {
         e.preventDefault();
-        currentStep = Math.min(currentStep + 1, 4);
-        window.showToast?.(`ورود به مرحله ${Security.toPersianDigits(currentStep)} رزرو نوبت`, 'info');
-      });
-    } else if (btn.textContent.includes('مرحله قبل') || btn.textContent.includes('بازگشت')) {
-      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMobileNav();
+        return;
+      }
+
+      const close = e.target.closest('#closeMobileNavBtn, #close-mobile-nav-btn, [data-close-mobile-nav]');
+      if (close) {
         e.preventDefault();
-        currentStep = Math.max(currentStep - 1, 1);
-        window.showToast?.(`بازگشت به مرحله ${Security.toPersianDigits(currentStep)}`, 'info');
-      });
-    } else if (btn.textContent.includes('پرداخت ودیعه') || btn.textContent.includes('نهایی کردن رزرو')) {
-      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeMobileNav();
+        return;
+      }
+
+      const backdrop = e.target.closest('#mobileNavBackdrop, #mobileMenuBackdrop');
+      if (backdrop) {
         e.preventDefault();
-        const refCode = 'SOG-' + Math.floor(100000 + Math.random() * 900000);
-        window.showToast?.(`✅ نوبت شما با کد پیگیری ${Security.toPersianDigits(refCode)} با موفقیت ثبت شد! پیامک تایید ارسال شد.`, 'success');
-      });
+        e.stopPropagation();
+        closeMobileNav();
+        return;
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileNav();
+    });
+
+    document.addEventListener('click', (e) => {
+      const navLink = e.target.closest('#mobileNavDrawer a, #mobile-nav-drawer a');
+      if (navLink) closeMobileNav();
+    });
+  }
+}
+
+export function setupBottomNav() {
+  const bottomNav = document.getElementById('mobileBottomNav');
+  if (!bottomNav) return;
+
+  const currentPath = (window.location.pathname || '').toLowerCase();
+  const currentFile = currentPath.substring(currentPath.lastIndexOf('/') + 1) || 'index.html';
+
+  const navLinks = bottomNav.querySelectorAll('a[data-nav-item]');
+  navLinks.forEach((link) => {
+    const itemType = link.dataset.navItem;
+    let isActive = false;
+
+    if (itemType === 'home' && (currentFile === '' || currentFile === 'index.html')) {
+      isActive = true;
+    } else if (itemType === 'shop' && (currentFile.includes('shop') || currentFile.includes('product') || currentFile === 'cart.html')) {
+      isActive = true;
+    } else if (itemType === 'booking' && currentFile.includes('booking') && !currentFile.includes('workshop')) {
+      isActive = true;
+    } else if (itemType === 'academy' && (currentFile.includes('course') || currentFile.includes('academy') || currentFile.includes('workshop'))) {
+      isActive = true;
+    } else if (itemType === 'profile' && (currentFile.includes('user-dashboard') || currentFile.includes('vip-club') || currentFile.includes('auth') || currentFile.includes('review'))) {
+      isActive = true;
+    }
+
+    if (itemType !== 'booking') {
+      if (isActive) {
+        link.className = 'flex-1 flex flex-col items-center justify-center text-[#d23284] font-extrabold scale-105 transition-all no-underline py-1';
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.className = 'flex-1 flex flex-col items-center justify-center text-slate-500 hover:text-[#d23284] font-medium transition-all no-underline py-1';
+        link.removeAttribute('aria-current');
+      }
+    } else {
+      const bubble = link.querySelector('div');
+      const label = link.querySelector('span:last-child');
+      if (isActive) {
+        if (bubble) bubble.classList.add('ring-4', 'ring-[#d23284]/40');
+        if (label) label.className = 'text-[10px] font-extrabold text-[#d23284] leading-none text-center';
+      } else {
+        if (bubble) bubble.classList.remove('ring-4', 'ring-[#d23284]/40');
+        if (label) label.className = 'text-[10px] font-bold text-slate-600 group-hover:text-[#d23284] leading-none text-center';
+      }
     }
   });
-}
 
-function setupHairQuiz() {
-  const options = document.querySelectorAll('button, .cursor-pointer');
-  options.forEach(opt => {
-    opt.addEventListener('click', () => {
-      const parent = opt.parentElement;
-      if (parent) {
-        parent.querySelectorAll('.cursor-pointer, button').forEach(sibling => {
-          sibling.classList.remove('ring-2', 'ring-primary', 'bg-primary-container/20');
-        });
-      }
-      opt.classList.add('ring-2', 'ring-primary', 'bg-primary-container/20');
-      window.showToast?.('گزینه شما ثبت شد. در حال پردازش آنالیز تار مو...', 'info');
-    });
-  });
-}
-
-function setupPosCashier() {
-  const printBtns = document.querySelectorAll('button');
-  printBtns.forEach(btn => {
-    if (btn.textContent.includes('چاپ فاکتور') || btn.innerHTML.includes('print')) {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        window.print();
-      });
-    }
-  });
-}
-
-function setupAdminReception() {
-  // Live Clock update
-  const clockContainer = document.querySelector('[data-live-clock]');
-  if (clockContainer) {
-    const updateTime = () => {
-      const now = new Date();
-      clockContainer.textContent = now.toLocaleTimeString('fa-IR');
-    };
-    updateTime();
-    setInterval(updateTime, 1000);
+  if (typeof window !== 'undefined') {
+    window.setupBottomNav = setupBottomNav;
   }
-
-  // Queue tab filtering
-  const queueTabs = document.querySelectorAll('button[data-queue-status]');
-  queueTabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      queueTabs.forEach(t => t.classList.remove('bg-primary', 'text-white'));
-      tab.classList.add('bg-primary', 'text-white');
-      window.showToast?.('فیلتر صف مراجعین اعمال شد', 'info');
-    });
-  });
 }
 
-function setupMobileDrawer() {
-  const header = document.querySelector('header');
-  if (!header || header.querySelector('#mobile-menu-btn')) return;
-
-  const mobileBtn = document.createElement('button');
-  mobileBtn.id = 'mobile-menu-btn';
-  mobileBtn.setAttribute('aria-label', 'Open navigation menu');
-  mobileBtn.className = 'xl:hidden w-10 h-10 rounded-full flex items-center justify-center text-[#574048] hover:bg-[#ffe8ee] transition-colors ml-1';
-  mobileBtn.innerHTML = '<span class="material-symbols-outlined text-[24px]">menu</span>';
-
-  const logoCol = header.querySelector('.flex.items-center.gap-3.shrink-0');
-  if (logoCol && logoCol.parentElement) {
-    logoCol.parentElement.insertBefore(mobileBtn, logoCol);
-  }
-
-  const drawer = document.createElement('div');
-  drawer.id = 'mobile-nav-drawer';
-  drawer.className = 'xl:hidden fixed inset-x-0 top-[84px] bg-white/95 backdrop-blur-2xl border-b border-[#d23284]/20 shadow-2xl p-6 hidden flex-col gap-2.5 transition-all z-40 text-right font-bold';
-  drawer.innerHTML = `
-    <a href="index.html" class="px-4 py-2.5 rounded-2xl text-[#28161d] hover:bg-[#ffe8ee] transition-colors flex items-center justify-between">
-      <span>🌸 صفحه اصلی</span>
-      <span class="text-xs text-[#d23284]">←</span>
-    </a>
-    <a href="services.html" class="px-4 py-2.5 rounded-2xl text-[#28161d] hover:bg-[#ffe8ee] transition-colors flex items-center justify-between">
-      <span>✨ خدمات و منوی سالن</span>
-      <span class="text-xs text-[#d23284]">←</span>
-    </a>
-    <a href="booking.html" class="px-4 py-2.5 rounded-2xl text-[#b10e6b] bg-[#ffe8ee]/60 hover:bg-[#ffe8ee] transition-colors flex items-center justify-between">
-      <span>📅 رزرو آنلاین نوبت</span>
-      <span class="text-xs text-[#d23284]">←</span>
-    </a>
-    <a href="shop.html" class="px-4 py-2.5 rounded-2xl text-[#28161d] hover:bg-[#ffe8ee] transition-colors flex items-center justify-between">
-      <span>🛍️ فروشگاه تخصصی مو</span>
-      <span class="text-xs text-[#d23284]">←</span>
-    </a>
-    <a href="hair-quiz.html" class="px-4 py-2.5 rounded-2xl text-[#28161d] hover:bg-[#ffe8ee] transition-colors flex items-center justify-between">
-      <span>🔬 تست هوشمند مو</span>
-      <span class="text-xs text-[#d23284]">←</span>
-    </a>
-    <a href="therapy-compare.html" class="px-4 py-2.5 rounded-2xl text-[#28161d] hover:bg-[#ffe8ee] transition-colors flex items-center justify-between">
-      <span>⚖️ مقایسه تراپی‌ها</span>
-      <span class="text-xs text-[#d23284]">←</span>
-    </a>
-    <a href="academy-player.html" class="px-4 py-2.5 rounded-2xl text-[#28161d] hover:bg-[#ffe8ee] transition-colors flex items-center justify-between">
-      <span>🎓 آکادمی و دوره‌ها</span>
-      <span class="text-xs text-[#d23284]">←</span>
-    </a>
-    <a href="vip-club.html" class="px-4 py-2.5 rounded-2xl text-[#28161d] hover:bg-[#ffe8ee] transition-colors flex items-center justify-between">
-      <span>👑 باشگاه مشتریان VIP</span>
-      <span class="text-xs text-[#d23284]">←</span>
-    </a>
-    <div class="my-2 border-t border-[#debec8]/50"></div>
-    <a href="admin-reception.html" class="px-4 py-2.5 rounded-2xl text-[#795649] bg-[#ffd0bf]/40 hover:bg-[#ffd0bf]/70 transition-colors flex items-center justify-between">
-      <span>💼 ورود به پنل مدیریت سالن</span>
-      <span class="text-xs text-[#795649]">←</span>
-    </a>
-  `;
-  header.appendChild(drawer);
-
-  mobileBtn.addEventListener('click', () => {
-    const isHidden = drawer.classList.contains('hidden');
-    drawer.classList.toggle('hidden', !isHidden);
-    drawer.classList.toggle('flex', isHidden);
-    const icon = mobileBtn.querySelector('.material-symbols-outlined');
-    if (icon) icon.textContent = isHidden ? 'close' : 'menu';
-  });
-}
+export { SiteConfigStore, DEFAULT_SITE_CONFIG, hydrateSiteContent, AdminCore, SogandDB, computeArtistNetCommission, computeCommissionSummary, SogandAPI };

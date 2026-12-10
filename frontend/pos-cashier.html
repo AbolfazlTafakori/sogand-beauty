@@ -1,693 +1,750 @@
 <!DOCTYPE html>
-
-<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Vazirmatn:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Vazirmatn','Be Vietnam Pro',sans-serif;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        "colors": {
-          "on-primary-fixed-variant": "#8c0053",
-          "on-tertiary": "#ffffff",
-          "on-surface": "#28161d",
-          "inverse-on-surface": "#ffecf1",
-          "surface-container-highest": "#fadae4",
-          "outline-variant": "#debec8",
-          "error-container": "#ffdad6",
-          "on-primary-fixed": "#3e0022",
-          "tertiary-fixed": "#bdece2",
-          "surface-container": "#ffe8ee",
-          "on-tertiary-container": "#f4fffb",
-          "primary-container": "#d23284",
-          "tertiary-fixed-dim": "#a2d0c6",
-          "outline": "#8b7079",
-          "tertiary-container": "#517d75",
-          "on-tertiary-fixed-variant": "#224e47",
-          "surface-container-high": "#ffe0ea",
-          "on-error": "#ffffff",
-          "on-surface-variant": "#574048",
-          "primary-fixed": "#ffd9e4",
-          "on-tertiary-fixed": "#00201c",
-          "surface-container-lowest": "#ffffff",
-          "on-error-container": "#93000a",
-          "error": "#ba1a1a",
-          "on-secondary-fixed-variant": "#5f3f33",
-          "tertiary": "#38645c",
-          "surface-tint": "#b4136d",
-          "secondary": "#795649",
-          "secondary-container": "#ffd0bf",
-          "on-background": "#28161d",
-          "surface-bright": "#fff8f8",
-          "on-secondary": "#ffffff",
-          "inverse-surface": "#3f2b32",
-          "background": "#fff8f8",
-          "on-secondary-container": "#7a574a",
-          "surface": "#fff8f8",
-          "surface-dim": "#f1d2dc",
-          "inverse-primary": "#ffb0cd",
-          "on-primary": "#ffffff",
-          "surface-container-low": "#fff0f3",
-          "secondary-fixed-dim": "#eabdac",
-          "primary-fixed-dim": "#ffb0cd",
-          "surface-variant": "#fadae4",
-          "secondary-fixed": "#ffdbce",
-          "primary": "#b10e6b",
-          "on-primary-container": "#fffbff",
-          "on-secondary-fixed": "#2d150b"
-        },
-        "borderRadius": {
-          "DEFAULT": "1rem",
-          "lg": "2rem",
-          "xl": "3rem",
-          "full": "9999px"
-        },
-        "spacing": {
-          "gutter-mobile": "1rem",
-          "space-md": "1.25rem",
-          "margin": "3rem",
-          "space-sm": "0.75rem",
-          "space-xl": "3rem",
-          "space-lg": "2rem",
-          "space-xs": "0.375rem",
-          "margin-mobile": "1.25rem",
-          "gutter": "1.5rem"
-        },
-        "fontFamily": {
-          "headline-xl": [
-            "Plus Jakarta Sans"
-          ],
-          "label-lg": [
-            "Be Vietnam Pro"
-          ],
-          "body-lg": [
-            "Be Vietnam Pro"
-          ],
-          "display-lg": [
-            "Plus Jakarta Sans"
-          ],
-          "headline-xl-mobile": [
-            "Plus Jakarta Sans"
-          ],
-          "display-lg-mobile": [
-            "Plus Jakarta Sans"
-          ],
-          "label-md": [
-            "Be Vietnam Pro"
-          ],
-          "body-sm": [
-            "Be Vietnam Pro"
-          ],
-          "headline-md": [
-            "Plus Jakarta Sans"
-          ],
-          "headline-sm": [
-            "Plus Jakarta Sans"
-          ],
-          "headline-lg": [
-            "Plus Jakarta Sans"
-          ],
-          "body-md": [
-            "Be Vietnam Pro"
-          ],
-          "label-sm": [
-            "Be Vietnam Pro"
-          ]
-        },
-        "fontSize": {
-          "headline-xl": [
-            "36px",
-            {
-              "lineHeight": "1.7",
-              "fontWeight": "600"
-            }
-          ],
-          "label-lg": [
-            "14px",
-            {
-              "lineHeight": "1.7",
-              "fontWeight": "600"
-            }
-          ],
-          "body-lg": [
-            "18px",
-            {
-              "lineHeight": "1.7",
-              "fontWeight": "400"
-            }
-          ],
-          "display-lg": [
-            "48px",
-            {
-              "lineHeight": "1.7",
-              "fontWeight": "700"
-            }
-          ],
-          "headline-xl-mobile": [
-            "26px",
-            {
-              "lineHeight": "1.7",
-              "fontWeight": "600"
-            }
-          ],
-          "display-lg-mobile": [
-            "32px",
-            {
-              "lineHeight": "1.7",
-              "fontWeight": "700"
-            }
-          ],
-          "label-md": [
-            "12px",
-            {
-              "lineHeight": "1.7",
-              "fontWeight": "500"
-            }
-          ],
-          "body-sm": [
-            "13px",
-            {
-              "lineHeight": "1.7",
-              "fontWeight": "400"
-            }
-          ],
-          "headline-md": [
-            "22px",
-            {
-              "lineHeight": "1.7",
-              "fontWeight": "600"
-            }
-          ],
-          "headline-sm": [
-            "18px",
-            {
-              "lineHeight": "1.7",
-              "fontWeight": "600"
-            }
-          ],
-          "headline-lg": [
-            "28px",
-            {
-              "lineHeight": "1.7",
-              "fontWeight": "600"
-            }
-          ],
-          "body-md": [
-            "15px",
-            {
-              "lineHeight": "1.7",
-              "fontWeight": "400"
-            }
-          ],
-          "label-sm": [
-            "11px",
-            {
-              "lineHeight": "1.7",
-              "fontWeight": "500"
-            }
-          ]
-        }
-      },
-    },
-  }</script>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صندوق، تسویه حضوری و صدور فاکتور | سالن و آکادمی تخصصی زیبایی سوگند</title>
+  
   <!-- Enterprise Security & Meta Tags -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="index, follow" />
+  <meta name="description" content="سیستم فروشگاهی POS، صدور صورتحساب چاپی و روش‌های پرداخت" />
+
+  <!-- Typography: Official Google Font Vazirmatn & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Tailwind CSS Engine & Global Theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#b10e6b",
+            "primary-container": "#d23284",
+            "primary-fixed": "#ffd9e4",
+            "primary-fixed-dim": "#ffb0cd",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#fffbff",
+            secondary: "#795649",
+            "secondary-container": "#ffd0bf",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#7a574a",
+            tertiary: "#38645c",
+            "tertiary-container": "#517d75",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#f4fffb",
+            surface: "#fff8f8",
+            "surface-container": "#ffe8ee",
+            "surface-container-low": "#fff0f3",
+            "surface-container-high": "#ffe0ea",
+            "surface-container-highest": "#fadae4",
+            "on-surface": "#28161d",
+            "on-surface-variant": "#574048",
+            background: "#fff8f8",
+            outline: "#8b7079",
+            "outline-variant": "#debec8"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
   <link rel="stylesheet" href="src/css/theme.css" />
   <script type="module" src="src/js/main.js"></script>
   <script type="module" src="src/js/navigator.js"></script>
-</head><body class="bg-surface text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed"><aside class="fixed right-0 top-0 h-full w-72 bg-surface-container-lowest/80 backdrop-blur-xl z-50 flex flex-col justify-between shadow-[0_4px_24px_rgba(236,72,153,0.06)] py-space-md"><div class="flex flex-col"><div class="px-space-md mb-space-lg flex items-center justify-between"><div class="flex items-center gap-space-xs"><div class="w-10 h-10 rounded-full bg-gradient-to-tr from-primary to-primary-container flex items-center justify-center shadow-[0_8px_20px_rgba(210,50,132,0.3)]"><span class="material-symbols-outlined text-on-primary text-[22px]">spa</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary font-bold tracking-tight">گلَس دریم</span><span class="font-label-sm text-label-sm text-outline tracking-wider">GLOSS DREAM ACADEMY</span></div></div><div class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></div></div><nav class="flex flex-col gap-1.5 px-space-sm" data-active-classes="bg-primary-container text-on-primary-container font-headline-sm shadow-[0_8px_24px_rgba(210,50,132,0.22)]"><a class="flex items-center justify-between px-space-md py-space-xs rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-300 font-label-lg text-label-lg" data-path="desk-dashboard" href="admin-reception.html"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">grid_view</span><span>میز کار و داشبورد</span></div><span class="material-symbols-outlined text-[16px] opacity-40">chevron_left</span></a><a class="flex items-center justify-between px-space-md py-space-xs rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-300 font-label-lg text-label-lg" data-path="appointments-clients" href="staff-shifts.html"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">calendar_today</span><span>نوبت‌ها و مراجعین</span></div><span class="material-symbols-outlined text-[16px] opacity-40">chevron_left</span></a><a aria-current="page" class="flex items-center justify-between px-space-md py-space-xs rounded-full transition-all duration-300 bg-primary-container text-on-primary-container font-headline-sm shadow-[0_8px_24px_rgba(210,50,132,0.22)]" data-path="pos-staff-settlement" href="pos-cashier.html"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">point_of_sale</span><span>صندوق و تسویه پرسنل</span></div><span class="material-symbols-outlined text-[16px] opacity-40">chevron_left</span></a><a class="flex items-center justify-between px-space-md py-space-xs rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-300 font-label-lg text-label-lg" data-path="crm-client-management" href="client-crm.html"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">loyalty</span><span>مدیریت مشتریان CRM</span></div><span class="material-symbols-outlined text-[16px] opacity-40">chevron_left</span></a><a class="flex items-center justify-between px-space-md py-space-xs rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-300 font-label-lg text-label-lg" data-path="service-menu-pricing" href="services.html"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">style</span><span>منوی خدمات و قیمت‌ها</span></div><span class="material-symbols-outlined text-[16px] opacity-40">chevron_left</span></a><a class="flex items-center justify-between px-space-md py-space-xs rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-300 font-label-lg text-label-lg" data-path="courses-academy-lms" href="academy-player.html"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">school</span><span>دوره‌ها و LMS</span></div><span class="material-symbols-outlined text-[16px] opacity-40">chevron_left</span></a><a class="flex items-center justify-between px-space-md py-space-xs rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all duration-300 font-label-lg text-label-lg" data-path="salon-settings" href="#"><div class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-[20px]">tune</span><span>تنظیمات</span></div><span class="material-symbols-outlined text-[16px] opacity-40">chevron_left</span></a></nav></div><div class="px-space-md"><div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col gap-space-xs shadow-[0_2px_12px_rgba(236,72,153,0.04)]"><div class="flex items-center justify-between"><span class="font-label-sm text-label-sm text-outline">صندوق نقدی فعال</span><span class="font-label-sm text-label-sm text-primary font-bold">تراز باز</span></div><div class="w-full bg-surface-container-highest rounded-full h-1.5 overflow-hidden"><div class="bg-primary h-full rounded-full w-3/4"></div></div><div class="flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm"><span>شیفت عصر</span><span class="font-semibold text-on-surface">۸ پرسنل حاضر</span></div></div></div></aside><div class="pr-72"><header class="fixed top-0 right-72 left-0 h-20 bg-surface/75 backdrop-blur-xl shadow-[0_4px_20px_-2px_rgba(236,72,153,0.06)] z-40 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-md flex-1 max-w-lg"><div class="relative w-full"><span class="material-symbols-outlined absolute right-space-sm top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span><input class="w-full h-11 pr-11 pl-space-md bg-surface-container-lowest/90 rounded-full font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container transition-all shadow-[0_2px_10px_rgba(236,72,153,0.04)]" placeholder="جستجوی پرونده مراجعین، فاکتور، یا خدمات..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="hidden sm:flex items-center gap-space-xs px-space-sm py-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span>سالن فعال • پذیرش باز</span></div><div class="hidden md:flex items-center gap-space-xs px-space-sm py-1.5 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md"><span class="material-symbols-outlined text-[18px] text-primary">calendar_month</span><span>چهارشنبه، ۱۸ اردیبهشت ۱۴۰۳</span></div><div class="w-px h-6 bg-surface-container-high hidden md:block"></div><button class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors relative shadow-[0_2px_8px_rgba(236,72,153,0.06)]"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full"></span></button><div class="flex items-center gap-space-xs pl-space-xs"><div class="flex flex-col text-left"><span class="font-label-lg text-label-lg text-on-surface font-semibold">مونا شمس</span><span class="font-label-sm text-label-sm text-outline">مدیر ارشد آکادمی</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="relative pt-20 bg-surface min-h-screen"><div class="flex flex-col w-full">
-<div class="p-space-lg flex flex-col gap-space-lg max-w-[1520px] mx-auto w-full">
-<!-- Top Summary Ribbon: Cashier Station & Active Shift -->
-<div class="w-full bg-surface-container-lowest/90 backdrop-blur-md rounded-2xl p-space-md shadow-[0_4px_20px_-2px_rgba(236,72,153,0.06)] flex flex-wrap items-center justify-between gap-space-md">
-<div class="flex items-center gap-space-md flex-wrap">
-<div class="flex items-center gap-space-xs">
-<div class="w-3 h-3 rounded-full bg-tertiary animate-ping"></div>
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">صندوق پذیرش شعبه مرکزی</span>
-<span class="px-space-xs py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">پایانه فعال و برخط</span>
-</div>
-<div class="h-5 w-px bg-surface-container-highest hidden sm:block"></div>
-<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md">
-<span class="material-symbols-outlined text-[18px] text-primary">schedule</span>
-<span>شیفت عصر (۱۴:۰۰ الی ۲۲:۰۰)</span>
-<span class="text-outline">•</span>
-<span>مسئول صندوق: نسترن بهروزی</span>
-</div>
-</div>
-<div class="flex items-center gap-space-sm">
-<button class="px-space-md py-space-xs rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-md text-label-md flex items-center gap-space-xs transition-colors">
-<span class="material-symbols-outlined text-[18px]">history</span>
-<span>تاریخچه تراکنش‌های شیفت</span>
-</button>
-<button class="px-space-md py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed hover:bg-surface-container-highest font-label-md text-label-md flex items-center gap-space-xs transition-colors">
-<span class="material-symbols-outlined text-[18px]">sync_alt</span>
-<span>تعویض کاربر / بستن تراز</span>
-</button>
-</div>
-</div>
-<!-- Main 2-Column POS Workspace -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-<!-- RIGHT COLUMN (7 cols): Client Profile, Services Adjustment, Upsells & Itemized Receipt -->
-<div class="lg:col-span-7 flex flex-col gap-space-lg">
-<!-- Client Lookup & Active VIP Badge Card -->
-<div class="bg-surface-container-lowest/95 backdrop-blur-xl rounded-[28px] p-space-lg shadow-[0_4px_24px_-2px_rgba(236,72,153,0.08)] flex flex-col gap-space-md">
-<div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-sm">
-<div class="relative flex-1">
-<span class="material-symbols-outlined absolute right-space-sm top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
-<input class="w-full h-11 pr-11 pl- space-md bg-surface-container-low rounded-full font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container" type="text" value="۰۹۱۲۳۴۵۶۷۸۹ - سارا احمدی"/>
-</div>
-<div class="flex items-center gap-space-xs">
-<button class="h-11 px-space-md bg-surface-container-low hover:bg-surface-container-high rounded-full flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md transition-colors">
-<span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
-<span>اسکن نوبت / QR</span>
-</button>
-<button class="h-11 w-11 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center hover:bg-surface-container-highest transition-colors">
-<span class="material-symbols-outlined text-[20px]">person_add</span>
-</button>
-</div>
-</div>
-<!-- Active Selected Client Profile Banner -->
-<div class="bg-gradient-to-r from-surface-container-low via-surface-container-lowest to-surface-container-low p-space-md rounded-2xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
-<div class="flex items-center gap-space-md">
-<div class="relative">
-<img class="w-16 h-16 rounded-full object-cover shadow-[0_4px_14px_rgba(210,50,132,0.18)]" data-alt="Portrait of an elegant young Iranian woman with glowing dewy skin, gentle soft smile, aesthetic pastel pink studio lighting, hyper realistic beauty salon atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7p3qL_Q7GyN7FotDJReGl90E0tYzgxQb1H9VkG-STA_oRwj9HXNQhqmIIN5O4QfzWND0HLbs0dMi9d7crpqAJSs95rwJ3bAcaXGlhQDXyv1d2xZ3FCwuwkCCJXzXrPjG5uhAPWXX-Mw1kqlOku9cmjUXhkeR2bJkSc6B3SwisBzP33YOk3GSiUkPRS24ZKg8b0DYs74xRdRHb2zRfX6lG1jRPoQkXUboDDEF1RGckfdIqXy13fzg1Ug"/>
-<div class="absolute -bottom-1 -left-1 w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-[13px] shadow">
-<span class="material-symbols-outlined text-[14px]">verified</span>
-</div>
-</div>
-<div class="flex flex-col">
-<div class="flex items-center gap-space-xs">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">سارا احمدی</span>
-<span class="px-space-xs py-0.5 rounded-full bg-surface-container-highest text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">diamond</span>
-<span>عضو سطح الماس صورتی VIP</span>
-</span>
-</div>
-<div class="flex flex-wrap items-center gap-x-space-sm gap-y-1 mt-1 text-on-surface-variant font-body-sm text-body-sm">
-<span class="tracking-wide">۰۹۱۲ ۳۴۵ ۶۷۸۹</span>
-<span class="text-outline">•</span>
-<span>کد رزرو: <strong class="text-on-surface">#GLD-8821</strong></span>
-<span class="text-outline">•</span>
-<span>نوبت امروز ساعت ۱۴:۰۰</span>
-</div>
-</div>
-</div>
-<div class="flex sm:flex-col items-end justify-between w-full sm:w-auto gap-1 text-left">
-<div class="text-left font-label-md text-label-md text-outline">لاین تخصصی</div>
-<div class="px-space-sm py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md">
-                کراتین، بوتاکس و احیا
+</head>
+<body class="app-shell antialiased min-h-screen bg-[#fdf8fa] text-on-surface p-4 sm:p-6 lg:p-8 overflow-x-hidden">
+  <!-- Ambient Lighting Accents -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 right-1/4 h-96 w-96 rounded-full bg-pink-100/50 blur-3xl"></div>
+    <div class="absolute top-1/3 -left-20 h-96 w-96 rounded-full bg-rose-100/30 blur-3xl"></div>
+  </div>
+
+  <!-- UNIFIED SIDEBAR-ONLY ADMIN LAYOUT SHELL (Max-1440px) -->
+  <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row gap-6 items-start w-full relative z-10">
+    
+    <!-- Right Admin Navigation Sidebar (Sole Admin Shell Navigation) -->
+    <aside class="w-full lg:w-64 shrink-0 lg:sticky lg:top-6 bg-white p-5 rounded-2xl border border-[#debec8]/60 shadow-sm flex flex-col justify-between gap-6 text-right">
+      <div class="space-y-4">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-3 px-1 pb-3 border-b border-slate-100">
+          <div class="w-10 h-10 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center text-[#d23284] shrink-0 font-black text-sm">
+            SD
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">سالن و آکادمی سوگند</h2>
+            <p class="text-[11px] text-slate-500">پنل مدیریت یکپارچه سالن</p>
+          </div>
+        </div>
+
+        <!-- Primary CTA: ثبت سریع نوبت تلفنی -->
+        <a href="admin-quick-booking.html" class="btn btn-primary h-10 w-full rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">add_call</span>
+          <span>📞 ثبت سریع نوبت تلفنی</span>
+        </a>
+
+        <!-- Navigation Menu Links (Single line, whitespace-nowrap) -->
+                        <nav class="flex flex-col gap-1 text-xs">
+          <a href="admin-reception.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">grid_view</span>
+            <span>داشبورد پذیرش</span>
+          </a>
+          <a href="admin-quick-booking.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">phone_in_talk</span>
+            <span>ثبت سریع نوبت تلفنی</span>
+          </a>
+          <a href="admin-calendar.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+            <span>تقویم و نوبت‌دهی</span>
+          </a>
+          <a href="admin-services.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">design_services</span>
+            <span>تعرفه خدمات و تخفیف‌ها</span>
+          </a>
+          <a href="admin-orders.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+            <span>سفارشات فروشگاه هوم‌کر</span>
+          </a>
+          <a href="admin-cms.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">post_add</span>
+            <span>مدیریت محتوا و مقالات (CMS)</span>
+          </a>
+          <a href="pos-cashier.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap bg-[#d23284]/10 text-[#d23284] font-bold">
+            <span class="material-symbols-outlined text-[18px]">payments</span>
+            <span>صندوق و پوز فروش</span>
+          </a>
+          <a href="client-crm.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">perm_contact_calendar</span>
+            <span>پرونده کلاینت‌ها (CRM)</span>
+          </a>
+          <a href="staff-shifts.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">schedule</span>
+            <span>شیفت و حضور پرسنل</span>
+          </a>
+          <a href="staff-portal.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">badge</span>
+            <span>پورتال آرتیست</span>
+          </a>
+          <a href="staff-commission.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">price_change</span>
+            <span>پورسانت و مالی</span>
+          </a>
+          <a href="inventory.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+            <span>انبار و ملزومات</span>
+          </a>
+          <a href="inventory-advanced.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">science</span>
+            <span>فرمولاسیون و میلی‌گرم</span>
+          </a>
+          <a href="admin-roles.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+            <span>مدیران و دسترسی‌ها (RBAC)</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom of Sidebar: Logged-in Staff Profile + Compact Action Buttons -->
+      <div class="pt-4 border-t border-slate-100 space-y-3">
+        <!-- Staff Identity Box -->
+        <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="w-8 h-8 rounded-full bg-pink-100 text-[#d23284] flex items-center justify-center font-bold text-xs shrink-0">
+            س
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-slate-800 text-xs truncate">سارا افشار</div>
+            <div class="text-[10px] text-slate-400 truncate">مدیر داخلی سالن</div>
+          </div>
+        </div>
+
+        <!-- Compact Bottom Buttons: Public Site & Logout -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <a href="index.html" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors whitespace-nowrap text-[11px]" title="مشاهده سایت عمومی">
+            <span class="material-symbols-outlined text-[15px]">public</span>
+            <span>سایت عمومی</span>
+          </a>
+          <a href="admin-login.html" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium transition-colors whitespace-nowrap text-[11px]" title="خروج به پرتال ورود">
+            <span class="material-symbols-outlined text-[15px]">logout</span>
+            <span>خروج امن</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Left Main Workspace (Massive Breathing Room) -->
+    <main class="flex-1 min-w-0 w-full space-y-6 text-right">
+
+        <!-- 1. Top Bar -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-800">
+              صندوق پوز فروش و صدور فاکتور 💳
+            </h1>
+            <p class="text-xs text-slate-500">
+              ثبت دریافتی خدمات سالن، دوره‌های آکادمی و محصولات هوم‌کر همراه با چاپ آنی فاکتور مالیاتی.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-pink-50 text-[#d23284] text-xs font-semibold border border-pink-100 whitespace-nowrap">
+              صندوق فعال: شماره ۱ (شعبه الهیه)
+            </span>
+          </div>
+        </div>
+
+        <!-- 2. 12-Column Interactive POS Terminal -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start print:hidden">
+          <!-- Right (7 Cols in RTL): Search + Category Filter + Product/Service Selector -->
+          <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+              <h2 class="text-sm font-bold text-slate-800 whitespace-nowrap">انتخاب خدمات و محصولات (POS Catalog):</h2>
+              <div class="relative w-full sm:w-64">
+                <input id="posSearchInput" class="placeholder:text-slate-400 input-field w-full h-9 pr-3 pl-8 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:border-[#d23284] focus:outline-none" placeholder="جستجو با بارکد (SKU) یا نام..." type="text"/>
+                <span class="material-symbols-outlined absolute left-2 top-2 text-slate-400 text-[18px]">search</span>
               </div>
-<div class="text-left font-label-sm text-label-sm text-on-surface-variant">مستر مجری: <strong>مهسا تهرانی</strong></div>
-</div>
-</div>
-</div>
-<!-- Booked Service Details & Hair Length/Volume Adjuster -->
-<div class="bg-surface-container-lowest/95 backdrop-blur-xl rounded-[28px] p-space-lg shadow-[0_4px_24px_-2px_rgba(236,72,153,0.08)] flex flex-col gap-space-md">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-primary text-[24px]">content_cut</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">خدمت اصلی رزرو شده در نوبت آنلاین</h3>
-</div>
-<span class="px-space-sm py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-medium">وضعیت: اجرای کامل در سالن ✓</span>
-</div>
-<div class="p-space-md rounded-2xl bg-surface-container-low flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md">
-<div class="flex items-center gap-space-md">
-<img class="w-20 h-20 rounded-xl object-cover shadow-[0_4px_12px_rgba(236,72,153,0.1)]" data-alt="Luxurious glossy silky smooth long brunette hair after keratin nanorebonding treatment in high-end Parisian beauty salon, soft rim lighting, hyper detailed texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjVLVpAARQB3uiBZVZ10PcWh4oIoyboZSAzjkYrYEzFWWwDbmlB8EFFynNvNsPkT18B3mcGKtw1R5O-XLUF9dX4cdIU0A0xyjzRCM8lU5-n-rg7WuZ0cAjf8iWFll-sjZ2eWCCk7qWmW7kWTPIzUhnythGsomMsgv2NwoH6lZ2q-_NapZpmC9bWqjvqKI_d4eidJaUltBFrcEBdQZB2ngnFDwWgPvqYHt4NJSBLz5lSA6euhIxit7VBQ"/>
-<div class="flex flex-col gap-1">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">کراتین ابریشمی نانوریباندینگ و آبرسانی عمقی</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">فرمول انحصاری برزیلی ضد وز با ماندگاری ۱۲ ماهه و احیای ۱۰۰٪</span>
-<span class="font-label-sm text-label-sm text-outline">مستر مهسا تهرانی • مدت اجرا: ۱۸۰ دقیقه</span>
-</div>
-</div>
-<div class="flex flex-col items-start sm:items-end">
-<span class="font-label-sm text-label-sm text-outline">مبلغ پایه رزرو:</span>
-<span class="font-headline-sm text-headline-sm text-primary font-bold">۴,۵۰۰,۰۰۰ <span class="text-[13px] font-normal text-on-surface-variant">تومان</span></span>
-</div>
-</div>
-<!-- In-Salon Actual Assessment (Hair Length & Volume Adjustments) -->
-<div class="p-space-md rounded-2xl bg-surface-container/40 flex flex-col gap-space-md">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-space-xs text-on-surface font-label-lg text-label-lg font-semibold">
-<span class="material-symbols-outlined text-primary text-[20px]">straighten</span>
-<span>تطبیق و اصلاح مشخصات مو در سالن (Hair Spec Adjustments)</span>
-</div>
-<span class="text-tertiary font-label-sm text-label-sm flex items-center gap-1 font-medium">
-<span class="material-symbols-outlined text-[16px]">check_circle</span>
-<span>قد مو تطابق دارد، حجم پرحجم ثبت شد</span>
-</span>
-</div>
-<!-- Length Pills -->
-<div class="flex flex-col gap-1.5">
-<span class="font-label-sm text-label-sm text-outline">اندازه واقعی قد مو:</span>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-<button class="py-2 px-space-sm rounded-full text-center font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
-                  کوتاه (تا سرشانه)
-                </button>
-<button class="py-2 px-space-sm rounded-full text-center font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
-                  متوسط (تا خط بند)
-                </button>
-<button class="py-2 px-space-sm rounded-full text-center font-label-md text-label-md bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_16px_rgba(210,50,132,0.2)]" type="button">
-                  بلند (تا گودی کمر) ✓
-                </button>
-<button class="py-2 px-space-sm rounded-full text-center font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
-                  خیلی بلند (+۷۰۰ هزار)
-                </button>
-</div>
-</div>
-<!-- Volume Pills -->
-<div class="flex flex-col gap-1.5">
-<span class="font-label-sm text-label-sm text-outline">تراکم و حجم واقعی ساقه:</span>
-<div class="grid grid-cols-3 gap-2">
-<button class="py-2 px-space-sm rounded-full text-center font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
-                  کم‌حجم و نازک
-                </button>
-<button class="py-2 px-space-sm rounded-full text-center font-label-md text-label-md bg-surface-container-lowest text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
-                  تراکم متوسط (عادی)
-                </button>
-<button class="py-2 px-space-sm rounded-full text-center font-label-md text-label-md bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_16px_rgba(210,50,132,0.2)] flex items-center justify-center gap-1" type="button">
-<span>پرحجم (+۴۰۰,۰۰۰ تومان)</span>
-<span class="material-symbols-outlined text-[16px]">done</span>
-</button>
-</div>
-</div>
-</div>
-</div>
-<!-- Quick Upsell & Home-Care Product Grid -->
-<div class="bg-surface-container-lowest/95 backdrop-blur-xl rounded-[28px] p-space-lg shadow-[0_4px_24px_-2px_rgba(236,72,153,0.08)] flex flex-col gap-space-md">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-space-xs">
-<span class="material-symbols-outlined text-primary text-[22px]">auto_awesome</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">افزودن خدمات جانبی و هوم‌کر سالنی به فاکتور</h3>
-</div>
-<span class="font-label-sm text-label-sm text-outline">کلیک سریع جهت افزودن/کسر</span>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-<!-- Item 1: Selected -->
-<div class="p-space-sm rounded-2xl bg-surface-container-high text-on-surface flex flex-col justify-between gap-space-xs cursor-pointer shadow-[0_2px_10px_rgba(236,72,153,0.12)] hover:scale-[1.02] transition-transform">
-<div class="flex items-start justify-between">
-<span class="font-label-lg text-label-lg font-bold text-primary">موخوره‌گیری روسی</span>
-<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center text-[12px]">✓</span>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">بدون کوتاهی قد مو با دستگاه تیغه‌ای</span>
-<div class="flex items-center justify-between mt-1 pt-1 bg-surface-container-highest/50 rounded-lg px-2 py-1">
-<span class="font-label-sm text-label-sm text-tertiary font-bold">افزوده شد</span>
-<span class="font-label-md text-label-md font-bold text-on-surface">۳۵۰,۰۰۰ <span class="text-[11px] font-normal">ت</span></span>
-</div>
-</div>
-<!-- Item 2: Unselected -->
-<div class="p-space-sm rounded-2xl bg-surface-container-low text-on-surface flex flex-col justify-between gap-space-xs cursor-pointer hover:bg-surface-container-high hover:scale-[1.02] transition-all">
-<div class="flex items-start justify-between">
-<span class="font-label-lg text-label-lg font-bold text-on-surface">هیدروژن‌تراپی نانو</span>
-<span class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center text-[16px]">+</span>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">دستگاه نانو گان نفوذ عمقی هیالورونیک</span>
-<div class="flex items-center justify-between mt-1 pt-1">
-<span class="font-label-sm text-label-sm text-outline">کلیک برای افزودن</span>
-<span class="font-label-md text-label-md font-bold text-on-surface">۴۰۰,۰۰۰ <span class="text-[11px] font-normal">ت</span></span>
-</div>
-</div>
-<!-- Item 3: Selected Product -->
-<div class="p-space-sm rounded-2xl bg-surface-container-high text-on-surface flex flex-col justify-between gap-space-xs cursor-pointer shadow-[0_2px_10px_rgba(236,72,153,0.12)] hover:scale-[1.02] transition-transform">
-<div class="flex items-start justify-between">
-<span class="font-label-lg text-label-lg font-bold text-primary">پک هوم‌کر اولاپلکس No.3</span>
-<span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-bold">۱ عدد ✓</span>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">شامپو و ماسک فری‌سولفات ۲۵۰ میل</span>
-<div class="flex items-center justify-between mt-1 pt-1 bg-surface-container-highest/50 rounded-lg px-2 py-1">
-<span class="font-label-sm text-label-sm text-tertiary font-bold">محصول فیزیکی</span>
-<span class="font-label-md text-label-md font-bold text-on-surface">۹۸۰,۰۰۰ <span class="text-[11px] font-normal">ت</span></span>
-</div>
-</div>
-<!-- Item 4: Unselected -->
-<div class="p-space-sm rounded-2xl bg-surface-container-low text-on-surface flex flex-col justify-between gap-space-xs cursor-pointer hover:bg-surface-container-high hover:scale-[1.02] transition-all">
-<div class="flex items-start justify-between">
-<span class="font-label-lg text-label-lg font-bold text-on-surface">طراحی و ژلیش اکسپرس</span>
-<span class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center text-[16px]">+</span>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">طراحی ۲ انگشت همزمان حین تایم مکث</span>
-<div class="flex items-center justify-between mt-1 pt-1">
-<span class="font-label-sm text-label-sm text-outline">کلیک برای افزودن</span>
-<span class="font-label-md text-label-md font-bold text-on-surface">۱۵۰,۰۰۰ <span class="text-[11px] font-normal">ت</span></span>
-</div>
-</div>
-<!-- Item 5: Unselected -->
-<div class="p-space-sm rounded-2xl bg-surface-container-low text-on-surface flex flex-col justify-between gap-space-xs cursor-pointer hover:bg-surface-container-high hover:scale-[1.02] transition-all">
-<div class="flex items-start justify-between">
-<span class="font-label-lg text-label-lg font-bold text-on-surface">اوزون‌تراپی و کلاژن کف سر</span>
-<span class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center text-[16px]">+</span>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">ضد ریزش، پاکسازی شوره و چربی</span>
-<div class="flex items-center justify-between mt-1 pt-1">
-<span class="font-label-sm text-label-sm text-outline">کلیک برای افزودن</span>
-<span class="font-label-md text-label-md font-bold text-on-surface">۲۵۰,۰۰۰ <span class="text-[11px] font-normal">ت</span></span>
-</div>
-</div>
-<!-- Item 6: Unselected -->
-<div class="p-space-sm rounded-2xl bg-surface-container-low text-on-surface flex flex-col justify-between gap-space-xs cursor-pointer hover:bg-surface-container-high hover:scale-[1.02] transition-all">
-<div class="flex items-start justify-between">
-<span class="font-label-lg text-label-lg font-bold text-on-surface">آمپول بوتاکس سرد</span>
-<span class="w-6 h-6 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center text-[16px]">+</span>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant">کوکتل تقویتی ضخامت‌بخش تار مو</span>
-<div class="flex items-center justify-between mt-1 pt-1">
-<span class="font-label-sm text-label-sm text-outline">کلیک برای افزودن</span>
-<span class="font-label-md text-label-md font-bold text-on-surface">۳۰۰,۰۰۰ <span class="text-[11px] font-normal">ت</span></span>
-</div>
-</div>
-</div>
-</div>
-<!-- Itemized Final Table of Service & Product Items -->
-<div class="bg-surface-container-lowest/95 backdrop-blur-xl rounded-[28px] p-space-lg shadow-[0_4px_24px_-2px_rgba(236,72,153,0.08)] flex flex-col gap-space-md">
-<div class="flex items-center justify-between">
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">اقلام ردیف فاکتور حاضر (۳ قلم خدمت و کالا)</h3>
-<span class="font-label-sm text-label-sm text-primary font-semibold">آماده نهایی‌سازی صورت‌حساب</span>
-</div>
-<div class="overflow-x-auto">
-<table class="w-full text-right font-body-sm text-body-sm">
-<thead>
-<tr class="bg-surface-container-low text-on-surface-variant font-label-md text-label-md rounded-xl">
-<th class="py-space-xs px-space-md rounded-r-xl">شرح آیتم فاکتور</th>
-<th class="py-space-xs px-space-sm text-center">نوع</th>
-<th class="py-space-xs px-space-sm text-center">تعداد / واحد</th>
-<th class="py-space-xs px-space-md">قیمت واحد</th>
-<th class="py-space-xs px-space-md">مبلغ کل ردیف</th>
-<th class="py-space-xs px-space-xs text-center rounded-l-xl">عملیات</th>
-</tr>
-</thead>
-<tbody class="text-on-surface font-label-md text-label-md">
-<!-- Row 1 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-space-sm px-space-md">
-<div class="flex flex-col">
-<span class="font-bold text-on-surface">کراتین ابریشمی نانوریباندینگ (بلند + حجم زیاد)</span>
-<span class="text-outline text-label-sm">پایه ۴,۵۰۰,۰۰۰ + مازاد تراکم ۴۰۰,۰۰۰ ت</span>
-</div>
-</td>
-<td class="py-space-sm px-space-sm text-center">
-<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm">خدمت حضوری</span>
-</td>
-<td class="py-space-sm px-space-sm text-center font-bold">۱ نوبت</td>
-<td class="py-space-sm px-space-md">۴,۹۰۰,۰۰۰ ت</td>
-<td class="py-space-sm px-space-md font-bold text-primary">۴,۹۰۰,۰۰۰ ت</td>
-<td class="py-space-sm px-space-xs text-center">
-<button class="w-7 h-7 rounded-full bg-surface-container-low hover:bg-surface-container text-outline hover:text-on-surface flex items-center justify-center mx-auto">
-<span class="material-symbols-outlined text-[16px]">edit</span>
-</button>
-</td>
-</tr>
-<!-- Row 2 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-space-sm px-space-md">
-<div class="flex flex-col">
-<span class="font-bold text-on-surface">موخوره‌گیری روسی تخصصی تار به تار</span>
-<span class="text-outline text-label-sm">تکمیل درمان پس از اتوکشی کراتین</span>
-</div>
-</td>
-<td class="py-space-sm px-space-sm text-center">
-<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm">خدمت تکمیلی</span>
-</td>
-<td class="py-space-sm px-space-sm text-center font-bold">۱ بار</td>
-<td class="py-space-sm px-space-md">۳۵۰,۰۰۰ ت</td>
-<td class="py-space-sm px-space-md font-bold text-primary">۳۵۰,۰۰۰ ت</td>
-<td class="py-space-sm px-space-xs text-center">
-<button class="w-7 h-7 rounded-full bg-surface-container-low hover:bg-error-container text-outline hover:text-error flex items-center justify-center mx-auto transition-colors">
-<span class="material-symbols-outlined text-[16px]">delete</span>
-</button>
-</td>
-</tr>
-<!-- Row 3 -->
-<tr class="hover:bg-surface-container-low/50 transition-colors">
-<td class="py-space-sm px-space-md">
-<div class="flex flex-col">
-<span class="font-bold text-on-surface">پک هوم‌کر خانگی اولاپلکس No.3 اصل</span>
-<span class="text-outline text-label-sm">بارکد: ۶۲۶۰۴۸۹۲۰۱۱۴۵ • همراه با بگ لوکس گلَس‌دریم</span>
-</div>
-</td>
-<td class="py-space-sm px-space-sm text-center">
-<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm">محصول هوم‌کر</span>
-</td>
-<td class="py-space-sm px-space-sm text-center font-bold">۱ بسته</td>
-<td class="py-space-sm px-space-md">۹۸۰,۰۰۰ ت</td>
-<td class="py-space-sm px-space-md font-bold text-primary">۹۸۰,۰۰۰ ت</td>
-<td class="py-space-sm px-space-xs text-center">
-<button class="w-7 h-7 rounded-full bg-surface-container-low hover:bg-error-container text-outline hover:text-error flex items-center justify-center mx-auto transition-colors">
-<span class="material-symbols-outlined text-[16px]">delete</span>
-</button>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-</div>
-<!-- LEFT COLUMN (5 cols): Final Calculation & POS Settlement Terminal -->
-<div class="lg:col-span-5 flex flex-col gap-space-lg lg:sticky lg:top-24">
-<!-- Luxury Glass Receipt Card -->
-<div class="bg-surface-container-lowest/95 backdrop-blur-2xl rounded-[28px] p-space-lg shadow-[0_12px_36px_-4px_rgba(236,72,153,0.14),0_4px_12px_0_rgba(229,184,168,0.12)] flex flex-col gap-space-md relative overflow-hidden">
-<!-- Subtle Pink Aura Overlay -->
-<div class="absolute -top-24 -left-24 w-56 h-56 rounded-full bg-primary-fixed/30 blur-3xl pointer-events-none"></div>
-<!-- Invoice Header -->
-<div class="flex items-center justify-between pb-space-sm">
-<div class="flex items-center gap-space-xs">
-<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[20px]">receipt_long</span>
-</div>
-<div class="flex flex-col">
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">صورت‌حساب نهایی مراجع</span>
-<span class="font-label-sm text-label-sm text-outline">فاکتور سیستمی: #INV-2024-8821</span>
-</div>
-</div>
-<div class="flex flex-col items-end">
-<span class="px-space-xs py-0.5 rounded-full bg-surface-container text-primary font-label-sm text-label-sm font-semibold">اردیبهشت ۱۴۰۳</span>
-<span class="font-label-sm text-label-sm text-outline mt-0.5">ساعت ۱۴:۵۴:۱۲</span>
-</div>
-</div>
-<!-- Mathematical Line-by-Line Breakdown -->
-<div class="flex flex-col gap-space-xs text-on-surface font-label-md text-label-md">
-<div class="flex items-center justify-between py-1">
-<span class="text-on-surface-variant">جمع کل خدمات و محصولات انتخابی:</span>
-<span class="font-bold text-on-surface">۶,۲۳۰,۰۰۰ تومان</span>
-</div>
-<!-- Online Pre-payment Deduction (Green Chip) -->
-<div class="flex items-center justify-between p-space-xs px-space-sm rounded-xl bg-tertiary-fixed/60 text-on-tertiary-fixed">
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
-<span class="font-semibold">کسر بیعانه پرداخت‌شده در سایت</span>
-<span class="text-[11px] text-on-tertiary-fixed-variant">(کد رهگیری #TRX-9482)</span>
-</div>
-<span class="font-bold text-tertiary">- ۱,۰۰۰,۰۰۰ تومان</span>
-</div>
-<!-- Loyalty Points Deduction -->
-<div class="flex items-center justify-between p-space-xs px-space-sm rounded-xl bg-surface-container-high text-primary">
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[18px]">local_florist</span>
-<span class="font-semibold">کسر امتیاز باشگاه مشتریان (۱۵۰ شکوفه)</span>
-</div>
-<span class="font-bold">- ۲۳۰,۰۰۰ تومان</span>
-</div>
-<!-- Loyalty Status Discount (0) -->
-<div class="flex items-center justify-between py-1 text-on-surface-variant">
-<span>تخفیف نقره‌ای وفاداری سالن:</span>
-<span>۰ تومان</span>
-</div>
-<!-- Salon Wallet Balance Switch -->
-<div class="flex items-center justify-between py-1.5 px-space-sm rounded-xl bg-surface-container-low text-on-surface-variant">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px] text-primary">account_balance_wallet</span>
-<span>استفاده از موجودی کیف پول (موجودی: ۴۵۰,۰۰۰ ت):</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="font-label-sm text-label-sm text-outline">عدم استفاده</span>
-<div class="w-10 h-6 bg-surface-container-highest rounded-full p-0.5 flex items-center cursor-pointer">
-<div class="w-5 h-5 rounded-full bg-surface-container-lowest shadow-sm"></div>
-</div>
-</div>
-</div>
-</div>
-<!-- Realistic Perforated Receipt Divider -->
-<div class="relative py-2 flex items-center justify-between">
-<div class="absolute -right-8 w-5 h-5 rounded-full bg-surface"></div>
-<div class="w-full border-t-2 border-dashed border-outline-variant/60"></div>
-<div class="absolute -left-8 w-5 h-5 rounded-full bg-surface"></div>
-</div>
-<!-- Highlighted Final Payable Box -->
-<div class="p-space-md rounded-2xl bg-gradient-to-br from-primary-fixed to-surface-container-high text-on-surface flex flex-col gap-1 shadow-[0_8px_20px_rgba(210,50,132,0.15)]">
-<div class="flex items-center justify-between">
-<span class="font-label-lg text-label-lg font-bold text-on-primary-fixed">مبلغ قابل پرداخت نهایی در سالن</span>
-<span class="px-space-xs py-0.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold">تسویه تسویه‌نشده</span>
-</div>
-<div class="flex items-baseline justify-between mt-1">
-<span class="font-display-lg text-display-lg text-primary font-extrabold tracking-tight">
-                ۵,۰۰۰,۰۰۰
-              </span>
-<span class="font-headline-sm text-headline-sm text-on-surface font-bold">تومان</span>
-</div>
-<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-1">
-<span class="material-symbols-outlined text-[15px] text-primary">verified</span>
-<span>شامل ۹٪ مالیات ارزش افزوده، مواد مصرفی برند و پک پذیرایی VIP سالن</span>
-</span>
-</div>
-<!-- Payment Methods Tabs -->
-<div class="flex flex-col gap-space-xs mt-1">
-<span class="font-label-md text-label-md font-bold text-on-surface">روش تسویه نهایی:</span>
-<div class="grid grid-cols-3 gap-1.5 p-1 bg-surface-container-low rounded-2xl">
-<button class="py-2.5 px-space-xs rounded-xl bg-surface-container-lowest text-primary font-label-md text-label-md font-bold shadow-[0_2px_8px_rgba(236,72,153,0.1)] flex items-center justify-center gap-1">
-<span class="material-symbols-outlined text-[16px]">credit_card</span>
-<span>کارتخوان POS</span>
-</button>
-<button class="py-2.5 px-space-xs rounded-xl hover:bg-surface-container text-on-surface-variant font-label-md text-label-md flex items-center justify-center gap-1 transition-colors">
-<span class="material-symbols-outlined text-[16px]">sms</span>
-<span>لینک پیامکی</span>
-</button>
-<button class="py-2.5 px-space-xs rounded-xl hover:bg-surface-container text-on-surface-variant font-label-md text-label-md flex items-center justify-center gap-1 transition-colors">
-<span class="material-symbols-outlined text-[16px]">call_split</span>
-<span>ترکیبی / نقدی</span>
-</button>
-</div>
-<!-- Active POS Terminal Card -->
-<div class="p-space-md rounded-2xl bg-surface-container-low flex flex-col gap-space-xs mt-1">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-space-xs">
-<div class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></div>
-<span class="font-label-md text-label-md font-bold text-on-surface">سپهر پوز شعبه (#۰۲)</span>
-</div>
-<span class="font-label-sm text-label-sm text-tertiary font-bold">دستگاه متصل و آماده تراکنش 🟢</span>
-</div>
-<div class="flex items-center gap-space-sm mt-1">
-<div class="relative flex-1">
-<span class="material-symbols-outlined absolute right-space-sm top-1/2 -translate-y-1/2 text-outline text-[18px]">pin</span>
-<input class="w-full h-10 pr-9 pl-space-sm bg-surface-container-lowest rounded-full font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary" placeholder="شماره پیگیری فیش کارتخوان (اختیاری)" type="text"/>
-</div>
-<button class="h-10 px-space-md rounded-full bg-tertiary text-on-tertiary font-label-sm text-label-sm font-semibold hover:opacity-90 transition-opacity flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">send_to_mobile</span>
-<span>ارسال مبلغ به دستگاه</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Bottom Big Actions -->
-<div class="flex flex-col gap-space-xs pt-1">
-<button class="w-full py-3.5 px-space-lg rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-headline-sm text-headline-sm font-bold shadow-[0_10px_28px_rgba(210,50,132,0.32)] hover:shadow-[0_14px_34px_rgba(210,50,132,0.4)] hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-space-xs">
-<span class="material-symbols-outlined text-[22px]">verified_user</span>
-<span>ثبت تسویه نهایی + اعطای ۴۰۰ امتیاز شکوفه ✨</span>
-</button>
-<div class="grid grid-cols-2 gap-2 mt-1">
-<button class="py-2.5 px-space-sm rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
-<span class="material-symbols-outlined text-[18px] text-primary">print</span>
-<span>چاپ فیش حرارتی</span>
-</button>
-<button class="py-2.5 px-space-sm rounded-full bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors">
-<span class="material-symbols-outlined text-[18px] text-primary">picture_as_pdf</span>
-<span>دانلود PDF رسمی فاکتور</span>
-</button>
-</div>
-</div>
-<!-- Compliance & Tax Disclaimer -->
-<div class="flex items-center justify-center gap-1 text-center font-label-sm text-label-sm text-outline pt-1">
-<span class="material-symbols-outlined text-[14px]">shield</span>
-<span>صورت‌حساب منطبق با سامانه جامع امور مالیاتی و مودیان سالن‌های زیبایی لوکس</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div></main></div></body></html>
+            </div>
+
+            <!-- Category Quick Filter Tabs -->
+            <div id="posCategoryTabs" class="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
+              <button type="button" data-cat="all" class="pos-cat-btn px-3.5 py-1.5 rounded-xl bg-[#d23284] text-white font-bold whitespace-nowrap cursor-pointer shadow-xs transition-all">همه اقلام</button>
+              <button type="button" data-cat="service" class="pos-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-pink-50 hover:text-[#d23284] font-semibold whitespace-nowrap cursor-pointer transition-all">خدمات سالن</button>
+              <button type="button" data-cat="homecare" class="pos-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-pink-50 hover:text-[#d23284] font-semibold whitespace-nowrap cursor-pointer transition-all">محصولات هوم‌کر</button>
+              <button type="button" data-cat="academy" class="pos-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-pink-50 hover:text-[#d23284] font-semibold whitespace-nowrap cursor-pointer transition-all">آکادمی</button>
+            </div>
+
+            <!-- Dynamic Items Grid -->
+            <div id="posCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
+          </div>
+
+          <!-- Left (5 Cols in RTL): Live Cashier Receipt Invoice -->
+          <div class="lg:col-span-5 lg:sticky lg:top-6 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <h2 class="text-base font-bold text-slate-800">پیش‌فاکتور جاری صندوق</h2>
+                <button type="button" id="posClearCartBtn" class="text-[11px] text-rose-600 hover:text-rose-700 font-semibold px-2 py-0.5 rounded-lg hover:bg-rose-50 cursor-pointer transition-colors" title="پاکسازی فاکتور">پاکسازی</button>
+              </div>
+              <span id="posInvoiceNumber" class="text-xs text-[#d23284] bg-pink-50 px-2.5 py-1 rounded-lg font-mono font-bold">INV-8492</span>
+            </div>
+
+            <!-- Customer Selector synced with CRM -->
+            <div class="space-y-1.5">
+              <label for="posClientSelect" class="text-xs font-bold text-slate-700 block">انتخاب کلاینت / سطح وفاداری (CRM):</label>
+              <select id="posClientSelect" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-[#d23284] focus:outline-none cursor-pointer"></select>
+            </div>
+
+            <!-- Active Invoice Line Items -->
+            <div class="space-y-2 pt-2 border-t border-slate-100 text-xs max-h-64 overflow-y-auto" id="posCartItems"></div>
+
+            <!-- Manual Override & Points Redemption -->
+            <div class="p-3 rounded-xl bg-[#fff8f8] border border-pink-100 space-y-2.5 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <label for="posManualDiscountInput" class="text-slate-700 font-medium">تخفیف اختصاصی صندوق (٪):</label>
+                <input id="posManualDiscountInput" type="number" min="0" max="50" class="w-20 h-8 px-2 rounded-lg bg-white border border-slate-200 text-center font-mono font-bold text-slate-900 focus:border-[#d23284] focus:outline-none" value="10" />
+              </div>
+              <label class="flex items-center justify-between cursor-pointer pt-1 border-t border-pink-100/70">
+                <span class="text-slate-700 font-medium flex items-center gap-1.5">
+                  <input type="checkbox" id="posRedeemPointsToggle" class="rounded text-[#d23284] focus:ring-[#d23284]" />
+                  <span>کسر اعتبار امتیازات شکوفه مشتری:</span>
+                </span>
+                <span id="posAvailablePointsValue" class="font-mono font-bold text-emerald-700">۱۶۵,۰۰۰ ت</span>
+              </label>
+            </div>
+
+            <!-- Price Breakdown -->
+            <div class="pt-3 border-t border-dashed border-slate-200 space-y-2 text-xs text-slate-600">
+              <div class="flex justify-between items-center">
+                <span>جمع کل اقلام:</span>
+                <span id="posSubtotal" class="font-mono font-semibold text-slate-800">۰ ت</span>
+              </div>
+              <div class="flex justify-between items-center text-[#d23284]">
+                <span id="posTierDiscountLabel">تخفیف باشگاه مشتریان (۱۰٪):</span>
+                <span id="posTierDiscount" class="font-bold font-mono">- ۰ ت</span>
+              </div>
+              <div id="posPointsRow" class="hidden flex justify-between items-center text-emerald-700">
+                <span>کسر امتیازات باشگاه شکوفه:</span>
+                <span id="posPointsDeduction" class="font-bold font-mono">- ۰ ت</span>
+              </div>
+              <div class="flex justify-between items-center text-slate-800 font-bold pt-2 border-t border-slate-100">
+                <span class="text-sm">مبلغ کل قابل تسویه:</span>
+                <span id="posGrandTotal" class="text-lg text-[#d23284] price-val font-mono">۰ ت</span>
+              </div>
+            </div>
+
+            <!-- Payment Method Selector -->
+            <div class="space-y-1.5 pt-1">
+              <label for="posPaymentMethod" class="text-xs font-bold text-slate-700 block">روش پرداخت:</label>
+              <select id="posPaymentMethod" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:border-[#d23284] focus:outline-none cursor-pointer">
+                <option value="کارت‌خوان پوز سامان">کارت‌خوان پوز سامان (POS بانکی)</option>
+                <option value="کارت به کارت بانکی">کارت به کارت و شبا</option>
+                <option value="نقدی">پرداخت نقدی صندوق</option>
+                <option value="پرداخت ترکیبی">پرداخت ترکیبی (نقد + کارت‌خوان)</option>
+              </select>
+            </div>
+
+            <!-- Payment CTA Button -->
+            <button id="posCheckoutBtn" type="button" class="btn btn-primary h-12 w-full rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]">point_of_sale</span>
+              <span>ارسال به دستگاه کارت‌خوان پوز و صدور فاکتور</span>
+            </button>
+
+            <!-- Daily Shift Revenue Ticker -->
+            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+              <span>تراکنش‌های موفق این شیفت:</span>
+              <span id="posShiftStats" class="font-mono font-bold text-slate-800">۰ فاکتور (۰ تومان)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hidden Printable Formal Receipt (Shown in @media print) -->
+        <div id="posPrintableReceipt" class="hidden print:block p-8 bg-white text-slate-900 border border-slate-300 rounded-xl space-y-4">
+          <div class="text-center border-b border-slate-300 pb-4">
+            <h2 class="text-xl font-black">سالن تخصصی و آکادمی زیبایی سوگند (Gloss Dream)</h2>
+            <p class="text-xs text-slate-600 mt-1">صورت‌حساب رسمی خدمات و محصولات • شعبه VIP الهیه / فرشته</p>
+          </div>
+          <div id="posPrintableReceiptBody" class="space-y-3 text-xs"></div>
+        </div>
+    </main>
+  </div>
+
+  <!-- POS Terminal Simulation & Tax Receipt Modal -->
+  <div id="posTerminalModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto print:hidden">
+    <div class="bg-white rounded-t-3xl sm:rounded-2xl border border-slate-200 shadow-2xl sm:max-w-md w-full p-6 text-right space-y-5 sm:my-8 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[#d23284] text-[20px]">point_of_sale</span>
+          <span>اتصال به ترمینال پرداخت پوز سامان</span>
+        </h3>
+        <button type="button" id="posModalCloseBtn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs cursor-pointer">✕</button>
+      </div>
+
+      <div id="posTerminalConnectingState" class="py-6 text-center space-y-3">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-pink-50 text-[#d23284] flex items-center justify-center animate-pulse">
+          <span class="material-symbols-outlined text-[30px]">contactless</span>
+        </div>
+        <div class="text-sm font-bold text-slate-800">در حال ارسال مبلغ به دستگاه کارت‌خوان سامان...</div>
+        <div id="posTerminalAmountPreview" class="text-lg font-black text-[#d23284] font-mono">۰ تومان</div>
+        <p class="text-xs text-slate-500">لطفاً کارت بانکی مشتری را روی دستگاه پوز بکشید یا تایید دستی را بزنید.</p>
+        <button type="button" id="posForceApproveBtn" class="mt-2 btn btn-primary h-10 px-5 rounded-xl text-xs font-bold shadow-xs cursor-pointer">تایید آنی پرداخت</button>
+      </div>
+
+      <div id="posTerminalSuccessState" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-center space-y-1.5">
+          <span class="material-symbols-outlined text-3xl text-emerald-600">verified</span>
+          <div class="text-sm font-extrabold text-emerald-900">تراکنش با موفقیت تایید و ثبت شد</div>
+          <div id="posRrnDisplay" class="text-xs font-mono font-bold text-emerald-700">شماره مرجع (RRN): —</div>
+        </div>
+        <div id="posSuccessSummaryBox" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2"></div>
+        <div class="flex items-center gap-2 pt-2">
+          <button type="button" id="posPrintReceiptBtn" class="btn btn-outline flex-1 h-10 rounded-xl text-xs font-bold border-slate-300 text-slate-800 hover:bg-slate-50 flex items-center justify-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">print</span>
+            <span>چاپ فاکتور رسمی</span>
+          </button>
+          <button type="button" id="posNextClientBtn" class="btn btn-primary flex-1 h-10 rounded-xl text-xs font-bold cursor-pointer">
+            فاکتور بعدی
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="posToast" class="fixed bottom-6 left-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-3 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs print:hidden">
+    <span id="posToastIcon" class="material-symbols-outlined text-emerald-400 text-[18px]">check_circle</span>
+    <span id="posToastMsg" class="font-medium">عملیات با موفقیت انجام شد.</span>
+  </div>
+
+  <script>
+    (function() {
+      const ARTISTS = ['نگار رادفر', 'مهسا تهرانی', 'آیدا مقدم', 'سوگند احمدی', 'نیلوفر رستمی'];
+      const EXTRA_ITEMS = [
+        { sku: 'OLX-N3-100', title: 'اولاپلکس No.3 (هوم‌کر)', subtitle: 'محصول مصرف خانگی', cat: 'homecare', price: 1380000 },
+        { sku: 'KPRO-SH-500', title: 'شامپو فری‌سولفات K-Pro', subtitle: 'محصول ۵۰۰ میل', cat: 'homecare', price: 980000 },
+        { sku: 'BRAE-SER-260', title: 'سرم دوفاز محافظ حرارت Braé', subtitle: 'محصول هوم‌کر برزیلی', cat: 'homecare', price: 890000 },
+        { sku: 'ACD-NANO-VIP', title: 'ورکشاپ نانوریباندینگ (آکادمی)', subtitle: 'دوره آکادمی حضوری', cat: 'academy', price: 3650000 }
+      ];
+
+      let activeCategory = 'all';
+      let searchTerm = '';
+      let invoiceNumberCounter = 8492;
+      let invoiceCart = [
+        { sku: 'SRV-101', title: 'کراتین ابریشمی نانو (نانوریباندینگ)', cat: 'service', price: 2400000, qty: 1, artist: 'نگار رادفر' },
+        { sku: 'KPRO-SH-500', title: 'شامپو فری‌سولفات K-Pro', cat: 'homecare', price: 980000, qty: 1, artist: '' }
+      ];
+      let connectTimer = null;
+
+      function toFa(v) {
+        return window.Security?.toPersianDigits ? window.Security.toPersianDigits(String(v)) : String(v);
+      }
+      function fmtPrice(num) {
+        return window.Security?.formatToman ? window.Security.formatToman(Math.round(num)) : (String(Math.round(num)) + ' تومان');
+      }
+      function esc(v) {
+        return window.Security?.sanitizeHTML ? window.Security.sanitizeHTML(String(v ?? '')) : String(v ?? '');
+      }
+
+      let toastTimer = null;
+      function showPosToast(msg, isSuccess = true) {
+        const el = document.getElementById('posToast');
+        const msgEl = document.getElementById('posToastMsg');
+        const iconEl = document.getElementById('posToastIcon');
+        if (!el || !msgEl) return;
+        msgEl.textContent = msg;
+        if (iconEl) {
+          iconEl.textContent = isSuccess ? 'check_circle' : 'error';
+          iconEl.className = isSuccess ? 'material-symbols-outlined text-emerald-400 text-[18px]' : 'material-symbols-outlined text-rose-400 text-[18px]';
+        }
+        el.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        el.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.remove('translate-y-0', 'opacity-100');
+          el.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 3500);
+      }
+
+      function getCatalog() {
+        const db = window.SogandDB ? window.SogandDB.get() : null;
+        const dbServices = Array.isArray(db?.services) ? db.services.map(s => ({
+          sku: s.id,
+          title: s.name,
+          subtitle: s.categoryLabel || 'خدمات تخصصی سالن',
+          cat: 'service',
+          price: Number(s.price) || 2400000
+        })) : [
+          { sku: 'SRV-101', title: 'کراتین ابریشمی نانو (نانوریباندینگ)', subtitle: 'لاین احیای مو', cat: 'service', price: 2400000 },
+          { sku: 'SRV-102', title: 'بوتاکس سرد کلاژن', subtitle: 'لاین پروتئین‌تراپی', cat: 'service', price: 1850000 },
+          { sku: 'SRV-104', title: 'بالیاژ روسی و لایت', subtitle: 'لاین رنگ و مش', cat: 'service', price: 3200000 }
+        ];
+        return [...dbServices, ...EXTRA_ITEMS];
+      }
+
+      function getClients() {
+        const db = window.SogandDB ? window.SogandDB.get() : null;
+        return Array.isArray(db?.clients) ? db.clients : [];
+      }
+
+      function getSelectedClient() {
+        const select = document.getElementById('posClientSelect');
+        const val = select ? select.value : 'sahar';
+        if (val === 'walkin') {
+          return { id: 'walkin', name: 'مشتری عبوری (بدون اشتراک)', tier: 'عادی', tierDiscountPct: 0, pointsNum: 0, phone: '—' };
+        }
+        const clients = getClients();
+        return clients.find(c => c.id === val) || { id: 'sahar', name: 'سحر رادمنش', tier: 'رز طلایی', tierDiscountPct: 10, pointsNum: 1650, phone: '09121112233' };
+      }
+
+      function renderClientSelector() {
+        const select = document.getElementById('posClientSelect');
+        if (!select) return;
+        const clients = getClients();
+        select.innerHTML = clients.map(c =>
+          '<option value="' + esc(c.id) + '">' + esc(c.name) + ' (' + esc(c.phone) + ' • ' + esc(c.tier) + ' ' + toFa(c.tierDiscountPct || 5) + '٪ تخفیف)</option>'
+        ).join('') + '<option value="walkin">مشتری عبوری بدون پرونده (۰٪ تخفیف)</option>';
+
+        const client = getSelectedClient();
+        const discInput = document.getElementById('posManualDiscountInput');
+        if (discInput) discInput.value = client.tierDiscountPct || 0;
+        updatePointsDisplay();
+      }
+
+      function updatePointsDisplay() {
+        const client = getSelectedClient();
+        const ptsCash = (Number(client.pointsNum) || 0) * 100;
+        const ptsEl = document.getElementById('posAvailablePointsValue');
+        const toggle = document.getElementById('posRedeemPointsToggle');
+        if (ptsEl) ptsEl.textContent = fmtPrice(ptsCash);
+        if (toggle) {
+          toggle.disabled = ptsCash <= 0;
+          if (ptsCash <= 0) toggle.checked = false;
+        }
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById('posCatalogGrid');
+        if (!grid) return;
+        const q = searchTerm.trim().toLowerCase();
+        const items = getCatalog().filter((item) => {
+          const matchCat = activeCategory === 'all' || item.cat === activeCategory;
+          const matchQ = !q || item.title.toLowerCase().includes(q) || item.sku.toLowerCase().includes(q) || item.subtitle.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+
+        if (items.length === 0) {
+          grid.innerHTML = '<div class="sm:col-span-2 py-8 text-center text-slate-400 text-xs">موردی مطابق جستجوی شما در کاتالوگ یافت نشد.</div>';
+          return;
+        }
+
+        grid.innerHTML = items.map((item) => `
+          <button type="button" onclick="window.addPosItem('${esc(item.sku)}')" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#d23284] hover:bg-pink-50/30 cursor-pointer transition-all flex items-center justify-between text-right w-full">
+            <div>
+              <span class="font-bold text-slate-800 block">${esc(item.title)}</span>
+              <span class="text-[11px] text-slate-500">${esc(item.subtitle)} • <span class="font-mono">${esc(item.sku)}</span></span>
+            </div>
+            <div class="text-left shrink-0 mr-2">
+              <span class="font-bold text-slate-900 block font-mono">${fmtPrice(item.price)}</span>
+              <span class="text-[10px] text-[#d23284] font-semibold">+ افزودن</span>
+            </div>
+          </button>
+        `).join('');
+      }
+
+      function computeTotals() {
+        const subtotal = invoiceCart.reduce((sum, i) => sum + (Number(i.price) * Number(i.qty)), 0);
+        const discPct = Math.min(50, Math.max(0, Number(document.getElementById('posManualDiscountInput')?.value || 0)));
+        const tierDiscount = Math.round(subtotal * (discPct / 100));
+        const afterDisc = Math.max(0, subtotal - tierDiscount);
+
+        const client = getSelectedClient();
+        const redeemChecked = Boolean(document.getElementById('posRedeemPointsToggle')?.checked);
+        const maxPointsCash = (Number(client.pointsNum) || 0) * 100;
+        const pointsDeduction = redeemChecked ? Math.min(afterDisc, maxPointsCash) : 0;
+        const grandTotal = Math.max(0, afterDisc - pointsDeduction);
+
+        return { subtotal, discPct, tierDiscount, pointsDeduction, grandTotal };
+      }
+
+      function renderInvoice() {
+        const container = document.getElementById('posCartItems');
+        const { subtotal, discPct, tierDiscount, pointsDeduction, grandTotal } = computeTotals();
+
+        if (container) {
+          if (invoiceCart.length === 0) {
+            container.innerHTML = '<div class="py-6 text-center text-slate-400 text-xs">سبد فاکتور خالی است. از لیست روبرو خدمت یا کالا اضافه کنید.</div>';
+          } else {
+            container.innerHTML = invoiceCart.map((item, idx) => `
+              <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100 space-y-2">
+                <div class="flex justify-between items-start gap-2">
+                  <div class="min-w-0">
+                    <span class="font-bold text-slate-800 block truncate">${esc(item.title)}</span>
+                    ${item.cat === 'service'
+                      ? '<select onchange="window.updatePosItemArtist(' + idx + ', this.value)" class="mt-1 h-6 px-1.5 rounded-md bg-white border border-slate-200 text-[10px] text-slate-600">' + ARTISTS.map(a => '<option value="' + a + '"' + (item.artist === a ? ' selected' : '') + '>آرتیست: ' + a + '</option>').join('') + '</select>'
+                      : '<span class="text-[10px] text-slate-400">بارکد: ' + esc(item.sku) + '</span>'
+                    }
+                  </div>
+                  <button type="button" onclick="window.removePosItem(${idx})" class="text-slate-400 hover:text-rose-600 text-xs px-1 cursor-pointer" title="حذف">✕</button>
+                </div>
+                <div class="flex items-center justify-between pt-1">
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="window.changePosQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 hover:border-[#d23284] font-bold cursor-pointer">-</button>
+                    <span class="font-mono font-bold px-1.5">${toFa(item.qty)}</span>
+                    <button type="button" onclick="window.changePosQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-white border border-slate-200 hover:border-[#d23284] font-bold cursor-pointer">+</button>
+                  </div>
+                  <span class="font-bold text-slate-900 font-mono">${fmtPrice(item.price * item.qty)}</span>
+                </div>
+              </div>
+            `).join('');
+          }
+        }
+
+        document.getElementById('posSubtotal').textContent = fmtPrice(subtotal);
+        document.getElementById('posTierDiscountLabel').textContent = 'تخفیف اعمال‌شده (' + toFa(discPct) + '٪):';
+        document.getElementById('posTierDiscount').textContent = '- ' + fmtPrice(tierDiscount);
+
+        const ptsRow = document.getElementById('posPointsRow');
+        if (ptsRow) ptsRow.classList.toggle('hidden', pointsDeduction <= 0);
+        document.getElementById('posPointsDeduction').textContent = '- ' + fmtPrice(pointsDeduction);
+        document.getElementById('posGrandTotal').textContent = fmtPrice(grandTotal);
+
+        const db = window.SogandDB ? window.SogandDB.get() : null;
+        const txs = Array.isArray(db?.posTransactions) ? db.posTransactions : [];
+        const shiftTotal = txs.reduce((s, t) => s + (Number(t.total) || 0), 0);
+        const shiftEl = document.getElementById('posShiftStats');
+        if (shiftEl) {
+          shiftEl.textContent = toFa(txs.length) + ' فاکتور (' + fmtPrice(shiftTotal) + ')';
+        }
+      }
+
+      window.addPosItem = function(sku) {
+        const item = getCatalog().find(i => i.sku === sku);
+        if (!item) return;
+        const existing = invoiceCart.find(c => c.sku === sku);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          invoiceCart.push({ ...item, qty: 1, artist: item.cat === 'service' ? ARTISTS[0] : '' });
+        }
+        renderInvoice();
+        showPosToast('«' + item.title + '» به پیش‌فاکتور اضافه شد.');
+      };
+
+      window.changePosQty = function(idx, delta) {
+        if (!invoiceCart[idx]) return;
+        invoiceCart[idx].qty += delta;
+        if (invoiceCart[idx].qty <= 0) invoiceCart.splice(idx, 1);
+        renderInvoice();
+      };
+
+      window.removePosItem = function(idx) {
+        invoiceCart.splice(idx, 1);
+        renderInvoice();
+      };
+
+      window.updatePosItemArtist = function(idx, artist) {
+        if (invoiceCart[idx]) invoiceCart[idx].artist = artist;
+      };
+
+      async function completePosTransaction() {
+        const { subtotal, discPct, tierDiscount, pointsDeduction, grandTotal } = computeTotals();
+        const client = getSelectedClient();
+        const method = document.getElementById('posPaymentMethod')?.value || 'کارت‌خوان پوز سامان';
+        let invNum = 'INV-' + invoiceNumberCounter;
+        let rrn = String(Math.floor(100000000000 + Math.random() * 899999999999));
+
+        if (window.SogandAPI?.isHttpEnvironment() && window.SogandAPI.getStoredToken('admin')) {
+          const methodEnum = method.includes('ترکیبی') ? 'SPLIT' : method.includes('نقدی') ? 'CASH' : method.includes('کارت به کارت') ? 'CARD_TRANSFER' : 'POS_SAMAN';
+          const posRes = await window.SogandAPI.request('/api/v1/pos/transactions', {
+            method: 'POST',
+            body: {
+              clientId: client.id && client.id.length > 15 ? client.id : null,
+              clientName: client.name,
+              items: invoiceCart.map(i => ({ sku: i.sku, title: i.title, quantity: Number(i.qty) || 1, unitPrice: Number(i.price) || 0, artist: i.artist || undefined })),
+              discountPercent: Number(discPct) || 0,
+              redeemPoints: pointsDeduction > 0,
+              paymentMethod: methodEnum
+            },
+            authMode: 'admin'
+          });
+          if (posRes?.ok && posRes.data) {
+            invNum = posRes.data.invoiceNumber || invNum;
+            rrn = posRes.data.rrn || rrn;
+          }
+        }
+
+        const tx = {
+          invoice: invNum,
+          rrn,
+          clientName: client.name,
+          items: invoiceCart.map(i => ({ title: i.title, qty: i.qty, price: i.price, artist: i.artist })),
+          subtotal,
+          discount: tierDiscount + pointsDeduction,
+          total: grandTotal,
+          method,
+          time: new Date().toLocaleTimeString('fa-IR')
+        };
+
+        if (window.SogandDB) {
+          const db = window.SogandDB.get();
+          const txs = Array.isArray(db.posTransactions) ? [tx, ...db.posTransactions] : [tx];
+          window.SogandDB.save({ posTransactions: txs });
+          window.SogandDB.addAuditLog(
+            'ثبت فاکتور صندوق POS شماره ' + invNum + ' برای ' + client.name + ' به مبلغ ' + fmtPrice(grandTotal),
+            window.AdminCore?.getSession()?.fullName || 'صندوق‌دار سالن',
+            'success'
+          );
+        }
+
+        document.getElementById('posTerminalConnectingState')?.classList.add('hidden');
+        document.getElementById('posTerminalSuccessState')?.classList.remove('hidden');
+        document.getElementById('posRrnDisplay').textContent = 'شماره مرجع (RRN): ' + rrn;
+
+        const summaryHtml = `
+          <div class="flex justify-between"><span>شماره فاکتور:</span><strong class="font-mono">${invNum}</strong></div>
+          <div class="flex justify-between"><span>نام مشتری:</span><strong>${esc(client.name)}</strong></div>
+          <div class="flex justify-between"><span>روش پرداخت:</span><strong>${esc(method)}</strong></div>
+          <div class="flex justify-between text-[#d23284] font-bold pt-1 border-t border-slate-200"><span>مبلغ پرداخت‌شده:</span><strong class="font-mono">${fmtPrice(grandTotal)}</strong></div>
+        `;
+        document.getElementById('posSuccessSummaryBox').innerHTML = summaryHtml;
+
+        const printBody = document.getElementById('posPrintableReceiptBody');
+        if (printBody) {
+          printBody.innerHTML = summaryHtml + '<div class="pt-2 border-t border-slate-200 space-y-1">' + invoiceCart.map(i => '<div class="flex justify-between"><span>' + esc(i.title) + ' × ' + toFa(i.qty) + '</span><span>' + fmtPrice(i.price * i.qty) + '</span></div>').join('') + '</div>';
+        }
+
+        invoiceNumberCounter += 1;
+        document.getElementById('posInvoiceNumber').textContent = 'INV-' + invoiceNumberCounter;
+        invoiceCart = [];
+        const toggle = document.getElementById('posRedeemPointsToggle');
+        if (toggle) toggle.checked = false;
+        renderInvoice();
+      }
+
+      function closePosModal() {
+        clearTimeout(connectTimer);
+        document.getElementById('posTerminalModal')?.classList.add('hidden');
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        renderClientSelector();
+        renderCatalog();
+        renderInvoice();
+
+        document.getElementById('posSearchInput')?.addEventListener('input', (e) => {
+          searchTerm = e.target.value;
+          renderCatalog();
+        });
+
+        document.querySelectorAll('.pos-cat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeCategory = btn.getAttribute('data-cat') || 'all';
+            document.querySelectorAll('.pos-cat-btn').forEach(b => {
+              b.className = 'pos-cat-btn px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-pink-50 hover:text-[#d23284] font-semibold whitespace-nowrap cursor-pointer transition-all';
+            });
+            btn.className = 'pos-cat-btn px-3.5 py-1.5 rounded-xl bg-[#d23284] text-white font-bold whitespace-nowrap cursor-pointer shadow-xs transition-all';
+            renderCatalog();
+          });
+        });
+
+        document.getElementById('posClientSelect')?.addEventListener('change', () => {
+          const client = getSelectedClient();
+          const discInput = document.getElementById('posManualDiscountInput');
+          if (discInput) discInput.value = client.tierDiscountPct || 0;
+          updatePointsDisplay();
+          renderInvoice();
+        });
+
+        document.getElementById('posManualDiscountInput')?.addEventListener('input', renderInvoice);
+        document.getElementById('posRedeemPointsToggle')?.addEventListener('change', renderInvoice);
+
+        document.getElementById('posClearCartBtn')?.addEventListener('click', async () => {
+          if (invoiceCart.length === 0) return;
+          const ok = window.showConfirmModal
+            ? await window.showConfirmModal({
+                title: 'پاکسازی پیش‌فاکتور جاری',
+                message: 'آیا از حذف تمامی اقلام پیش‌فاکتور فعلی صندوق اطمینان دارید؟',
+                confirmText: 'بله، پاکسازی شود',
+                cancelText: 'انصراف',
+                variant: 'danger'
+              })
+            : true;
+          if (!ok) return;
+          invoiceCart = [];
+          renderInvoice();
+          showPosToast('پیش‌فاکتور صندوق پاکسازی شد.');
+        });
+
+        document.getElementById('posCheckoutBtn')?.addEventListener('click', () => {
+          if (invoiceCart.length === 0) {
+            showPosToast('پیش‌فاکتور خالی است؛ ابتدا خدمت یا کالا اضافه فرمایید.', false);
+            return;
+          }
+          const { grandTotal } = computeTotals();
+          document.getElementById('posTerminalAmountPreview').textContent = fmtPrice(grandTotal);
+          document.getElementById('posTerminalConnectingState')?.classList.remove('hidden');
+          document.getElementById('posTerminalSuccessState')?.classList.add('hidden');
+          document.getElementById('posTerminalModal')?.classList.remove('hidden');
+
+          clearTimeout(connectTimer);
+          connectTimer = setTimeout(completePosTransaction, 1200);
+        });
+
+        document.getElementById('posForceApproveBtn')?.addEventListener('click', () => {
+          clearTimeout(connectTimer);
+          completePosTransaction();
+        });
+
+        document.getElementById('posPrintReceiptBtn')?.addEventListener('click', () => window.print());
+        document.getElementById('posNextClientBtn')?.addEventListener('click', closePosModal);
+        document.getElementById('posModalCloseBtn')?.addEventListener('click', closePosModal);
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,463 +1,1518 @@
 <!DOCTYPE html>
-
-<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>داشبورد VIP | گلس دریم</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Vazirmatn','Be Vietnam Pro',sans-serif;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {"darkMode":"class","theme":{"extend":{"colors":{"on-primary-container":"#fffbff","on-secondary-fixed":"#2d150b","on-secondary-fixed-variant":"#5f3f33","on-surface":"#28161d","on-primary":"#ffffff","surface-container":"#ffe8ee","tertiary-fixed-dim":"#a2d0c6","on-surface-variant":"#574048","surface":"#fff8f8","inverse-surface":"#3f2b32","surface-container-highest":"#fadae4","outline-variant":"#debec8","surface-container-high":"#ffe0ea","surface-container-lowest":"#ffffff","tertiary":"#38645c","on-primary-fixed":"#3e0022","on-tertiary-container":"#f4fffb","primary-fixed-dim":"#ffb0cd","surface-variant":"#fadae4","background":"#fff8f8","on-tertiary-fixed":"#00201c","outline":"#8b7079","primary-container":"#d23284","on-secondary-container":"#7a574a","surface-container-low":"#fff0f3","on-tertiary-fixed-variant":"#224e47","on-error-container":"#93000a","surface-bright":"#fff8f8","secondary-fixed-dim":"#eabdac","inverse-primary":"#ffb0cd","secondary-fixed":"#ffdbce","on-error":"#ffffff","surface-tint":"#b4136d","surface-dim":"#f1d2dc","on-background":"#28161d","tertiary-container":"#517d75","secondary-container":"#ffd0bf","inverse-on-surface":"#ffecf1","tertiary-fixed":"#bdece2","error-container":"#ffdad6","on-primary-fixed-variant":"#8c0053","error":"#ba1a1a","primary":"#b10e6b","secondary":"#795649","on-tertiary":"#ffffff","on-secondary":"#ffffff","primary-fixed":"#ffd9e4"},"borderRadius":{"DEFAULT":"1rem","lg":"2rem","xl":"3rem","full":"9999px"},"spacing":{"space-lg":"2rem","margin":"3rem","gutter":"1.5rem","space-xs":"0.375rem","space-sm":"0.75rem","margin-mobile":"1.25rem","space-md":"1.25rem","gutter-mobile":"1rem","space-xl":"3rem"},"fontFamily":{"display-lg":["Plus Jakarta Sans"],"label-lg":["Be Vietnam Pro"],"headline-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-md":["Be Vietnam Pro"],"label-sm":["Be Vietnam Pro"],"headline-lg":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-lg":["Be Vietnam Pro"],"headline-xl-mobile":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"body-sm":["Be Vietnam Pro"],"body-md":["Be Vietnam Pro"]},"fontSize":{"display-lg":["48px",{"lineHeight":"1.7","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"1.7","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"1.7","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"1.7","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"1.7","fontWeight":"500"}],"label-sm":["11px",{"lineHeight":"1.7","fontWeight":"500"}],"headline-lg":["28px",{"lineHeight":"1.7","fontWeight":"600"}],"headline-xl":["36px",{"lineHeight":"1.7","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"1.7","fontWeight":"400"}],"headline-xl-mobile":["26px",{"lineHeight":"1.7","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"1.7","fontWeight":"700"}],"body-sm":["13px",{"lineHeight":"1.7","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"1.7","fontWeight":"400"}]}}}};</script>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پلیر تخصصی دوره‌های آکادمی | سالن و آکادمی تخصصی زیبایی سوگند</title>
+  
   <!-- Enterprise Security & Meta Tags -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="index, follow" />
+  <meta name="description" content="سامانه آموزش آنلاین، تماشای سرفصل‌ها و دانلود منابع آموزشی" />
+
+  <!-- Typography: Official Google Font Vazirmatn & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Tailwind CSS Engine & Global Theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#b10e6b",
+            "primary-container": "#d23284",
+            "primary-fixed": "#ffd9e4",
+            "primary-fixed-dim": "#ffb0cd",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#fffbff",
+            secondary: "#795649",
+            "secondary-container": "#ffd0bf",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#7a574a",
+            tertiary: "#38645c",
+            "tertiary-container": "#517d75",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#f4fffb",
+            surface: "#fff8f8",
+            "surface-container": "#ffe8ee",
+            "surface-container-low": "#fff0f3",
+            "surface-container-high": "#ffe0ea",
+            "surface-container-highest": "#fadae4",
+            "on-surface": "#28161d",
+            "on-surface-variant": "#574048",
+            background: "#fff8f8",
+            outline: "#8b7079",
+            "outline-variant": "#debec8"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
   <link rel="stylesheet" href="src/css/theme.css" />
   <script type="module" src="src/js/main.js"></script>
   <script type="module" src="src/js/navigator.js"></script>
-</head><body class="bg-background text-on-surface antialiased min-h-screen"><aside class="fixed right-0 top-0 h-full w-72 bg-surface-container-lowest/90 backdrop-blur-xl border-l border-primary-container/20 z-50 flex flex-col justify-between py-6 px-4 shadow-[0_4px_24px_rgba(210,50,132,0.06)]"><div class="flex flex-col gap-6"><div class="flex items-center gap-3 px-3"><img alt="Gloss Dream Academy Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgThp5O9f6Tn2uDjsALJrL_AWXJFNmkF7Udx2Gm4XoyYzrIo_j9APD9SnVgvgyqtxWZFeCEHGum8NiA7jWDXAs9UaKcuDXoMdbVaHb6E2A0uQejv8ws7J83ACQtx6Dt3KF8nsTsNqvhfha23KzO7t8RAhfayA2HJ30JxgVjUgJBQD7mbXdeLXirNWW4Zgu8fO1jm2K7Udlqjin26ozTm4e-AeSTXodqzh04z6h158LMIdJPdpGAcX9gw"/><div class="flex flex-col text-right"><span class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight">پنل VIP هنرجو</span><span class="font-label-sm text-label-sm text-on-surface-variant">باشگاه اختصاصی گلس دریم</span></div></div><div class="p-3 rounded-DEFAULT bg-surface-container-low border border-primary-container/20 flex items-center justify-between"><div class="flex items-center gap-2"><span class="text-lg">🌸</span><span class="font-label-sm text-label-sm text-on-surface font-semibold">۶۵۰ امتیاز شکوفه</span></div><span class="font-label-sm text-label-sm text-primary font-bold">سطح طلایی</span></div><nav class="flex flex-col gap-1.5 text-right" data-active-classes="bg-primary-container text-on-primary-container font-bold shadow-[0_4px_16px_rgba(210,50,132,0.2)] rounded-full"><a class="flex items-center gap-3 px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="user-dashboard" href="vip-club.html"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-lg text-label-lg">داشبورد و وضعیت</span></a><a aria-current="page" class="flex items-center gap-3 px-4 py-2.5 transition-all bg-primary-container text-on-primary-container font-bold shadow-[0_4px_16px_rgba(210,50,132,0.2)] rounded-full" data-path="academy-lms" href="academy-player.html"><span class="material-symbols-outlined text-[20px]">play_circle</span><span class="font-label-lg text-label-lg">دوره‌ها و ویدیوهای من</span></a><a class="flex items-center gap-3 px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="booking-wizard" href="booking.html"><span class="material-symbols-outlined text-[20px]">calendar_today</span><span class="font-label-lg text-label-lg">نوبت‌های سالن زیبایی</span></a><a class="flex items-center gap-3 px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="service-detail" href="service-detail.html"><span class="material-symbols-outlined text-[20px]">auto_awesome</span><span class="font-label-lg text-label-lg">کاتالوگ خدمات</span></a><a class="flex items-center gap-3 px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="home" href="index.html"><span class="material-symbols-outlined text-[20px]">storefront</span><span class="font-label-lg text-label-lg">بازگشت به سایت اصلی</span></a></nav></div><div class="flex flex-col gap-2 pt-4 border-t border-outline-variant/20 px-2"><div class="flex items-center gap-3"><div class="p-[2px] rounded-full bg-gradient-to-tr from-[#E5B8A8] via-secondary-container to-primary-container shrink-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV5VWukmkKvLTXn5ceGp16huGv0zaUcAOkygpfNjwGt_CxGJkBMDpqbzMgmLoAXSJzShuB9n2Id68ID1Z7MP8MCmAp60dbpkOWe8XB02XpPe_Fx4oIUEzFatwwJfesc3_KnECzAgZmHxF611Mg2EhQsQlTBN1P-CBI4YQCmA7grhVQnkFr5Lgx_MnJjS7BmMEh8GQXI_lYna_X5Qt_XcAqW_uOKXBx5Dl_0FW3KRnMQDLycSe8bJT1mQ"/></div><div class="flex flex-col text-right overflow-hidden"><span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">سارا افشار</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">هنرجوی آکادمی تخصصی</span></div></div></div></aside><div class="pr-72"><header class="fixed top-0 left-0 right-72 h-[84px] bg-surface-container-lowest/80 backdrop-blur-xl border-b border-primary-container/20 z-40 flex items-center justify-between px-space-lg shadow-[0_2px_12px_rgba(210,50,132,0.04)]"><div class="flex items-center gap-3"><button aria-label="Search" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="Notifications" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span></button></div><div class="flex items-center gap-3"><a class="inline-flex items-center gap-1.5 bg-gradient-to-r from-primary-container to-primary text-on-primary font-label-lg text-label-lg px-space-md py-2 rounded-full shadow-[0_6px_20px_rgba(210,50,132,0.22)] hover:opacity-95 transition-all" data-path="booking-wizard" href="booking.html">نوبت جدید ✨</a><a href="vip-club.html" title="باشگاه مشتریان VIP" class="relative flex items-center shrink-0 hover:scale-105 transition-transform"><div class="p-[2px] rounded-full bg-gradient-to-tr from-[#E5B8A8] via-secondary-container to-primary-container shadow-sm"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV5VWukmkKvLTXn5ceGp16huGv0zaUcAOkygpfNjwGt_CxGJkBMDpqbzMgmLoAXSJzShuB9n2Id68ID1Z7MP8MCmAp60dbpkOWe8XB02XpPe_Fx4oIUEzFatwwJfesc3_KnECzAgZmHxF611Mg2EhQsQlTBN1P-CBI4YQCmA7grhVQnkFr5Lgx_MnJjS7BmMEh8GQXI_lYna_X5Qt_XcAqW_uOKXBx5Dl_0FW3KRnMQDLycSe8bJT1mQ"/></div><span class="material-symbols-outlined absolute -top-1.5 -right-1 text-[#E5B8A8] text-[15px] drop-shadow-sm">workspace_premium</span></div></div></header><main class="relative pt-[84px] bg-background w-full px-space-lg py-space-md"><div class="flex flex-col w-full pb-space-xl">
-<!-- Top Course Breadcrumb & Title Bar -->
-<header class="w-full bg-surface-container-lowest/90 backdrop-blur-xl rounded-lg p-space-md sm:p-space-lg shadow-sm mb-space-md flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md">
-<div class="flex flex-col gap-1.5 max-w-3xl">
-<!-- Breadcrumb -->
-<nav class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md">
-<span>آکادمی گلَس دریم</span>
-<span class="material-symbols-outlined text-[14px]">chevron_left</span>
-<span>دوره‌های تخصصی مو</span>
-<span class="material-symbols-outlined text-[14px]">chevron_left</span>
-<span class="text-primary font-semibold">مسترکلاس احیا</span>
-</nav>
-<!-- Main Title -->
-<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight flex items-center gap-2.5">
-<span>دوره جامع مسترکلاس بین‌المللی احیا، نانوریباندینگ و فیلرتراپی مو</span>
-<span class="bg-primary-fixed text-on-primary-fixed text-label-sm font-label-sm px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 shrink-0">
-<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
-          صفر تا صد بازار کار
-        </span>
-</h1>
-<!-- Progress Bar indicator -->
-<div class="flex flex-wrap items-center gap-3 mt-1 text-on-surface-variant font-label-sm text-label-sm">
-<span class="text-primary font-bold">جلسه ۴ از ۱۸ (۲۸٪ تکمیل شده) 🏆</span>
-<div class="w-36 h-2 bg-surface-container-high rounded-full overflow-hidden">
-<div class="h-full bg-gradient-to-l from-primary to-primary-container rounded-full w-[28%] transition-all duration-500"></div>
-</div>
-<span class="text-outline">مدرس: استاد مهسا پیروزفر</span>
-</div>
-</div>
-<!-- Quick Action -->
-<div class="flex items-center gap-2.5 shrink-0 self-stretch sm:self-auto justify-end">
-<button class="flex items-center justify-center gap-2 px-space-md py-2.5 bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-lg text-label-lg rounded-full shadow-sm transition-all">
-<span class="material-symbols-outlined text-[20px] text-primary">download</span>
-<span>دانلود جزوه فرمولاسیون PDF</span>
-</button>
-<button class="w-11 h-11 flex items-center justify-center bg-surface-container-low hover:bg-surface-container-high text-on-surface-variant rounded-full transition-colors" title="نشان کردن این درس">
-<span class="material-symbols-outlined text-[20px]">bookmark</span>
-</button>
-</div>
-</header>
-<!-- Two-Column Cinema Layout: RTL (Video Player on Right, Syllabus on Left) -->
-<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-start">
-<!-- Right Column: Video Cinema Player + Detail Tabs (8 cols) -->
-<div class="lg:col-span-8 flex flex-col gap-space-md">
-<!-- Luxury Video Cinema Player Frame -->
-<div class="relative w-full rounded-lg overflow-hidden bg-inverse-surface shadow-xl flex flex-col group">
-<!-- Live Video Mockup Container -->
-<div class="relative w-full aspect-video overflow-hidden flex items-center justify-center">
-<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102" data-alt="Close up macro aesthetic shot of a luxury hair treatment being performed in a chic salon studio, silky straight hair with gloss reflection, soft blush studio lighting, warm rose gold ambience, professional salon masterclass setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5t7ZDo-V4xh1NChTsxXZGG3-mWfcmvrQFHEUW7GRGaqtW9F25B4Vd3WCu6_c-AeQoV8NTRVMcTugY4Dnrsw1iHlzIK0uqCgjC3yjzXJUvsWzQ_4lRp9TYlkgjWYBuJKzhxZ8MXA3_66cfQQ7fpfYYHLd9YDUViR3dTPm1q5LdjhykxG0-Rs2dqRpPl0umeJHYe00Vly4b-tkz6gUdkZIhE5IOW7j9NNDcmKjsYHdropJhMD1AJs47vA"/>
-<div class="absolute inset-0 bg-gradient-to-t from-inverse-surface/90 via-transparent to-black/30"></div>
-<!-- Top Status Bar Inside Video -->
-<div class="absolute top-4 right-4 left-4 flex items-center justify-between z-10 pointer-events-none">
-<span class="bg-inverse-surface/80 backdrop-blur-md text-surface font-label-sm text-label-sm px-3 py-1 rounded-full shadow-sm flex items-center gap-1.5">
-<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
-              کیفیت 4K Ultra HD | زاویه دید نزدیک ماکرو
-            </span>
-<span class="bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-label-sm text-label-sm px-3 py-1 rounded-full shadow-sm">
-              سرعت پخش: ۱.۰×
-            </span>
-</div>
-<!-- Centered Play Button -->
-<button aria-label="Play Video" class="relative z-10 w-20 h-20 rounded-full bg-gradient-to-tr from-primary to-primary-container text-on-primary flex items-center justify-center shadow-[0_8px_30px_rgba(210,50,132,0.4)] hover:scale-110 active:scale-95 transition-all">
-<span class="material-symbols-outlined text-[42px] translate-x-[-2px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
-</button>
-<!-- Bottom Video Controls Bar -->
-<div class="absolute bottom-0 inset-x-0 p-4 pt-8 bg-gradient-to-t from-inverse-surface via-inverse-surface/60 to-transparent flex flex-col gap-2 z-10 text-surface">
-<!-- Scrubber Timeline with Hover Pill -->
-<div class="relative w-full h-2 bg-surface/30 hover:h-3 rounded-full cursor-pointer transition-all flex items-center group/scrubber">
-<div class="h-full bg-gradient-to-r from-primary to-primary-fixed-dim rounded-full w-[42%] relative">
-<div class="absolute -left-1.5 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-surface shadow-md border-2 border-primary scale-0 group-hover/scrubber:scale-100 transition-transform"></div>
-</div>
-</div>
-<!-- Control Buttons -->
-<div class="flex items-center justify-between text-surface font-label-sm text-label-sm">
-<div class="flex items-center gap-3">
-<button class="hover:text-primary-fixed-dim transition-colors"><span class="material-symbols-outlined text-[24px]">pause</span></button>
-<button class="hover:text-primary-fixed-dim transition-colors"><span class="material-symbols-outlined text-[20px]">replay_10</span></button>
-<button class="hover:text-primary-fixed-dim transition-colors"><span class="material-symbols-outlined text-[20px]">forward_10</span></button>
-<div class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[20px]">volume_up</span>
-<div class="w-16 h-1.5 bg-surface/30 rounded-full overflow-hidden">
-<div class="w-[75%] h-full bg-surface rounded-full"></div>
-</div>
-</div>
-<span class="text-surface/80 mr-2 dir-ltr">۱۴:۳۲ / ۳۵:۰۰</span>
-</div>
-<div class="flex items-center gap-3">
-<button class="hover:text-primary-fixed-dim transition-colors flex items-center gap-1"><span class="material-symbols-outlined text-[20px]">subtitles</span><span class="hidden sm:inline font-label-sm text-label-sm">زیرنویس</span></button>
-<button class="hover:text-primary-fixed-dim transition-colors"><span class="material-symbols-outlined text-[20px]">settings</span></button>
-<button class="hover:text-primary-fixed-dim transition-colors"><span class="material-symbols-outlined text-[20px]">fullscreen</span></button>
-</div>
-</div>
-</div>
-</div>
-<!-- Video Info Header Bar below player -->
-<div class="p-space-md bg-surface-container-lowest text-on-surface flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm text-primary font-bold">فصل دوم - جلسه ۴</span>
-<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">تکنیک دمای اتوکشی و زاویه دست در موهای به شدت دکلره شده</h2>
-</div>
-<div class="flex items-center gap-2">
-<button class="px-3.5 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm hover:bg-surface-container-high transition-colors flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
-              علامت‌گذاری اتمام جلسه
+  <!-- SpotPlayer Cinematic DRM Watermark Floating Keyframes -->
+  <style>
+    @keyframes spotDrmFloat {
+      0% { transform: translate(10px, 15px); opacity: 0.35; }
+      25% { transform: translate(220px, 45px); opacity: 0.6; }
+      50% { transform: translate(140px, 140px); opacity: 0.35; }
+      75% { transform: translate(30px, 95px); opacity: 0.55; }
+      100% { transform: translate(10px, 15px); opacity: 0.35; }
+    }
+    .spotplayer-drm-watermark {
+      animation: spotDrmFloat 24s ease-in-out infinite alternate;
+    }
+  </style>
+</head>
+<body class="app-shell antialiased min-h-screen flex flex-col bg-background text-on-surface pb-20 md:pb-0 overflow-x-hidden">
+  <!-- Ambient Lighting Accents -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 right-1/4 h-96 w-96 rounded-full bg-pink-100/50 blur-3xl"></div>
+    <div class="absolute top-1/3 -left-20 h-96 w-96 rounded-full bg-rose-100/30 blur-3xl"></div>
+  </div>
+
+  <!-- PERSISTENT STICKY HEADER (Streamlined Minimalist Apple/Linear Standard) -->
+  <header class="app-header sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-[#debec8]/50 shadow-[0_1px_12px_rgba(210,50,132,0.04)] h-[72px]">
+    <div class="h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo & Identity (RTL Start) -->
+      <a href="index.html" class="flex items-center gap-3 shrink-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d23284]">
+        <img alt="سالن و آکادمی سوگند" width="36" height="36" style="width:36px; height:36px; object-fit:contain;" class="h-8 md:h-9 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgThp5O9f6Tn2uDjsALJrL_AWXJFNmkF7Udx2Gm4XoyYzrIo_j9APD9SnVgvgyqtxWZFeCEHGum8NiA7jWDXAs9UaKcuDXoMdbVaHb6E2A0uQejv8ws7J83ACQtx6Dt3KF8nsTsNqvhfha23KzO7t8RAhfayA2HJ30JxgVjUgJBQD7mbXdeLXirNWW4Zgu8fO1jm2K7Udlqjin26ozTm4e-AeSTXodqzh04z6h158LMIdJPdpGAcX9gw" />
+        <div class="flex flex-col text-right">
+          <span class="text-base font-extrabold text-[#28161d] leading-tight whitespace-nowrap">سالن و آکادمی سوگند</span>
+          <span class="text-xs text-[#574048] font-medium hidden sm:inline whitespace-nowrap">مرکز تخصصی مو، ناخن و مژه</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links (Clean 5 Core Links, Apple/Linear Standard) -->
+      <nav class="hidden lg:flex items-center gap-6 whitespace-nowrap" aria-label="ناوبری اصلی">
+        <a href="index.html" class="text-slate-600 hover:text-[#d23284] px-2 py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors">صفحه اصلی</a>
+        <a href="services.html" class="text-slate-600 hover:text-[#d23284] px-2 py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors">خدمات سالن</a>
+        <a href="shop.html" class="text-slate-600 hover:text-[#d23284] px-2 py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors">فروشگاه هوم‌کر</a>
+        <a href="courses.html" aria-current="page" class="bg-[#d23284]/10 text-[#d23284] px-3 py-1.5 rounded-lg text-sm font-bold whitespace-nowrap shrink-0 transition-colors">آکادمی</a>
+        <a href="gallery.html" class="text-slate-600 hover:text-[#d23284] px-2 py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors">گالری نمونه‌کارها</a>
+      </nav>
+
+      <!-- Clean Action Cluster on the Left (RTL End) -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0 whitespace-nowrap">
+        <!-- Cart Button & Perfect Centered Badge -->
+        <a href="cart.html" aria-label="سبد خرید" title="سبد خرید" class="relative hidden md:inline-flex items-center justify-center w-11 h-11 rounded-xl border border-[#debec8] bg-white hover:bg-[#fff5f8] text-slate-700 hover:text-[#d23284] transition-all shadow-xs shrink-0">
+          <svg width="20" height="20" style="width:20px; height:20px;" class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span class="header-cart-badge absolute -top-1.5 -right-1.5 w-5 h-5 bg-[#d23284] text-white text-[11px] font-bold rounded-full flex items-center justify-center shadow-sm leading-none pointer-events-none font-sans" dir="ltr" style="line-height:1; display:flex; align-items:center; justify-content:center;">۲</span>
+        </a>
+
+        <!-- User Account Button (Clean w-11 h-11 Icon Button) -->
+        <a href="user-dashboard.html" aria-label="حساب کاربری" title="حساب کاربری" class="hidden md:inline-flex items-center justify-center w-11 h-11 rounded-xl border border-[#debec8] bg-white hover:bg-[#fff5f8] text-slate-700 hover:text-[#d23284] transition-all shadow-xs group shrink-0">
+          <svg width="20" height="20" style="width:20px; height:20px;" class="w-5 h-5 text-[#d23284] group-hover:scale-110 transition-transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+        </a>
+
+        <!-- Primary CTA Button: رزرو آنلاین نوبت -->
+        <a href="booking.html" class="hidden md:flex h-10 px-4 rounded-xl text-sm font-medium bg-[#d23284] text-white hover:bg-[#b0246b] transition-all whitespace-nowrap shadow-sm items-center gap-2 shrink-0">
+          <span>رزرو آنلاین نوبت</span>
+          <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobileMenuBtn" data-mobile-menu-btn aria-label="منوی موبایل" onclick="window.toggleMobileNav ? window.toggleMobileNav() : null" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-[#debec8] bg-white hover:bg-[#fff5f8] text-slate-700 hover:text-[#d23284] transition-all shadow-xs shrink-0 cursor-pointer">
+          <span class="material-symbols-outlined text-[24px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+        <!-- Mobile Navigation Drawer Backdrop Overlay -->
+    <div id="mobileNavBackdrop" onclick="window.closeMobileNav ? window.closeMobileNav() : null" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden transition-opacity duration-300 opacity-0 cursor-pointer" aria-hidden="true"></div>
+
+    <!-- Mobile Navigation Drawer Component -->
+    <div id="mobileNavDrawer" class="fixed inset-y-0 right-0 w-80 max-w-[85vw] bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col text-right font-sans" dir="rtl" aria-label="منوی ناوبری موبایل">
+      <!-- Drawer Header: Salon Logo + Close Button (✕) -->
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2.5 rounded-xl no-underline">
+          <img alt="سالن و آکادمی سوگند" width="32" height="32" style="width:32px; height:32px; object-fit:contain;" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgThp5O9f6Tn2uDjsALJrL_AWXJFNmkF7Udx2Gm4XoyYzrIo_j9APD9SnVgvgyqtxWZFeCEHGum8NiA7jWDXAs9UaKcuDXoMdbVaHb6E2A0uQejv8ws7J83ACQtx6Dt3KF8nsTsNqvhfha23KzO7t8RAhfayA2HJ30JxgVjUgJBQD7mbXdeLXirNWW4Zgu8fO1jm2K7Udlqjin26ozTm4e-AeSTXodqzh04z6h158LMIdJPdpGAcX9gw" />
+          <div class="flex flex-col text-right">
+            <span class="text-sm font-extrabold text-[#28161d] leading-tight whitespace-nowrap">سالن و آکادمی سوگند</span>
+            <span class="text-[11px] text-[#574048] font-medium whitespace-nowrap">مرکز تخصصی مو و زیبایی</span>
+          </div>
+        </a>
+        <button id="closeMobileNavBtn" type="button" aria-label="بستن منو" onclick="window.closeMobileNav ? window.closeMobileNav() : null" class="w-9 h-9 rounded-xl flex items-center justify-center text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer text-lg font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- Quick Action: رزرو آنلاین نوبت -->
+      <div class="p-4 pb-2">
+        <a href="booking.html" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#d23284] text-white font-bold text-sm shadow-sm hover:bg-[#b0246b] transition-all no-underline">
+          <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+          <span>رزرو آنلاین نوبت</span>
+        </a>
+      </div>
+
+      <!-- Links List (Scrollable Area) -->
+      <nav class="flex-1 overflow-y-auto px-4 py-2 space-y-1 text-sm font-semibold" aria-label="منوی موبایل">
+        <a href="index.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:text-[#d23284] hover:bg-pink-50 transition-colors no-underline">
+          <span class="material-symbols-outlined text-[20px] text-slate-400">home</span>
+          <span>صفحه اصلی</span>
+        </a>
+        <a href="services.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:text-[#d23284] hover:bg-pink-50 transition-colors no-underline">
+          <span class="material-symbols-outlined text-[20px] text-slate-400">spa</span>
+          <span>خدمات سالن</span>
+        </a>
+        <a href="shop.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:text-[#d23284] hover:bg-pink-50 transition-colors no-underline">
+          <span class="material-symbols-outlined text-[20px] text-slate-400">shopping_bag</span>
+          <span>فروشگاه هوم‌کر</span>
+        </a>
+        <a href="courses.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:text-[#d23284] hover:bg-pink-50 transition-colors no-underline">
+          <span class="material-symbols-outlined text-[20px] text-slate-400">school</span>
+          <span>آکادمی</span>
+        </a>
+        <a href="gallery.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:text-[#d23284] hover:bg-pink-50 transition-colors no-underline">
+          <span class="material-symbols-outlined text-[20px] text-slate-400">photo_library</span>
+          <span>گالری نمونه‌کارها</span>
+        </a>
+        <a href="hair-quiz.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:text-[#d23284] hover:bg-pink-50 transition-colors no-underline">
+          <span class="material-symbols-outlined text-[20px] text-slate-400">psychology_alt</span>
+          <span>تست هوشمند مو</span>
+        </a>
+        <a href="vip-club.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:text-[#d23284] hover:bg-pink-50 transition-colors no-underline">
+          <span class="material-symbols-outlined text-[20px] text-slate-400">loyalty</span>
+          <span>باشگاه مشتریان VIP</span>
+        </a>
+        <a href="blog.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:text-[#d23284] hover:bg-pink-50 transition-colors no-underline">
+          <span class="material-symbols-outlined text-[20px] text-slate-400">menu_book</span>
+          <span>مجله تخصصی</span>
+        </a>
+        <a href="contact.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:text-[#d23284] hover:bg-pink-50 transition-colors no-underline">
+          <span class="material-symbols-outlined text-[20px] text-slate-400">call</span>
+          <span>تماس و شعب</span>
+        </a>
+
+        <div class="my-2 border-t border-slate-100"></div>
+
+        <a href="user-dashboard.html" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-slate-700 hover:text-[#d23284] hover:bg-pink-50 transition-colors no-underline">
+          <span class="material-symbols-outlined text-[20px] text-[#d23284]">account_circle</span>
+          <span>حساب کاربری من</span>
+        </a>
+      </nav>
+
+      <!-- Drawer Footer -->
+      <div class="p-4 border-t border-slate-100 bg-slate-50/60 text-xs text-slate-500 text-center">
+        <span>مرکز تخصصی مو و زیبایی سوگند</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- UNIFIED WORKSPACE MAIN CONTAINER (Apple/Linear Standard) -->
+  <main class="app-main flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 relative z-10">
+    
+    <!-- Top Course Header & Progress Bar Card -->
+    <div class="mb-8 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200/80 shadow-sm text-right space-y-4">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-400">
+        <a class="hover:text-[#d23284] transition-colors" href="index.html">خانه</a>
+        <span class="text-slate-300">/</span>
+        <a class="hover:text-[#d23284] transition-colors" href="courses.html">آکادمی گلس دریم</a>
+        <span class="text-slate-300">/</span>
+        <span class="text-slate-800 font-semibold">پخش آنلاین مسترکلاس تخصصی</span>
+      </nav>
+
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-1.5">
+          <div class="inline-flex items-center gap-1.5 bg-pink-50 border border-pink-100 px-3 py-1 rounded-full text-[#d23284] text-xs font-semibold">
+            <span>🎓</span>
+            <span>مسترکلاس جامع و بین‌المللی نانوریباندینگ و فیلرتراپی مو ۱۴۰۳</span>
+          </div>
+          <h1 id="mainLessonTitle" class="text-xl sm:text-2xl font-bold text-slate-800">
+            جلسه ۴: تکنیک تزریق نانوذرات پروتئین و کالیبراسیون حرارتی اتوکشی
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
+          <!-- Course Progress Bar -->
+          <div class="flex items-center gap-2.5 text-xs text-slate-600 bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-xl shadow-2xs">
+            <span id="courseProgressText" class="font-bold text-[#d23284]">۴۸٪</span>
+            <span>پیشرفت در دوره</span>
+            <div class="w-20 sm:w-28 h-2 rounded-full bg-slate-200 overflow-hidden">
+              <div id="courseProgressBar" class="h-full bg-[#d23284] rounded-full transition-all duration-300" style="width: 48%;"></div>
+            </div>
+          </div>
+
+          <!-- Prev / Next Lesson Navigation Buttons -->
+          <div class="flex items-center gap-2">
+            <button type="button" id="prevLessonBtn" onclick="goToPrevLesson()" class="btn btn-outline h-9 px-3 rounded-xl text-xs font-semibold text-slate-600 border-slate-200 hover:bg-slate-50 flex items-center gap-1 whitespace-nowrap cursor-pointer transition-all">
+              <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              <span>جلسه قبلی</span>
             </button>
-</div>
-</div>
-</div>
-<!-- Tabbed Workspace Below Video -->
-<div class="w-full bg-surface-container-lowest rounded-lg p-space-md sm:p-space-lg shadow-sm flex flex-col gap-space-md">
-<!-- Interactive Tab Headers -->
-<div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-surface-container">
-<button class="tab-btn active px-4 py-2 rounded-full font-label-lg text-label-lg transition-all flex items-center gap-2 bg-primary-container text-on-primary-container shadow-sm" id="tab-btn-notes" onclick="switchCourseTab('notes')">
-<span class="material-symbols-outlined text-[18px]">menu_book</span>
-<span>یادداشت‌ها و جزوه این درس</span>
-</button>
-<button class="tab-btn px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all flex items-center gap-2" id="tab-btn-qa" onclick="switchCourseTab('qa')">
-<span class="material-symbols-outlined text-[18px]">forum</span>
-<span>پرسش و پاسخ با مدرس</span>
-<span class="w-5 h-5 rounded-full bg-surface-container-highest text-primary font-bold text-[11px] flex items-center justify-center">۳</span>
-</button>
-<button class="tab-btn px-4 py-2 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all flex items-center gap-2" id="tab-btn-assignment" onclick="switchCourseTab('assignment')">
-<span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
-<span>پروژه عملی پایان فصل</span>
-<span class="bg-tertiary-fixed text-on-tertiary-fixed text-label-sm font-label-sm px-2 py-0.2 rounded-full">الزامی</span>
-</button>
-</div>
-<!-- Tab 1: Notes & Formula Cheatsheet -->
-<div class="flex flex-col gap-space-md" id="tab-content-notes">
-<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-<div class="p-3.5 rounded-DEFAULT bg-surface-container-low flex flex-col gap-1">
-<span class="font-label-sm text-label-sm text-on-surface-variant">دمای اتو موی دکلره (سطح ۹ و ۱۰)</span>
-<span class="font-headline-sm text-headline-sm text-primary font-bold">۱۷۰ الی ۱۸۰ درجه سانتی‌گراد</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">حداکثر ۵ تا ۷ ضربه آرام و یکدست</span>
-</div>
-<div class="p-3.5 rounded-DEFAULT bg-surface-container-low flex flex-col gap-1">
-<span class="font-label-sm text-label-sm text-on-surface-variant">زاویه لایه‌برداری (Sectioning Angle)</span>
-<span class="font-headline-sm text-headline-sm text-secondary font-bold">۹۰ درجه نسبت به کف سر</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">ضخامت لایه نازک شیشه‌ای (۱ میلی‌متر)</span>
-</div>
-<div class="p-3.5 rounded-DEFAULT bg-surface-container-low flex flex-col gap-1">
-<span class="font-label-sm text-label-sm text-on-surface-variant">فرمول محافظت‌کننده (Plex Booster)</span>
-<span class="font-headline-sm text-headline-sm text-tertiary font-bold">نسبت ۱۰٪ با پروتئین سرد</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">جهت جلوگیری از شوک حرارتی به فلس مو</span>
-</div>
-</div>
-<div class="p-space-md rounded-DEFAULT bg-surface-container-low/70 flex flex-col gap-3">
-<h3 class="font-label-lg text-label-lg font-bold text-on-surface flex items-center gap-2">
-<span class="material-symbols-outlined text-primary text-[20px]">checklist</span>
-              چک‌لیست تجهیزات قبل از شروع کار
-            </h3>
-<ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-body-sm text-body-sm text-on-surface">
-<li class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary text-[18px]">check_box</span>
-<span>اتو موی تیتانیوم نانوسیلور با تنظیم دقیق دیجیتال</span>
-</li>
-<li class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary text-[18px]">check_box</span>
-<span>دستگاه نانواستیم کلاژنه تفنگی با نور آبی هیدروژنه</span>
-</li>
-<li class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary text-[18px]">check_box</span>
-<span>شانه کربن ضد حرارت مقاوم تا ۲۳۰ درجه</span>
-</li>
-<li class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary text-[18px]">check_box</span>
-<span>کلاه میکرو‌میست اوزون‌تراپیک جهت نفوذ عمقی فیلر</span>
-</li>
-</ul>
-</div>
-</div>
-<!-- Tab 2: Q&A With Master (Initially Hidden via JS toggle) -->
-<div class="hidden flex-col gap-space-md" id="tab-content-qa">
-<!-- Existing Questions from peers -->
-<div class="flex flex-col gap-3">
-<!-- QA Item 1 with audio response -->
-<div class="p-space-md rounded-DEFAULT bg-surface-container-low flex flex-col gap-3">
-<div class="flex items-start justify-between gap-3">
-<div class="flex items-center gap-2.5">
-<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center font-bold text-secondary text-label-md">
-                    م.ن
-                  </div>
-<div>
-<span class="font-label-md text-label-md font-bold text-on-surface">مونا ناصری (هنرجوی شیراز)</span>
-<span class="text-on-surface-variant font-label-sm text-label-sm block">۲ ساعت قبل</span>
-</div>
-</div>
-<span class="bg-surface-container text-primary font-label-sm text-label-sm px-2.5 py-0.5 rounded-full">پاسخ مدرس ثبت شد</span>
-</div>
-<p class="font-body-md text-body-md text-on-surface leading-relaxed">
-                استاد پیروزفر عزیز، در موهایی که تست کشسانی شدیداً منفیه و مو پودر میشه، آیا مجاز به استفاده از باد گرم سشوار قبل از اتوکشی ملایم هستیم؟
-              </p>
-<!-- Master Voice Response -->
-<div class="p-3 bg-surface-container-lowest rounded-DEFAULT flex items-center justify-between gap-3">
-<div class="flex items-center gap-3">
-<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">mic</span>
-</div>
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm font-bold text-primary">پاسخ صوتی استاد مهسا پیروزفر</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">مدت: ۱ دقیقه و ۲۴ ثانیه</span>
-</div>
-</div>
-<!-- Mini voice player mock -->
-<div class="flex items-center gap-2">
-<button class="w-8 h-8 rounded-full bg-surface-container-high hover:bg-primary-container hover:text-on-primary-container text-primary flex items-center justify-center transition-colors">
-<span class="material-symbols-outlined text-[18px]">play_arrow</span>
-</button>
-<div class="w-24 h-1.5 bg-surface-container-high rounded-full overflow-hidden hidden sm:block">
-<div class="w-1/3 h-full bg-primary rounded-full"></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- New Question Submission Box -->
-<div class="p-space-md rounded-DEFAULT bg-surface-container-high/40 flex flex-col gap-3">
-<span class="font-label-lg text-label-lg font-bold text-on-surface">ثبت سوال جدید از مستر</span>
-<textarea class="w-full p-3 rounded-DEFAULT bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:ring-2 focus:ring-primary/40 resize-none" placeholder="سوال تخصصی خود را پیرامون این تکنیک مطرح کنید..." rows="3"></textarea>
-<div class="flex flex-wrap items-center justify-between gap-2">
-<button class="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary font-label-md text-label-md">
-<span class="material-symbols-outlined text-[18px]">add_photo_alternate</span>
-                ضمیمه عکس تمرین یا بافت مو
-              </button>
-<button class="px-5 py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm hover:opacity-90 transition-opacity">
-                ارسال پیام برای استاد
-              </button>
-</div>
-</div>
-</div>
-<!-- Tab 3: End of Module Assignment (Initially Hidden via JS toggle) -->
-<div class="hidden flex-col gap-space-md" id="tab-content-assignment">
-<div class="flex flex-col gap-2">
-<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">تمرین عملی فصل دوم: تقسیم‌بندی و اتوکشی مدل زنده</h3>
-<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-              جهت بازگشایی فصل سوم (تشخیص متریال اورجینال)، یک ویدیوی کوتاه ۶۰ ثانیه‌ای از نحوه تقسیم‌بندی ۴ قسمتی و زاویه مچ دست در اتوکشی موهای آسیب‌دیده ارسال کنید.
-            </p>
-</div>
-<!-- Upload Dropzone -->
-<div class="w-full p-8 rounded-lg bg-surface-container-low flex flex-col items-center justify-center text-center gap-3 cursor-pointer hover:bg-surface-container transition-colors">
-<div class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed shadow-sm">
-<span class="material-symbols-outlined text-[28px]">cloud_upload</span>
-</div>
-<div class="flex flex-col gap-0.5">
-<span class="font-label-lg text-label-lg font-bold text-on-surface">ویدیو یا تصاویر تمرین را اینجا رها کنید</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">فرمت‌های مجاز: MP4, MOV, JPG تا سقف ۱۰۰ مگابایت</span>
-</div>
-<button class="mt-2 px-5 py-2 rounded-full bg-surface-container-lowest text-primary font-label-md text-label-md shadow-sm hover:shadow transition-shadow">
-              انتخاب فایل از دستگاه
+            <button type="button" id="nextLessonBtn" onclick="goToNextLesson()" class="btn btn-primary h-9 px-3.5 rounded-xl text-xs font-semibold shadow-xs flex items-center gap-1 whitespace-nowrap cursor-pointer transition-all">
+              <span id="nextLessonBtnText">جلسه بعدی</span>
+              <span class="material-symbols-outlined text-[16px]" id="nextLessonBtnIcon">arrow_back</span>
             </button>
-</div>
-</div>
-</div>
-</div>
-<!-- Left Column: Syllabus & Course Curriculum Navigation (4 cols) -->
-<div class="lg:col-span-4 flex flex-col gap-space-md">
-<!-- Progress Ring Overview Card -->
-<div class="p-space-md sm:p-space-lg rounded-lg bg-surface-container-lowest shadow-sm flex items-center gap-space-md">
-<!-- Circular Progress Ring SVG -->
-<div class="relative w-20 h-20 shrink-0 flex items-center justify-center">
-<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
-<path class="text-surface-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
-<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="28, 100" stroke-linecap="round" stroke-width="3.5"></path>
-</svg>
-<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
-<span class="font-headline-sm text-headline-sm font-bold text-on-surface leading-none">۲۸٪</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant scale-90">پیشرفت</span>
-</div>
-</div>
-<div class="flex flex-col gap-1">
-<span class="font-label-sm text-label-sm text-primary font-bold">وضعیت تحصیلی هنرجو</span>
-<span class="font-label-lg text-label-lg font-bold text-on-surface">سارا افشار</span>
-<span class="font-body-sm text-body-sm text-on-surface-variant">۴ جلسه پاس شده از ۱۸ جلسه</span>
-</div>
-</div>
-<!-- Curriculum Accordion Chapters -->
-<div class="rounded-lg bg-surface-container-lowest p-space-md shadow-sm flex flex-col gap-3">
-<div class="flex items-center justify-between px-1 mb-1">
-<span class="font-headline-sm text-headline-sm font-bold text-on-surface">سرفصل‌های آموزشی دوره</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">۵ فصل</span>
-</div>
-<!-- Chapter 1 (Completed) -->
-<div class="rounded-DEFAULT bg-surface-container-low overflow-hidden">
-<button class="w-full p-3.5 flex items-center justify-between text-right hover:bg-surface-container transition-colors" onclick="toggleAccordion('ch1')">
-<div class="flex items-center gap-2.5">
-<span class="w-6 h-6 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[16px]">done</span>
-</span>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold text-on-surface">فصل ۱: فیزیولوژی و آسیب‌شناسی بافت مو</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">۴ جلسه | تکمیل شده</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-[20px] text-on-surface-variant transition-transform" id="ch1-icon">expand_more</span>
-</button>
-<div class="hidden flex-col p-2 pt-0 gap-1 font-body-sm text-body-sm text-on-surface" id="ch1-content">
-<div class="p-2 rounded flex items-center justify-between hover:bg-surface-container-lowest transition-colors">
-<span class="flex items-center gap-2 text-on-surface-variant line-through">۱. آناتومی کوتیکول و کورتکس مو</span>
-<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
-</div>
-<div class="p-2 rounded flex items-center justify-between hover:bg-surface-container-lowest transition-colors">
-<span class="flex items-center gap-2 text-on-surface-variant line-through">۲. تست کشسانی (Elasticity) دقیق</span>
-<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
-</div>
-<div class="p-2 rounded flex items-center justify-between hover:bg-surface-container-lowest transition-colors">
-<span class="flex items-center gap-2 text-on-surface-variant line-through">۳. مقیاس PH و خنثی‌سازی اسیدی</span>
-<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
-</div>
-<div class="p-2 rounded flex items-center justify-between hover:bg-surface-container-lowest transition-colors">
-<span class="flex items-center gap-2 text-on-surface-variant line-through">۴. کوییز پایان فصل اول</span>
-<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
-</div>
-</div>
-</div>
-<!-- Chapter 2 (Active - Now Playing) -->
-<div class="rounded-DEFAULT bg-surface-container-high/60 overflow-hidden shadow-xs">
-<button class="w-full p-3.5 flex items-center justify-between text-right bg-surface-container-high" onclick="toggleAccordion('ch2')">
-<div class="flex items-center gap-2.5">
-<span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 animate-pulse">
-<span class="material-symbols-outlined text-[14px]">play_arrow</span>
-</span>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold text-primary">فصل ۲: ابزارشناسی و تکنیک دمای اتوکشی</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">۵ جلسه | در حال مشاهده جلسه ۴</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-[20px] text-primary transition-transform rotate-180" id="ch2-icon">expand_more</span>
-</button>
-<div class="flex flex-col p-2.5 gap-1.5 font-body-sm text-body-sm" id="ch2-content">
-<div class="p-2 rounded flex items-center justify-between bg-surface-container-lowest/60">
-<span class="flex items-center gap-2 text-on-surface">جلسه ۱: انتخاب اتو مو و صفحه‌های سرامیک/تیتانیوم</span>
-<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
-</div>
-<div class="p-2 rounded flex items-center justify-between bg-surface-container-lowest/60">
-<span class="flex items-center gap-2 text-on-surface">جلسه ۲: کاربرد تفنگ نانواستیم و ذرات بخار هیدروژنه</span>
-<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
-</div>
-<div class="p-2 rounded flex items-center justify-between bg-surface-container-lowest/60">
-<span class="flex items-center gap-2 text-on-surface">جلسه ۳: سرعت حرکت اتو و اثر آن بر خشکی کورتکس</span>
-<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
-</div>
-<!-- CURRENT LESSON -->
-<div class="p-2.5 rounded-DEFAULT bg-primary text-on-primary shadow-sm flex items-center justify-between">
-<span class="flex items-center gap-2 font-bold">
-<span class="material-symbols-outlined text-[18px]">play_circle</span>
-                جلسه ۴: تکنیک موی دکلره شدید (در حال پخش)
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main 12-Column LMS Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Right Main (8 Cols in RTL): Video Player & Tabs -->
+      <div class="lg:col-span-8 space-y-6 text-right">
+        
+        <!-- کانتینر اصلی پلیر با واترمارک متحرک امنیتی -->
+        <div id="videoContainer" class="relative w-full aspect-video bg-slate-950 rounded-3xl overflow-hidden shadow-2xl border border-slate-800 group select-none">
+          <!-- ویدیو پوستر یا تگ ویدیو -->
+          <img id="videoPoster" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP18oyxlaMJtsRx1i6b6tPfxzpnvAU2tUhNQR0yoU5Zy27YiHq0TPz9RBhgd9MkdqCEPBh93OvVd4-ZOWcZQ3_IAivmHNqJsG34tKXMkTpuBn99UAaQ2gKKjOfDfbUnI-B1LqVuxUOiAzuHThxjdEE7_hk9a2tXLL4gaE33u7Qaup78p9BIMrLEQYiTlnW-muZgQrTJMP1Vr7Pi4nRWbU3cxEqn4MT8nOh8OdzZZYB" alt="مسترکلاس تخصصی" class="w-full h-full object-cover opacity-90 group-hover:scale-101 transition-transform duration-700">
+          
+          <!-- واترمارک امنیتی لایسنس هنرجو -->
+          <div id="drmWatermark" class="spotplayer-drm-watermark absolute top-4 left-4 z-20 bg-black/60 backdrop-blur-md text-slate-300 text-[11px] font-mono px-3 py-1 rounded-lg border border-white/10 pointer-events-none" dir="ltr">
+            USER: SARA-9842 | SPOTPLAYER DRM
+          </div>
+
+          <!-- Live Playing Status Badge -->
+          <div id="playingBadge" class="hidden absolute top-4 right-4 bg-emerald-500/90 backdrop-blur-md text-white text-[11px] font-bold px-3 py-1 rounded-full flex items-center gap-1.5 z-20 shadow-md">
+            <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+            <span>در حال پخش مسترکلاس...</span>
+          </div>
+
+          <!-- دکمه بزرگ پخش وسط صفحه -->
+          <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+            <button type="button" id="centerPlayBtn" onclick="togglePlayPause()" aria-label="پخش یا توقف ویدیو" class="pointer-events-auto w-20 h-20 rounded-full bg-[#d23284]/90 backdrop-blur-md text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer border border-white/20">
+              <span id="centerPlaySvg">
+                <svg class="w-8 h-8 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
               </span>
-<span class="text-label-sm font-label-sm opacity-90">۳۵ دقیقه</span>
-</div>
-<div class="p-2 rounded flex items-center justify-between text-on-surface-variant hover:text-on-surface transition-colors cursor-pointer">
-<span class="flex items-center gap-2">جلسه ۵: پروژه عملی ویدیویی پایان فصل</span>
-<span class="material-symbols-outlined text-[16px]">lock_clock</span>
-</div>
-</div>
-</div>
-<!-- Chapter 3 (Locked) -->
-<div class="rounded-DEFAULT bg-surface-container-low/60 p-3.5 flex items-center justify-between opacity-75">
-<div class="flex items-center gap-2.5">
-<span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
-<span class="material-symbols-outlined text-[15px]">lock</span>
-</span>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold text-on-surface">فصل ۳: کاتالوگ‌خوانی مواد و تشخیص فیک</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">۳ جلسه | قفل تا اتمام فصل ۲</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-[18px] text-outline">chevron_left</span>
-</div>
-<!-- Chapter 4 (Locked) -->
-<div class="rounded-DEFAULT bg-surface-container-low/60 p-3.5 flex items-center justify-between opacity-75">
-<div class="flex items-center gap-2.5">
-<span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
-<span class="material-symbols-outlined text-[15px]">lock</span>
-</span>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold text-on-surface">فصل ۴: نانوبوتاکس و کوکتل‌تراپی ترکیبی</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">۴ جلسه | قفل</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-[18px] text-outline">chevron_left</span>
-</div>
-<!-- Chapter 5 (Locked) -->
-<div class="rounded-DEFAULT bg-surface-container-low/60 p-3.5 flex items-center justify-between opacity-75">
-<div class="flex items-center gap-2.5">
-<span class="w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
-<span class="material-symbols-outlined text-[15px]">lock</span>
-</span>
-<div class="flex flex-col">
-<span class="font-label-md text-label-md font-bold text-on-surface">فصل ۵: آزمون و شرایط مدرک بین‌المللی</span>
-<span class="font-label-sm text-label-sm text-on-surface-variant">۲ جلسه | قفل</span>
-</div>
-</div>
-<span class="material-symbols-outlined text-[18px] text-outline">chevron_left</span>
-</div>
-</div>
-<!-- Certificate Unlock Milestone Card -->
-<div class="relative overflow-hidden rounded-lg p-space-md bg-gradient-to-br from-surface-container-high via-surface-container-low to-surface-container-lowest shadow-sm flex flex-col gap-3">
-<div class="flex items-center gap-3">
-<div class="w-12 h-12 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-[26px]">workspace_premium</span>
-</div>
-<div class="flex flex-col">
-<span class="font-label-sm text-label-sm text-secondary font-bold">گواهی‌نامه رسمی آکادمی</span>
-<span class="font-label-lg text-label-lg font-bold text-on-surface">مدرک مستری دارای هولوگرام و QR کد</span>
-</div>
-</div>
-<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-          پس از تکمیل ۱۰۰٪ دوره‌ها و تایید پروژه عملی توسط سرکار خانم پیروزفر، مدرک رسمی دارای کد رجیستری آنلاین فعال خواهد شد.
-        </p>
-<div class="p-2.5 rounded-DEFAULT bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-between font-label-sm text-label-sm">
-<span class="text-on-surface-variant">پیش‌نیاز:</span>
-<span class="font-bold text-primary">آپلود تاییدیه پروژه فصل ۵</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Inline JavaScript for micro-interactions -->
-<script>
-  function switchCourseTab(tabKey) {
-    const tabs = ['notes', 'qa', 'assignment'];
-    tabs.forEach(key => {
-      const btn = document.getElementById('tab-btn-' + key);
-      const content = document.getElementById('tab-content-' + key);
-      if (key === tabKey) {
-        btn.classList.add('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
-        btn.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-low');
-        content.classList.remove('hidden');
-        content.classList.add('flex');
+            </button>
+          </div>
+
+          <!-- نوار کنترل پایین پلیر (تک‌خطی و کاملاً منظم) -->
+          <div class="absolute inset-x-0 bottom-0 z-30 bg-gradient-to-t from-black/95 via-black/70 to-transparent pt-8 pb-4 px-5 flex flex-col gap-2.5">
+            
+            <!-- نوار اسلایدر زمان (Seekbar) -->
+            <div class="relative w-full h-2 bg-white/20 rounded-full cursor-pointer group/bar flex items-center" id="videoTimelineContainer" title="کلیک جهت پرش در ویدیو">
+              <div id="videoProgressFill" class="absolute h-full bg-[#d23284] rounded-full transition-all duration-150" style="width: 15%;"></div>
+              <input type="range" id="videoSeekbar" min="0" max="100" value="15" oninput="seekVideoSlider(this.value)" class="absolute inset-0 w-full opacity-0 cursor-pointer z-20">
+              <div id="videoSeekbarThumb" class="absolute w-3.5 h-3.5 bg-white rounded-full shadow-md scale-0 group-hover/bar:scale-100 transition-transform pointer-events-none -translate-x-1/2" style="left: 15%;"></div>
+            </div>
+
+            <!-- دکمه‌ها و اطلاعات راست و چپ -->
+            <div class="flex items-center justify-between text-white text-xs font-medium">
+              
+              <!-- سمت راست: پخش/توقف، صدا و تایمر -->
+              <div class="flex items-center gap-4">
+                <button type="button" id="playerPlayPauseBtn" onclick="togglePlayPause()" class="hover:text-[#d23284] transition-colors cursor-pointer p-1" title="پخش / توقف (Space)">
+                  <span id="playerPlayPauseIcon">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </button>
+                <div class="flex items-center gap-1.5 text-slate-300">
+                  <button type="button" onclick="toggleMute()" class="hover:text-white transition-colors cursor-pointer p-0.5" title="قطع / وصل صدا (M)">
+                    <span id="volumeIconSpan">
+                      <svg class="w-4 h-4 text-slate-400 hover:text-white transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                    </span>
+                  </button>
+                  <input type="range" id="volumeSlider" min="0" max="100" value="80" oninput="changeVolume(this.value)" class="w-16 h-1 bg-white/30 rounded-lg appearance-none cursor-pointer accent-[#d23284]" title="میزان صدا">
+                </div>
+                <span id="videoTimerText" class="font-mono text-slate-300 text-[11px]" dir="ltr">۰۴:۱۲ / ۲۴:۲۰</span>
+              </div>
+
+              <!-- سمت چپ: سرعت، کیفیت و تمام‌صفحه -->
+              <div class="flex items-center gap-3">
+                <button type="button" id="playbackSpeedBtn" onclick="cyclePlaybackSpeed()" class="bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg text-[11px] font-bold font-mono transition-colors cursor-pointer" title="تغییر سرعت پخش">
+                  1x
+                </button>
+                <span class="bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 px-2 py-0.5 rounded text-[10px] font-bold whitespace-nowrap">
+                  HD 1080p
+                </span>
+                <button type="button" id="playerFullscreenBtn" onclick="toggleFullscreen()" class="hover:text-[#d23284] transition-colors cursor-pointer p-1" title="حالت تمام‌صفحه (F)">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Interactive Tabs Below Video Player -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-6">
+          
+          <!-- Tab Navigation Header -->
+          <div class="flex items-center gap-2 border-b border-slate-100 pb-3 overflow-x-auto scrollbar-none">
+            <button type="button" class="tab-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-[#d23284] text-white hover:bg-[#b0246b] shadow-xs whitespace-nowrap transition-all cursor-pointer" id="tab-btn-notes" onclick="switchCourseTab('notes')">
+              جزوه و یادداشت‌های جلسه
+            </button>
+            <button type="button" class="tab-btn px-4 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] whitespace-nowrap transition-all cursor-pointer" id="tab-btn-qa" onclick="switchCourseTab('qa')">
+              <span>پرسش و پاسخ با استاد</span>
+              <span class="mr-1 font-bold" id="qaTabCounter">(۱۴)</span>
+            </button>
+            <button type="button" class="tab-btn px-4 py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-[#fff5f8] hover:border-[#d23284] hover:text-[#d23284] whitespace-nowrap transition-all cursor-pointer" id="tab-btn-assignment" onclick="switchCourseTab('assignment')">
+              ارسال تمرین عملی روی مدل
+            </button>
+          </div>
+
+          <!-- TAB CONTENT 1: NOTES & PERSONAL STUDENT NOTE TAKER (Default Visible) -->
+          <div class="space-y-6" id="tab-content-notes">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+              
+              <!-- Right Col: Technical Lesson Bullet Points & Downloadable PDF Box -->
+              <div class="space-y-4">
+                <div class="space-y-2">
+                  <h3 id="lessonNotesTitle" class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px] text-[#d23284]">menu_book</span>
+                    <span>نکات کلیدی و پروتکل اجرایی این جلسه:</span>
+                  </h3>
+                  <div id="lessonNotesList" class="space-y-2 text-xs text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <p>۱. دمای اتوکشی برای موهای دکلره شده آسیب‌دیده هرگز نباید از ۱۹۰ درجه سانتی‌گراد تجاوز کند.</p>
+                    <p>۲. قبل از اتوکشی حتماً اطمینان حاصل کنید موها تا ۸۵٪ با باد سشوار خشک شده باشند (رطوبت اضافی باعث پخته شدن تار مو می‌شود).</p>
+                    <p>۳. ضخامت لایه‌های جدا شده برای اتوکشی نباید بیشتر از ۰.۵ سانتی‌متر باشد تا حرارت به صورت یکدست به تمام تارها برسد.</p>
+                  </div>
+                </div>
+
+                <!-- Downloadable PDF Formula Sheet Card -->
+                <div class="p-4 rounded-xl bg-pink-50/70 border border-pink-200 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg bg-[#d23284] text-white flex items-center justify-center font-bold shrink-0 shadow-xs">
+                      <span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+                    </div>
+                    <div>
+                      <h4 class="text-xs font-bold text-slate-800">جزوه PDF فرمولاسیون و جدول دما</h4>
+                      <p class="text-[11px] text-slate-500">حجم فایل: ۲.۴ مگابایت • نگارش دکتر سوگند</p>
+                    </div>
+                  </div>
+                  <button type="button" onclick="downloadLessonPDF()" class="btn btn-outline h-8 px-3 rounded-lg text-xs font-bold text-[#d23284] border-[#d23284] hover:bg-[#d23284] hover:text-white transition-all shrink-0 cursor-pointer flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">download</span>
+                    <span>دانلود جزوه</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Left Col: Personal Student Timestamped Note Box -->
+              <div class="space-y-4 bg-white p-4 rounded-xl border border-slate-200">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px] text-amber-500">edit_note</span>
+                    <span>ثبت یادداشت شخصی شما:</span>
+                  </h4>
+                  <span id="currentNoteTimestamp" class="text-[11px] font-bold text-[#d23284] bg-pink-50 px-2 py-0.5 rounded-md border border-pink-100">
+                    ثبت در زمان: ۰۴:۱۲
+                  </span>
+                </div>
+
+                <div class="space-y-2">
+                  <textarea id="studentNoteInput" rows="2" placeholder="نکته مهم استاد در این ثانیه از ویدیو را یادداشت کنید..." class="w-full p-2.5 rounded-xl border border-slate-300 text-xs text-slate-900 bg-white focus:ring-2 focus:ring-[#d23284] focus:outline-none"></textarea>
+                  <button type="button" onclick="saveStudentNote()" class="btn btn-primary h-8 w-full rounded-lg text-xs font-bold shadow-xs flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span class="material-symbols-outlined text-[16px]">bookmark_add</span>
+                    <span>ذخیره یادداشت در پرونده آموزشی</span>
+                  </button>
+                </div>
+
+                <!-- Saved Notes List -->
+                <div class="space-y-2 pt-2 border-t border-slate-100">
+                  <span class="block text-[11px] font-bold text-slate-500">یادداشت‌های ذخیره‌شده شما:</span>
+                  <div id="savedNotesContainer" class="space-y-2 max-h-36 overflow-y-auto pr-1">
+                    <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-100 flex items-start justify-between gap-2 text-xs">
+                      <div>
+                        <span class="font-bold text-[#d23284] text-[11px]">زمان ۰۲:۴۵:</span>
+                        <p class="text-slate-700 text-[11px] mt-0.5">درجه حرارت اتو برای موهای دکلره گرید ۴ حتماً ۱۸۵ درجه باشد نه بیشتر.</p>
+                      </div>
+                      <span class="material-symbols-outlined text-slate-300 text-[16px]">check_circle</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB CONTENT 2: Q&A WITH INSTRUCTOR (Hidden by Default) -->
+          <div class="hidden space-y-6" id="tab-content-qa">
+            
+            <!-- Ask Instructor Form -->
+            <div class="p-4 rounded-xl bg-pink-50/40 border border-pink-100 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[#d23284] text-[20px]">contact_support</span>
+                <h3 class="text-xs font-bold text-slate-800">طرح پرسش فنی از استاد سوگند احمدی:</h3>
+              </div>
+              <textarea id="askQuestionInput" rows="2" placeholder="سوال خود را با ذکر دقیق جزئیات جنس مو و نوع مواد مطرح فرمایید..." class="w-full p-3 rounded-xl border border-slate-300 text-xs text-slate-900 bg-white focus:ring-2 focus:ring-[#d23284] focus:outline-none"></textarea>
+              <div class="flex justify-end">
+                <button type="button" onclick="submitInstructorQuestion()" class="btn btn-primary h-8 px-4 rounded-lg text-xs font-bold shadow-xs flex items-center gap-1.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]">send</span>
+                  <span>ارسال سوال برای استاد</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Q&A Thread List -->
+            <div class="space-y-3" id="qaThreadList">
+              
+              <!-- Question 1 -->
+              <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-2.5">
+                <div class="flex justify-between items-center font-bold text-slate-800 text-xs">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-pink-100 text-[#d23284] flex items-center justify-center font-bold text-[11px]">ف‌م</div>
+                    <span>فاطمه موسوی (هنرجوی دوره VIP)</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400 font-normal">دیروز</span>
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed font-medium">
+                  «اگر مو دکلره پایه ۹ و بسیار نازک باشه، اتوکشی رو چند بار تکرار کنیم تا آسیب نبینه؟»
+                </p>
+                <!-- Instructor Verified Response -->
+                <div class="p-3 rounded-lg bg-pink-50/70 border border-pink-100 text-xs space-y-1">
+                  <div class="flex items-center gap-1.5 font-bold text-[#d23284]">
+                    <span class="material-symbols-outlined text-[16px]">verified</span>
+                    <span>پاسخ استاد سوگند احمدی (مدرس رسمی QAL):</span>
+                  </div>
+                  <p class="text-slate-700 text-[11px] leading-relaxed">
+                    در موهای پایه ۹ با تخلخل بالا، دما نباید از ۱۹۰ درجه تجاوز کند و تعداد دفعات اتوکشی حداکثر ۶ الی ۸ بار با کشش ملایم و مکث ۲ ثانیه‌ای در ریشه و حرکت یکنواخت در ساقه است.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Question 2 -->
+              <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-2.5">
+                <div class="flex justify-between items-center font-bold text-slate-800 text-xs">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-[11px]">ز‌ح</div>
+                    <span>زهرا حسینی</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400 font-normal">۳ روز پیش</span>
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed font-medium">
+                  «آیا قبل از براشینگ استفاده از پروتئین کلاژن به عنوان لایه محافظتی الزامی است؟»
+                </p>
+                <div class="p-3 rounded-lg bg-pink-50/70 border border-pink-100 text-xs space-y-1">
+                  <div class="flex items-center gap-1.5 font-bold text-[#d23284]">
+                    <span class="material-symbols-outlined text-[16px]">verified</span>
+                    <span>پاسخ استاد سوگند احمدی:</span>
+                  </div>
+                  <p class="text-slate-700 text-[11px] leading-relaxed">
+                    بله کاملاً؛ در تکنیک نانوریباندینگ حتماً باید یک لایه پروتئین هیدرولیز شده قبل از اعمال حرارت جهت پر کردن منافذ متخلخل کوتیکول اسپری شود تا تار مو کات نشود.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Question 3 -->
+              <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-2xs space-y-2.5">
+                <div class="flex justify-between items-center font-bold text-slate-800 text-xs">
+                  <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-[11px]">س‌ن</div>
+                    <span>سمیرا نادری</span>
+                  </div>
+                  <span class="text-[11px] text-slate-400 font-normal">۵ روز پیش</span>
+                </div>
+                <p class="text-xs text-slate-700 leading-relaxed font-medium">
+                  «تست کشسانی خیس رو دقیقاً روی چند تار مو انجام بدیم تا الاستیسیته واقعی مشخص بشه؟»
+                </p>
+                <div class="p-3 rounded-lg bg-pink-50/70 border border-pink-100 text-xs space-y-1">
+                  <div class="flex items-center gap-1.5 font-bold text-[#d23284]">
+                    <span class="material-symbols-outlined text-[16px]">verified</span>
+                    <span>پاسخ استاد سوگند احمدی:</span>
+                  </div>
+                  <p class="text-slate-700 text-[11px] leading-relaxed">
+                    حداقل ۵ تا ۱۰ تار مو از ۳ ناحیه مختلف سر (پشت سر، تاج سر و شقیقه‌ها) به صورت مرطوب تست شود تا میانگین کشسانی کل مو دقیق ارزیابی گردد.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- TAB CONTENT 3: PRACTICAL MODEL ASSIGNMENT UPLOADER (Hidden by Default) -->
+          <div class="hidden space-y-6" id="tab-content-assignment">
+            
+            <!-- Explanatory Banner -->
+            <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 flex items-start gap-3">
+              <span class="material-symbols-outlined text-amber-600 text-[22px] shrink-0 mt-0.5">verified_user</span>
+              <div class="text-xs text-amber-900 leading-relaxed">
+                <h4 class="font-bold mb-1">الزام تایید تکلیف عملی جهت شرکت در آزمون نهایی QAL</h4>
+                <p>ارسال تصاویر باکیفیت قبل و بعد مدل زنده و ثبت مقادیر مصرفی، توسط سرکار خانم سوگند احمدی بررسی و نمره‌گذاری می‌شود.</p>
+              </div>
+            </div>
+
+            <!-- Previous Assignment Status Badge -->
+            <div id="assignmentStatusBox" class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between text-xs text-emerald-800 transition-all">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-emerald-600 text-[18px]">check_circle</span>
+                <span class="font-bold">وضعیت تمرین جلسه ۳: تایید شده توسط استاد سوگند (نمره عملی: ۹۵ از ۱۰۰)</span>
+              </div>
+              <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2.5 py-0.5 rounded-full">عالی</span>
+            </div>
+
+            <!-- Upload Form -->
+            <form id="assignmentForm" class="space-y-5 text-xs" novalidate>
+              
+              <!-- Two Refined Interactive Dropzones (Apple-grade) -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                
+                <!-- Dropzone 1: Before Photo -->
+                <div class="space-y-1.5 text-right">
+                  <label class="block font-bold text-slate-700">۱. عکس قبل از کار (موی آسیب‌دیده مدل) *</label>
+                  
+                  <div class="upload-dropzone relative p-6 rounded-2xl border-2 border-dashed border-[#debec8] bg-[#fffafb] hover:bg-[#fff0f6] hover:border-[#d23284] text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center min-h-[180px] group" id="assign-dropzone-before">
+                    <input type="file" accept="image/*" class="hidden" id="assign-input-before" />
+                    
+                    <!-- Empty State -->
+                    <div class="empty-state flex flex-col items-center justify-center space-y-2 pointer-events-none">
+                      <div class="w-13 h-13 rounded-2xl bg-gradient-to-br from-pink-50 to-[#ffd9e4]/50 text-[#d23284] flex items-center justify-center shadow-xs ring-4 ring-[#d23284]/15 group-hover:scale-110 group-hover:ring-[#d23284]/30 transition-all duration-200">
+                        <span class="material-symbols-outlined text-[26px]">add_photo_alternate</span>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800 block group-hover:text-[#d23284] transition-colors">انتخاب تصویر قبل از احیا</span>
+                      <span class="text-[11px] text-slate-400">فرمت‌های JPG، PNG (حداکثر ۵MB)</span>
+                      <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-medium">موی خام بدون اتوکشی</span>
+                    </div>
+
+                    <!-- Preview State -->
+                    <div class="preview-state hidden w-full flex flex-col items-center justify-center space-y-2">
+                      <div class="relative w-24 h-24 rounded-xl overflow-hidden border-2 border-emerald-400 shadow-md bg-white flex items-center justify-center shrink-0">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3C/svg%3E" alt="تصویر قبل از کار" class="preview-img w-full h-full object-cover" id="assign-preview-before" />
+                      </div>
+                      <div class="text-xs font-bold text-emerald-700 flex items-center justify-center gap-1">
+                        <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                        <span>تصویر قبل ثبت شد</span>
+                      </div>
+                      <p class="file-name text-[11px] text-slate-600 font-mono truncate max-w-[150px] dir-ltr text-center" id="assign-filename-before"></p>
+                      <button type="button" class="remove-assign-btn text-[11px] font-bold text-rose-600 hover:text-rose-800 hover:underline pt-1 cursor-pointer flex items-center gap-1" data-target="before">
+                        <span class="material-symbols-outlined text-[14px]">delete</span>
+                        <span>حذف / تغییر تصویر</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Dropzone 2: After Photo -->
+                <div class="space-y-1.5 text-right">
+                  <label class="block font-bold text-slate-700">۲. عکس بعد از اتوکشی و شستشو (شاین شیشه‌ای) *</label>
+                  
+                  <div class="upload-dropzone relative p-6 rounded-2xl border-2 border-dashed border-[#debec8] bg-[#fffafb] hover:bg-[#fff0f6] hover:border-[#d23284] text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center min-h-[180px] group" id="assign-dropzone-after">
+                    <input type="file" accept="image/*" class="hidden" id="assign-input-after" />
+                    
+                    <!-- Empty State -->
+                    <div class="empty-state flex flex-col items-center justify-center space-y-2 pointer-events-none">
+                      <div class="w-13 h-13 rounded-2xl bg-gradient-to-br from-pink-50 to-[#ffd9e4]/50 text-[#d23284] flex items-center justify-center shadow-xs ring-4 ring-[#d23284]/15 group-hover:scale-110 group-hover:ring-[#d23284]/30 transition-all duration-200">
+                        <span class="material-symbols-outlined text-[26px]">auto_fix_high</span>
+                      </div>
+                      <span class="text-xs font-bold text-slate-800 block group-hover:text-[#d23284] transition-colors">انتخاب تصویر نتیجه کار</span>
+                      <span class="text-[11px] text-slate-400">عکاسی با نور طبیعی یا رینگ‌لایت</span>
+                      <span class="px-2 py-0.5 rounded-full bg-pink-50 text-[#d23284] text-[10px] font-semibold">شاین نهایی بعد از آبکشی</span>
+                    </div>
+
+                    <!-- Preview State -->
+                    <div class="preview-state hidden w-full flex flex-col items-center justify-center space-y-2">
+                      <div class="relative w-24 h-24 rounded-xl overflow-hidden border-2 border-emerald-400 shadow-md bg-white flex items-center justify-center shrink-0">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3C/svg%3E" alt="تصویر بعد از کار" class="preview-img w-full h-full object-cover" id="assign-preview-after" />
+                      </div>
+                      <div class="text-xs font-bold text-emerald-700 flex items-center justify-center gap-1">
+                        <span class="material-symbols-outlined text-[16px]">check_circle</span>
+                        <span>تصویر نتیجه ثبت شد</span>
+                      </div>
+                      <p class="file-name text-[11px] text-slate-600 font-mono truncate max-w-[150px] dir-ltr text-center" id="assign-filename-after"></p>
+                      <button type="button" class="remove-assign-btn text-[11px] font-bold text-rose-600 hover:text-rose-800 hover:underline pt-1 cursor-pointer flex items-center gap-1" data-target="after">
+                        <span class="material-symbols-outlined text-[14px]">delete</span>
+                        <span>حذف / تغییر تصویر</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Technical Formula Inputs -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label for="assignmentFormulaInput" class="block font-bold text-slate-700">ترکیب و گرم مواد مصرفی هنرجو *</label>
+                  <input type="text" id="assignmentFormulaInput" value="۶۰ گرم نانوپروتئین + ۱۰ گرم پلکس شماره ۱" required placeholder="مثلاً: ۵۰ گرم کراتین فلوراکتیو + ۱۰ گرم بوتاکس" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-xs bg-slate-50 text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#d23284]/20 focus:border-[#d23284] focus:outline-none transition-all" />
+                </div>
+                <div class="space-y-1.5">
+                  <label for="assignmentTempInput" class="block font-bold text-slate-700">دمای اتوکشی و تعداد کشش *</label>
+                  <input type="text" id="assignmentTempInput" value="۲۰۰ درجه سانتی‌گراد - ۱۲ بار کشش" required placeholder="مثلاً: ۱۹۰ درجه - ۸ بار کشش" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-xs bg-slate-50 text-slate-900 focus:bg-white focus:ring-2 focus:ring-[#d23284]/20 focus:border-[#d23284] focus:outline-none transition-all" />
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="flex items-center justify-end pt-2">
+                <button type="submit" id="submitAssignmentBtn" class="btn btn-primary h-11 px-6 rounded-xl font-bold shadow-xs flex items-center gap-2 cursor-pointer transition-all hover:bg-[#b0246b]">
+                  <span class="material-symbols-outlined text-[18px]">publish</span>
+                  <span>ارسال تمرین عملی جهت داوری استاد سوگند</span>
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Left Sidebar (4 Cols in RTL): Curriculum & Chapters -->
+      <aside class="lg:col-span-4 sticky top-24 space-y-4 text-right">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm max-h-[82vh] overflow-y-auto space-y-4">
+          
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h2 class="text-sm font-bold text-slate-800">سرفصل‌های دوره (۵ جلسه تخصصی)</h2>
+            <span class="text-xs text-slate-400 font-sans">۲:۳۰ ساعت ویدیو</span>
+          </div>
+
+          <!-- Chapter 1 Accordion -->
+          <div class="space-y-2">
+            <button type="button" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-xs font-bold text-slate-800 cursor-pointer hover:bg-slate-100 transition-colors" onclick="toggleAccordion('ch1')">
+              <span>فصل ۱: تریکولوژی و شناخت کورتکس</span>
+              <span class="material-symbols-outlined text-[18px] transition-transform duration-200" id="ch1-icon">expand_more</span>
+            </button>
+            
+            <div class="flex flex-col gap-1.5 pr-2 text-xs text-slate-600" id="ch1-content">
+              <!-- Lesson 1 -->
+              <div id="lessonItem-1" onclick="selectLesson(1)" class="lesson-item flex items-center justify-between p-2.5 rounded-xl bg-slate-50/60 hover:bg-pink-50/50 cursor-pointer transition-all border border-transparent">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-500 text-[16px]">check_circle</span>
+                  <span class="font-medium text-slate-700">جلسه ۱: آناتومی کوتیکول و کورتکس مو</span>
+                </div>
+                <span class="text-[11px] text-slate-400 font-sans">۱۸:۴۰</span>
+              </div>
+
+              <!-- Lesson 2 -->
+              <div id="lessonItem-2" onclick="selectLesson(2)" class="lesson-item flex items-center justify-between p-2.5 rounded-xl bg-slate-50/60 hover:bg-pink-50/50 cursor-pointer transition-all border border-transparent">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-500 text-[16px]">check_circle</span>
+                  <span class="font-medium text-slate-700">جلسه ۲: شناخت درجات آسیب دکلره</span>
+                </div>
+                <span class="text-[11px] text-slate-400 font-sans">۲۲:۱۵</span>
+              </div>
+
+              <!-- Lesson 3 -->
+              <div id="lessonItem-3" onclick="selectLesson(3)" class="lesson-item flex items-center justify-between p-2.5 rounded-xl bg-slate-50/60 hover:bg-pink-50/50 cursor-pointer transition-all border border-transparent">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-emerald-500 text-[16px]">check_circle</span>
+                  <span class="font-medium text-slate-700">جلسه ۳: فرمولاسیون اسیدی و خنثی‌سازی</span>
+                </div>
+                <span class="text-[11px] text-slate-400 font-sans">۳۰:۰۰</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chapter 2 Accordion -->
+          <div class="space-y-2">
+            <button type="button" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-xs font-bold text-slate-800 cursor-pointer hover:bg-slate-100 transition-colors" onclick="toggleAccordion('ch2')">
+              <span>فصل ۲: کار با متریال و اتوکشی</span>
+              <span class="material-symbols-outlined text-[18px] transition-transform duration-200" id="ch2-icon">expand_more</span>
+            </button>
+            
+            <div class="flex flex-col gap-1.5 pr-2 text-xs text-slate-600" id="ch2-content">
+              <!-- Lesson 4 (Default Active) -->
+              <div id="lessonItem-4" onclick="selectLesson(4)" class="lesson-item flex items-center justify-between p-2.5 rounded-xl bg-[#fff0f6] text-[#d23284] font-bold border-r-4 border-[#d23284] cursor-pointer transition-all shadow-xs">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-[#d23284] text-[16px]">play_circle</span>
+                  <span>جلسه ۴: تزریق نانوذرات (جلسه جاری)</span>
+                </div>
+                <span class="text-[11px] font-sans">۲۴:۲۰</span>
+              </div>
+
+              <!-- Lesson 5 -->
+              <div id="lessonItem-5" onclick="selectLesson(5)" class="lesson-item flex items-center justify-between p-2.5 rounded-xl bg-slate-50/60 hover:bg-pink-50/50 cursor-pointer transition-all border border-transparent">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-slate-400 text-[16px]">lock</span>
+                  <span class="font-medium text-slate-700">جلسه ۵: سیلینگ نهایی و شستشو</span>
+                </div>
+                <span class="text-[11px] text-slate-400 font-sans">۲۵:۱۰</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exam Link Card -->
+          <div class="pt-4 border-t border-slate-100">
+            <a href="academy-exam.html" class="btn btn-primary h-11 w-full rounded-xl text-xs font-bold shadow-sm flex items-center justify-center gap-2 whitespace-nowrap">
+              <span class="material-symbols-outlined text-[18px]">workspace_premium</span>
+              <span>شرکت در آزمون صدور مدرک بین‌المللی QAL</span>
+            </a>
+          </div>
+
+        </div>
+      </aside>
+
+    </div>
+
+  </main>
+
+  <!-- CANONICAL PUBLIC FOOTER -->
+  <footer class="app-footer w-full bg-[#ffe8ee] border-t border-[#debec8]/60 mt-auto relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 text-right">
+        
+        <!-- Col 1: Brand & Slogan -->
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <img alt="سالن و آکادمی سوگند" width="36" height="36" style="width:36px; height:36px; object-fit:contain;" class="h-8 md:h-9 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgThp5O9f6Tn2uDjsALJrL_AWXJFNmkF7Udx2Gm4XoyYzrIo_j9APD9SnVgvgyqtxWZFeCEHGum8NiA7jWDXAs9UaKcuDXoMdbVaHb6E2A0uQejv8ws7J83ACQtx6Dt3KF8nsTsNqvhfha23KzO7t8RAhfayA2HJ30JxgVjUgJBQD7mbXdeLXirNWW4Zgu8fO1jm2K7Udlqjin26ozTm4e-AeSTXodqzh04z6h158LMIdJPdpGAcX9gw" />
+            <span class="footer-brand-name text-lg font-extrabold text-[#28161d]">سالن و آکادمی سوگند</span>
+          </div>
+          <p class="text-sm text-[#574048] leading-relaxed max-w-prose">
+            تخصصی‌ترین مرکز خدمات احیا، صافی و کراتین مو، رنگ و لایت‌های ترکیبی روسی و آکادمی بین‌المللی با اعطای مدرک معتبر انگلستان QAL.
+          </p>
+          <div class="inline-flex items-center gap-2 bg-white/80 px-3 py-1.5 rounded-full border border-[#d23284]/20 text-xs font-semibold text-[#b10e6b]">
+            <span class="material-symbols-outlined text-sm">verified</span>
+            <span class="footer-cert-badge">دارای سرتیفیکیت رسمی QAL انگلیس</span>
+          </div>
+        </div>
+
+        <!-- Col 2: Services -->
+        <div class="space-y-2.5">
+          <h3 class="text-base font-bold text-[#28161d] mb-3">خدمات تخصصی سالن</h3>
+          <ul class="space-y-2 text-sm text-[#574048]">
+            <li><a href="services.html" class="hover:text-[#b10e6b] transition-colors">نانوبوتاکس و هیدروتراپی مو</a></li>
+            <li><a href="services.html" class="hover:text-[#b10e6b] transition-colors">رنگ و لایت روسی، آمبره و بالیاژ</a></li>
+            <li><a href="bridal-packages.html" class="hover:text-[#b10e6b] transition-colors">پکیج‌های فوق تخصصی عروس VIP</a></li>
+            <li><a href="therapy-compare.html" class="hover:text-[#b10e6b] transition-colors">مقایسه هوشمند تراپی‌های مو</a></li>
+            <li><a href="gallery.html" class="hover:text-[#b10e6b] transition-colors">گالری نمونه‌کارهای قبل و بعد</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Academy -->
+        <div class="space-y-2.5">
+          <h3 class="text-base font-bold text-[#28161d] mb-3">آکادمی و آموزش</h3>
+          <ul class="space-y-2 text-sm text-[#574048]">
+            <li><a href="courses.html" class="hover:text-[#b10e6b] transition-colors">کاتالوگ دوره‌های آموزشی</a></li>
+            <li><a href="academy-player.html" class="hover:text-[#b10e6b] transition-colors">سامانه آموزش مجازی هنرجویان</a></li>
+            <li><a href="workshop-booking.html" class="hover:text-[#b10e6b] transition-colors">ورکشاپ‌های تخصصی حضوری</a></li>
+            <li><a href="academy-exam.html" class="hover:text-[#b10e6b] transition-colors">آزمون جامع و استعلام مدارک</a></li>
+            <li><a href="careers-models.html" class="hover:text-[#b10e6b] transition-colors">ثبت‌نام مدل آموزشی و جذب همکار</a></li>
+            <li><a href="vip-club.html" class="hover:text-[#b10e6b] transition-colors">باشگاه مشتریان و امتیازات شکوفه</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact & Hours -->
+        <div class="space-y-2.5">
+          <h3 class="text-base font-bold text-[#28161d] mb-3">ارتباط و شعب</h3>
+          <div class="space-y-2 text-sm text-[#574048]">
+            <p class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-base text-[#b10e6b] shrink-0">schedule</span>
+              <span class="footer-branch-hours">شنبه تا پنج‌شنبه: ۱۰:۰۰ الی ۲۰:۰۰ (جمعه‌ها با رزرو قبلی)</span>
+            </p>
+            <p class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-base text-[#b10e6b] shrink-0">phone</span>
+              <a href="tel:02122018540" dir="ltr" class="footer-branch-phone font-semibold font-mono hover:text-[#b10e6b] transition-colors">021 - 22 01 85 40</a>
+            </p>
+            <p class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-base text-[#b10e6b] shrink-0 mt-0.5">location_on</span>
+              <span class="footer-branch-address">تهران، فرشته، برج نماد الهیه، طبقه ۴ VIP (خیابان فیاضی، برج سناتور، پلاک ۴۲)</span>
+            </p>
+            <div class="pt-2 flex flex-col gap-2">
+              <a href="contact.html" class="text-xs text-[#b10e6b] font-bold hover:underline flex items-center gap-1">
+                <span>مشاهده آدرس دقیق شعب و مسیریابی</span>
+                <span class="material-symbols-outlined text-sm">arrow_back</span>
+              </a>
+              <a href="booking.html" class="btn btn-primary btn-md w-full">
+                <span>رزرو فوری نوبت سالن</span>
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-10 pt-6 border-t border-[#debec8]/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#574048]">
+        <div class="footer-copyright">
+          © ۱۴۰۳ تمامی حقوق مادی و معنوی متعلق به سالن و آکادمی تخصصی سوگند است.
+        </div>
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <a href="pwa-install.html" class="hover:text-[#b10e6b] transition-colors">نصب اپلیکیشن (PWA)</a>
+          <span>•</span>
+          <a href="blog.html" class="hover:text-[#b10e6b] transition-colors">مجله تریکولوژی</a>
+          <span>•</span>
+          <a href="vip-club.html" class="hover:text-[#b10e6b] transition-colors">قوانین و حریم خصوصی</a>
+          <span>•</span>
+          <a href="admin-login.html" class="hover:text-[#b10e6b] transition-colors">ورود پرسنل و مدیریت</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification System -->
+  <div id="toastNotification" class="fixed bottom-6 left-6 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none flex items-center gap-2 px-4 py-3 bg-slate-900 text-white rounded-xl shadow-lg text-xs font-semibold">
+    <span class="material-symbols-outlined text-emerald-400 text-[20px]" id="toastIcon">check_circle</span>
+    <span id="toastMessage">عملیات با موفقیت انجام شد</span>
+  </div>
+
+  <!-- JavaScript LMS & SpotPlayer Engine -->
+  <script>
+    const DUMMY_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3C/svg%3E";
+
+    // 1. LESSON DATASET (5 Lessons)
+    const lessonsData = {
+      1: {
+        id: 1,
+        title: "جلسه ۱: آناتومی کوتیکول، کورتکس و پیوندهای دیسولفیدی مو",
+        shortTitle: "جلسه ۱: آناتومی کوتیکول و کورتکس مو",
+        duration: "۱۸:۴۰",
+        durationSec: 1120,
+        progress: "۲۰٪",
+        progressWidth: "20%",
+        pdfName: "Sogand-Lesson1-Cuticle-Anatomy.pdf",
+        pdfSize: "۲.۱ مگابایت",
+        notes: [
+          "۱. شناخت ساختار سه لایه مو: مدولا، کورتکس و کوتیکول و تفاوت منافذ در موهای متخلخل.",
+          "۲. پیوندهای دی‌سولفیدی قوی‌ترین پیوندهای عرضی کورتکس هستند که شکل ساختاری مو را تعیین می‌کنند.",
+          "۳. بررسی تست تریکولوژی PH اسیدی و باز شدن فلس‌های مو در شوینده‌های قلیایی."
+        ]
+      },
+      2: {
+        id: 2,
+        title: "جلسه ۲: شناخت درجات آسیب دکلره و تست کشسانی خیس",
+        shortTitle: "جلسه ۲: شناخت درجات آسیب دکلره",
+        duration: "۲۲:۱۵",
+        durationSec: 1335,
+        progress: "۳۵٪",
+        progressWidth: "35%",
+        pdfName: "Sogand-Lesson2-Bleach-Damage-Scale.pdf",
+        pdfSize: "۲.۸ مگابایت",
+        notes: [
+          "۱. درجات کشسانی الاستیسیته مو از گرید ۱ (سالم) تا گرید ۵ (موی آدامسی در آستانه قطع شدن).",
+          "۲. انجام تست وت‌استرچ (Wet Stretch Test) بر روی ۱۰ تار مو در بخش پشت سر.",
+          "۳. منع اتوکشی مستقیم در موهای گرید ۵ بدون پیش‌تراپی پروتئینی با نانوذرات."
+        ]
+      },
+      3: {
+        id: 3,
+        title: "جلسه ۳: شیمی فرمولاسیون اسیدی و خنثی‌سازی قلیا",
+        shortTitle: "جلسه ۳: فرمولاسیون اسیدی و خنثی‌سازی",
+        duration: "۳۰:۰۰",
+        durationSec: 1800,
+        progress: "۴۰٪",
+        progressWidth: "40%",
+        pdfName: "Sogand-Lesson3-Acid-Neutralization.pdf",
+        pdfSize: "۳.۲ مگابایت",
+        notes: [
+          "۱. کالیبراسیون اسیدیته متریال کراتین در محدوده PH بین ۲.۰ تا ۳.۲ برای همپوشانی فلس‌ها.",
+          "۲. متد نوتالیزاسیون با آمینواسیدهای زنجیره‌ای جهت جلوگیری از پس‌زدن مواد در موهای به شدت دکلره.",
+          "۳. نحوه اندازه‌گیری و تراز دقیق مواد میلی‌گرمی بر اساس حجم و ضخامت تار مو."
+        ]
+      },
+      4: {
+        id: 4,
+        title: "جلسه ۴: تکنیک تزریق نانوذرات پروتئین و کالیبراسیون حرارتی اتوکشی",
+        shortTitle: "جلسه ۴: تزریق نانوذرات و اتوکشی (جلسه جاری)",
+        duration: "۲۴:۲۰",
+        durationSec: 1460,
+        progress: "۴۸٪",
+        progressWidth: "48%",
+        pdfName: "Sogand-Lesson4-Nano-Injection-Heat.pdf",
+        pdfSize: "۲.۴ مگابایت",
+        notes: [
+          "۱. دمای اتوکشی برای موهای دکلره شده آسیب‌دیده هرگز نباید از ۱۹۰ درجه سانتی‌گراد تجاوز کند.",
+          "۲. قبل از اتوکشی حتماً اطمینان حاصل کنید موها تا ۸۵٪ با باد سشوار خشک شده باشند (رطوبت اضافی باعث پخته شدن تار مو می‌شود).",
+          "۳. ضخامت لایه‌های جدا شده برای اتوکشی نباید بیشتر از ۰.۵ سانتی‌متر باشد تا حرارت به صورت یکدست به تمام تارها برسد."
+        ]
+      },
+      5: {
+        id: 5,
+        title: "جلسه ۵: سیلینگ نهایی کوتیکول، شستشو و تثبیت شاین شیشه‌ای",
+        shortTitle: "جلسه ۵: سیلینگ نهایی و شستشو",
+        duration: "۲۵:۱۰",
+        durationSec: 1510,
+        progress: "۶۵٪",
+        progressWidth: "65%",
+        pdfName: "Sogand-Lesson5-Cuticle-Sealing-Shine.pdf",
+        pdfSize: "۳.۰ مگابایت",
+        notes: [
+          "۱. آبکشی با آب خنک تا ولرم بدون استفاده از شامپو قلیایی در مرحله پایانی سالن.",
+          "۲. اعمال ماسک تثبیت‌کننده با PH ۴.۵ به مدت ۱۰ دقیقه جهت قفل شدن شاین آینه‌ای روی کوتیکول.",
+          "۳. آموزش پروتکل هوم‌کر کلاینت برای تداوم ماندگاری ۱۲ ماهه احیا."
+        ]
+      }
+    };
+
+    let currentLessonId = 4;
+    let isPlaying = false;
+    let playInterval = null;
+    let currentSeconds = 252; // 04:12 initial
+    let playbackSpeed = 1.0;
+    const speeds = [1.0, 1.25, 1.5, 2.0];
+    let isMuted = false;
+
+    // Toast Utility
+    let toastTimer = null;
+    function showToast(message, isSuccess = true) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      const icon = document.getElementById('toastIcon');
+      if (!toast || !msgEl) return;
+      if (toastTimer) clearTimeout(toastTimer);
+      msgEl.textContent = message;
+      if (icon) icon.textContent = isSuccess ? 'check_circle' : 'info';
+      toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+      }, 3500);
+    }
+
+    // Number to Persian String Helper
+    function toPersianDigits(n) {
+      const p = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+      return String(n).replace(/\d/g, d => p[d]);
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      const mm = (m < 10 ? '0' : '') + m;
+      const ss = (s < 10 ? '0' : '') + s;
+      return toPersianDigits(mm) + ':' + toPersianDigits(ss);
+    }
+
+    // 2. LESSON SWITCHING
+    function selectLesson(lessonId) {
+      if (!lessonsData[lessonId]) return;
+      currentLessonId = lessonId;
+      const lesson = lessonsData[lessonId];
+
+      // Update H1 title
+      const titleEl = document.getElementById('mainLessonTitle');
+      if (titleEl) titleEl.textContent = lesson.title;
+
+      // Update Progress
+      const progText = document.getElementById('courseProgressText');
+      const progBar = document.getElementById('courseProgressBar');
+      if (progText) progText.textContent = lesson.progress;
+      if (progBar) progBar.style.width = lesson.progressWidth;
+
+      // Update Sidebar Active Highlights
+      for (let i = 1; i <= 5; i++) {
+        const item = document.getElementById('lessonItem-' + i);
+        if (item) {
+          if (i === lessonId) {
+            item.className = 'lesson-item flex items-center justify-between p-2.5 rounded-xl bg-[#fff0f6] text-[#d23284] font-bold border-r-4 border-[#d23284] cursor-pointer transition-all shadow-xs';
+            const icon = item.querySelector('.material-symbols-outlined');
+            if (icon) {
+              icon.textContent = 'play_circle';
+              icon.className = 'material-symbols-outlined text-[#d23284] text-[16px]';
+            }
+          } else {
+            item.className = 'lesson-item flex items-center justify-between p-2.5 rounded-xl bg-slate-50/60 hover:bg-pink-50/50 cursor-pointer transition-all border border-transparent';
+            const icon = item.querySelector('.material-symbols-outlined');
+            if (icon) {
+              if (i < lessonId) {
+                icon.textContent = 'check_circle';
+                icon.className = 'material-symbols-outlined text-emerald-500 text-[16px]';
+              } else {
+                icon.textContent = 'lock';
+                icon.className = 'material-symbols-outlined text-slate-400 text-[16px]';
+              }
+            }
+          }
+        }
+      }
+
+      // Update Tab 1 Notes & PDF Info
+      const notesTitle = document.getElementById('lessonNotesTitle');
+      if (notesTitle) {
+        notesTitle.innerHTML = `<span class="material-symbols-outlined text-[18px] text-[#d23284]">menu_book</span><span>نکات کلیدی و پروتکل اجرایی جلسه ${toPersianDigits(lessonId)}:</span>`;
+      }
+      const notesList = document.getElementById('lessonNotesList');
+      if (notesList) {
+        notesList.innerHTML = lesson.notes.map(n => `<p>${n}</p>`).join('');
+      }
+
+      // Reset Player Timer & state
+      currentSeconds = 0;
+      updatePlayerUI();
+
+      // Update Prev / Next Buttons
+      const prevBtn = document.getElementById('prevLessonBtn');
+      const nextBtn = document.getElementById('nextLessonBtn');
+      const nextText = document.getElementById('nextLessonBtnText');
+      const nextIcon = document.getElementById('nextLessonBtnIcon');
+
+      if (prevBtn) {
+        if (lessonId === 1) {
+          prevBtn.disabled = true;
+          prevBtn.classList.add('opacity-40', 'cursor-not-allowed');
+          prevBtn.classList.remove('hover:bg-slate-50', 'cursor-pointer');
+        } else {
+          prevBtn.disabled = false;
+          prevBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+          prevBtn.classList.add('hover:bg-slate-50', 'cursor-pointer');
+        }
+      }
+
+      if (nextBtn && nextText && nextIcon) {
+        if (lessonId === 5) {
+          nextText.textContent = 'شرکت در آزمون مدرک';
+          nextIcon.textContent = 'workspace_premium';
+        } else {
+          nextText.textContent = 'جلسه بعدی';
+          nextIcon.textContent = 'arrow_back';
+        }
+      }
+
+      showToast(`جلسه ${toPersianDigits(lessonId)} بارگذاری شد.`);
+    }
+
+    function goToPrevLesson() {
+      if (currentLessonId > 1) {
+        selectLesson(currentLessonId - 1);
+      }
+    }
+
+    function goToNextLesson() {
+      if (currentLessonId < 5) {
+        selectLesson(currentLessonId + 1);
       } else {
-        btn.classList.remove('bg-primary-container', 'text-on-primary-container', 'shadow-sm');
-        btn.classList.add('text-on-surface-variant', 'hover:bg-surface-container-low');
-        content.classList.add('hidden');
-        content.classList.remove('flex');
+        window.location.href = 'academy-exam.html';
+      }
+    }
+
+    // 3. SPOTPLAYER VIDEO CONTROLS
+    const SVG_PLAY_LG = '<svg class="w-8 h-8 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+    const SVG_PAUSE_LG = '<svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+    const SVG_PLAY_SM = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+    const SVG_PAUSE_SM = '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+
+    function togglePlayPause() {
+      isPlaying = !isPlaying;
+      const centerBtn = document.getElementById('centerPlayBtn');
+      const centerSvg = document.getElementById('centerPlaySvg');
+      const controlIcon = document.getElementById('playerPlayPauseIcon');
+      const badge = document.getElementById('playingBadge');
+
+      if (isPlaying) {
+        if (centerSvg) centerSvg.innerHTML = SVG_PAUSE_LG;
+        if (controlIcon) controlIcon.innerHTML = SVG_PAUSE_SM;
+        if (centerBtn) centerBtn.classList.add('opacity-0', 'scale-90', 'pointer-events-none');
+        if (badge) badge.classList.remove('hidden');
+
+        playInterval = setInterval(() => {
+          const maxSec = lessonsData[currentLessonId].durationSec;
+          if (currentSeconds < maxSec) {
+            currentSeconds += 1;
+            updatePlayerUI();
+          } else {
+            togglePlayPause();
+          }
+        }, 1000 / playbackSpeed);
+      } else {
+        if (playInterval) clearInterval(playInterval);
+        if (centerSvg) centerSvg.innerHTML = SVG_PLAY_LG;
+        if (controlIcon) controlIcon.innerHTML = SVG_PLAY_SM;
+        if (centerBtn) centerBtn.classList.remove('opacity-0', 'scale-90', 'pointer-events-none');
+        if (badge) badge.classList.add('hidden');
+      }
+    }
+
+    function updatePlayerUI() {
+      const maxSec = lessonsData[currentLessonId].durationSec;
+      const pct = Math.min(100, Math.max(0, (currentSeconds / maxSec) * 100));
+
+      const bar = document.getElementById('videoProgressFill');
+      if (bar) bar.style.width = pct + '%';
+      const slider = document.getElementById('videoSeekbar');
+      if (slider) slider.value = Math.round(pct);
+      const thumb = document.getElementById('videoSeekbarThumb');
+      if (thumb) thumb.style.left = pct + '%';
+
+      const timerEl = document.getElementById('videoTimerText');
+      if (timerEl) {
+        timerEl.textContent = `${formatTime(currentSeconds)} / ${lessonsData[currentLessonId].duration}`;
+      }
+
+      const noteTime = document.getElementById('currentNoteTimestamp');
+      if (noteTime) {
+        noteTime.textContent = `ثبت در زمان: ${formatTime(currentSeconds)}`;
+      }
+    }
+
+    function seekVideoSlider(percentVal) {
+      const maxSec = lessonsData[currentLessonId].durationSec;
+      currentSeconds = Math.round((Number(percentVal || 0) / 100) * maxSec);
+      updatePlayerUI();
+    }
+
+    function seekVideo(event) {
+      const container = document.getElementById('videoTimelineContainer');
+      if (!container) return;
+      const rect = container.getBoundingClientRect();
+      const clickX = event.clientX - rect.left;
+      const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+      const maxSec = lessonsData[currentLessonId].durationSec;
+      currentSeconds = Math.floor(ratio * maxSec);
+      updatePlayerUI();
+      showToast(`پرش به زمان ${formatTime(currentSeconds)}`);
+    }
+
+    function cyclePlaybackSpeed() {
+      let idx = speeds.indexOf(playbackSpeed);
+      idx = (idx + 1) % speeds.length;
+      playbackSpeed = speeds[idx];
+      const btn = document.getElementById('playbackSpeedBtn');
+      if (btn) btn.textContent = playbackSpeed + 'x';
+      
+      if (isPlaying) {
+        clearInterval(playInterval);
+        playInterval = setInterval(() => {
+          const maxSec = lessonsData[currentLessonId].durationSec;
+          if (currentSeconds < maxSec) {
+            currentSeconds += 1;
+            updatePlayerUI();
+          } else {
+            togglePlayPause();
+          }
+        }, 1000 / playbackSpeed);
+      }
+      showToast(`سرعت پخش به ${playbackSpeed}x تغییر کرد.`);
+    }
+
+    const SVG_VOL_ON = '<svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>';
+    const SVG_VOL_OFF = '<svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>';
+
+    function changeVolume(val) {
+      const span = document.getElementById('volumeIconSpan');
+      if (Number(val) === 0) {
+        isMuted = true;
+        if (span) span.innerHTML = SVG_VOL_OFF;
+      } else {
+        isMuted = false;
+        if (span) span.innerHTML = SVG_VOL_ON;
+      }
+    }
+
+    function toggleNotesTabShortcut() {
+      switchCourseTab('notes');
+      showToast('برگه یادداشت‌ها و جزوه آموزشی فعال شد.');
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      const span = document.getElementById('volumeIconSpan');
+      const slider = document.getElementById('volumeSlider');
+      if (span) span.innerHTML = isMuted ? SVG_VOL_OFF : SVG_VOL_ON;
+      if (slider) slider.value = isMuted ? 0 : 80;
+      showToast(isMuted ? 'صدا قطع شد' : 'صدا فعال شد');
+    }
+
+    function toggleFullscreen() {
+      const el = document.getElementById('videoContainer');
+      if (!el) return;
+      if (!document.fullscreenElement) {
+        el.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // Keyboard Shortcuts for SpotPlayer
+    document.addEventListener('keydown', (e) => {
+      // Don't trigger if user is typing in input or textarea
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlayPause();
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        const maxSec = lessonsData[currentLessonId].durationSec;
+        currentSeconds = Math.min(maxSec, currentSeconds + 10);
+        updatePlayerUI();
+        showToast(`+۱۰ ثانیه (${formatTime(currentSeconds)})`);
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        currentSeconds = Math.max(0, currentSeconds - 10);
+        updatePlayerUI();
+        showToast(`-۱۰ ثانیه (${formatTime(currentSeconds)})`);
+      } else if (e.key === 'm' || e.key === 'M') {
+        toggleMute();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
       }
     });
-  }
 
-  function toggleAccordion(chId) {
-    const content = document.getElementById(chId + '-content');
-    const icon = document.getElementById(chId + '-icon');
-    if (content.classList.contains('hidden')) {
-      content.classList.remove('hidden');
-      content.classList.add('flex');
-      icon.classList.add('rotate-180');
-    } else {
-      content.classList.add('hidden');
-      content.classList.remove('flex');
-      icon.classList.remove('rotate-180');
+    // 4. ACCORDIONS
+    function toggleAccordion(chId) {
+      const content = document.getElementById(chId + '-content');
+      const icon = document.getElementById(chId + '-icon');
+      if (!content || !icon) return;
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        content.classList.add('flex');
+        icon.classList.remove('rotate-180');
+      } else {
+        content.classList.add('hidden');
+        content.classList.remove('flex');
+        icon.classList.add('rotate-180');
+      }
     }
-  }
-</script></main></div></body></html>
+
+    // 5. TABS LOGIC
+    function switchCourseTab(tabKey) {
+      const tabs = ['notes', 'qa', 'assignment'];
+      const activeClasses = ['active', 'bg-[#d23284]', 'text-white', 'hover:bg-[#b0246b]', 'shadow-xs', 'font-semibold'];
+      const inactiveClasses = ['bg-white', 'border', 'border-slate-200', 'text-slate-700', 'hover:bg-[#fff5f8]', 'hover:border-[#d23284]', 'hover:text-[#d23284]', 'font-medium'];
+
+      tabs.forEach(key => {
+        const btn = document.getElementById('tab-btn-' + key);
+        const content = document.getElementById('tab-content-' + key);
+        if (btn) {
+          if (key === tabKey) {
+            btn.classList.remove(...inactiveClasses);
+            btn.classList.add(...activeClasses);
+          } else {
+            btn.classList.remove(...activeClasses);
+            btn.classList.add(...inactiveClasses);
+          }
+        }
+        if (content) {
+          if (key === tabKey) {
+            content.classList.remove('hidden');
+          } else {
+            content.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    // 6. TAB 1: NOTES & PRINTABLE HTML/PDF STUDY SHEET
+    function downloadLessonPDF() {
+      const cur = lessonsData[currentLessonId];
+      const safeTitle = cur.title || `جلسه ${currentLessonId}`;
+      const sheetHtml = `<!DOCTYPE html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><title>جزوه آموزشی - ${safeTitle}</title><style>body{font-family:Vazirmatn,Tahoma,sans-serif;padding:40px;color:#28161d;background:#fff8f8;line-height:1.8;}h1{color:#b10e6b;border-bottom:2px solid #ffd9e4;padding-bottom:12px;}ul{background:#fff;padding:24px 36px;border-radius:16px;border:1px solid #debec8;}@media print{body{background:#fff;}button{display:none;}}</style></head><body><h1>جزوه تخصصی آکادمی گلس دریم — جلسه ${toPersianDigits(currentLessonId)}</h1><h3>${safeTitle}</h3><p>مدرس: دکتر سوگند احمدی • سرتیفیکیت بین‌المللی QAL انگلیس</p><ul>${cur.notes.map(n => `<li>${n}</li>`).join('')}</ul><button onclick="window.print()" style="margin-top:20px;padding:10px 20px;background:#b10e6b;color:#fff;border:none;border-radius:10px;cursor:pointer;">چاپ / ذخیره به عنوان PDF</button></body></html>`;
+      const win = window.open('', '_blank', 'width=820,height=680');
+      if (win) {
+        win.document.write(sheetHtml);
+        win.document.close();
+        win.focus();
+      } else {
+        const blob = new Blob([sheetHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Sogand-Lesson-${currentLessonId}-Guide.html`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+      showToast(`جزوه چاپی و PDF جلسه ${toPersianDigits(currentLessonId)} آماده شد ✨`);
+    }
+
+    function saveStudentNote() {
+      const input = document.getElementById('studentNoteInput');
+      const container = document.getElementById('savedNotesContainer');
+      if (!input || !input.value.trim() || !container) return;
+
+      const timeStr = formatTime(currentSeconds);
+      const noteDiv = document.createElement('div');
+      noteDiv.className = 'p-2.5 rounded-lg bg-pink-50/60 border border-pink-100 flex items-start justify-between gap-2 text-xs transition-all';
+      noteDiv.innerHTML = `
+        <div>
+          <span class="font-bold text-[#d23284] text-[11px]">زمان ${timeStr}:</span>
+          <p class="text-slate-800 text-[11px] mt-0.5">${input.value.trim()}</p>
+        </div>
+        <span class="material-symbols-outlined text-emerald-500 text-[16px]">check_circle</span>
+      `;
+      container.prepend(noteDiv);
+      input.value = '';
+      showToast(`یادداشت ثانیه ${timeStr} در پرونده آموزشی ذخیره شد.`);
+    }
+
+    // 7. TAB 2: Q&A SUBMIT
+    let qaCount = 14;
+    function submitInstructorQuestion() {
+      const input = document.getElementById('askQuestionInput');
+      const thread = document.getElementById('qaThreadList');
+      if (!input || !input.value.trim() || !thread) return;
+
+      qaCount += 1;
+      const countEl = document.getElementById('qaTabCounter');
+      if (countEl) countEl.textContent = `(${toPersianDigits(qaCount)})`;
+
+      const qCard = document.createElement('div');
+      qCard.className = 'p-4 rounded-xl bg-white border border-pink-200 shadow-2xs space-y-2.5 transition-all';
+      qCard.innerHTML = `
+        <div class="flex justify-between items-center font-bold text-slate-800 text-xs">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-full bg-pink-100 text-[#d23284] flex items-center justify-center font-bold text-[11px]">شما</div>
+            <span>پرسش شما</span>
+          </div>
+          <span class="text-[10px] text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">در انتظار پاسخ مدرس</span>
+        </div>
+        <p class="text-xs text-slate-800 leading-relaxed font-medium">«${input.value.trim()}»</p>
+      `;
+      thread.prepend(qCard);
+      input.value = '';
+      showToast('سوال شما ثبت گردید و برای استاد سوگند ارسال شد.');
+    }
+
+    // 8. TAB 3: ASSIGNMENT UPLOADER ENGINE
+    const assignmentFiles = { before: null, after: null };
+
+    function setupAssignmentDropzone(type) {
+      const box = document.getElementById('assign-dropzone-' + type);
+      const input = document.getElementById('assign-input-' + type);
+      const emptyState = box?.querySelector('.empty-state');
+      const previewState = box?.querySelector('.preview-state');
+      const previewImg = document.getElementById('assign-preview-' + type);
+      const fileNameEl = document.getElementById('assign-filename-' + type);
+      const removeBtn = box?.querySelector('.remove-assign-btn');
+
+      if (!box || !input) return;
+
+      input.addEventListener('click', (e) => e.stopPropagation());
+      box.addEventListener('click', (e) => {
+        if (e.target.closest('.remove-assign-btn')) return;
+        input.click();
+      });
+
+      input.addEventListener('change', () => {
+        if (input.files && input.files[0]) {
+          handleFile(input.files[0]);
+        }
+      });
+
+      box.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        box.classList.add('border-[#d23284]', 'bg-pink-50/50');
+      });
+
+      box.addEventListener('dragleave', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        box.classList.remove('border-[#d23284]', 'bg-pink-50/50');
+      });
+
+      box.addEventListener('drop', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        box.classList.remove('border-[#d23284]', 'bg-pink-50/50');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+          handleFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      if (removeBtn) {
+        removeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          reset();
+        });
+      }
+
+      function handleFile(file) {
+        if (!file.type.startsWith('image/')) {
+          showToast('لطفاً یک فایل تصویری (JPG یا PNG) انتخاب کنید.', false);
+          return;
+        }
+        assignmentFiles[type] = file;
+        const blobUrl = URL.createObjectURL(file);
+        if (previewImg) previewImg.src = blobUrl;
+        if (fileNameEl) fileNameEl.textContent = file.name;
+
+        if (emptyState) emptyState.classList.add('hidden');
+        if (previewState) {
+          previewState.classList.remove('hidden');
+          previewState.classList.add('flex');
+        }
+        box.className = "upload-dropzone relative p-6 rounded-2xl border-2 border-solid border-emerald-500 bg-emerald-50/70 text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center min-h-[180px]";
+        showToast(`تصویر ${type === 'before' ? 'قبل' : 'بعد'} پیوست شد.`);
+      }
+
+      function reset() {
+        assignmentFiles[type] = null;
+        input.value = '';
+        if (previewImg) previewImg.src = DUMMY_SVG;
+        if (fileNameEl) fileNameEl.textContent = '';
+        if (emptyState) emptyState.classList.remove('hidden');
+        if (previewState) {
+          previewState.classList.add('hidden');
+          previewState.classList.remove('flex');
+        }
+        box.className = "upload-dropzone relative p-6 rounded-2xl border-2 border-dashed border-[#debec8] bg-[#fffafb] hover:bg-[#fff0f6] hover:border-[#d23284] text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center min-h-[180px] group";
+      }
+    }
+
+    // Submit assignment
+    const assignForm = document.getElementById('assignmentForm');
+    if (assignForm) {
+      assignForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!assignmentFiles.before || !assignmentFiles.after) {
+          showToast('لطفاً هر دو تصویر (قبل و بعد) را بارگذاری نمایید.', false);
+          return;
+        }
+
+        const formula = document.getElementById('assignmentFormulaInput')?.value.trim();
+        const temp = document.getElementById('assignmentTempInput')?.value.trim();
+        if (!formula || !temp) {
+          showToast('لطفاً مقادیر فرمولاسیون و دمای اتوکشی را تکمیل نمایید.', false);
+          return;
+        }
+
+        const statusBox = document.getElementById('assignmentStatusBox');
+        if (statusBox) {
+          statusBox.className = 'p-3.5 rounded-xl bg-pink-50 border border-pink-200 flex items-center justify-between text-xs text-[#d23284] transition-all';
+          statusBox.innerHTML = `
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[#d23284] text-[18px]">hourglass_top</span>
+              <span class="font-bold">تمرین جلسه ${toPersianDigits(currentLessonId)} با موفقیت ارسال شد و در صف داوری استاد سوگند قرار گرفت.</span>
+            </div>
+            <span class="bg-[#d23284] text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">در صف داوری</span>
+          `;
+        }
+        showToast(`تمرین عملی جلسه ${toPersianDigits(currentLessonId)} با موفقیت ثبت شد.`);
+      });
+    }
+
+    // Initialize Default State
+    document.addEventListener('DOMContentLoaded', () => {
+      selectLesson(4);
+      updatePlayerUI();
+      setupAssignmentDropzone('before');
+      setupAssignmentDropzone('after');
+    });
+  </script>
+    <!-- Modern Bottom Mobile Navigation Bar (App-Style Dock) -->
+  <nav id="mobileBottomNav" class="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-[#f5c2da]/80 shadow-2xl px-2 py-2 flex items-center justify-around md:hidden font-sans select-none" aria-label="ناوبری سریع موبایل">
+    <!-- 1. Home -->
+    <a href="index.html" data-nav-item="home" class="flex-1 flex flex-col items-center justify-center text-slate-500 hover:text-[#d23284] font-medium transition-all no-underline py-1">
+      <span class="material-symbols-outlined text-[22px] leading-none">home</span>
+      <span class="text-[10px] mt-1 leading-none text-center">صفحه اصلی</span>
+    </a>
+
+    <!-- 2. Shop -->
+    <a href="shop.html" data-nav-item="shop" class="flex-1 flex flex-col items-center justify-center text-slate-500 hover:text-[#d23284] font-medium transition-all no-underline py-1">
+      <span class="material-symbols-outlined text-[22px] leading-none">shopping_bag</span>
+      <span class="text-[10px] mt-1 leading-none text-center">فروشگاه</span>
+    </a>
+
+    <!-- 3. Central Quick Booking / Calendar Button -->
+    <a href="booking.html" data-nav-item="booking" class="flex-1 flex flex-col items-center justify-center no-underline relative z-10 group" aria-label="رزرو سریع نوبت">
+      <div class="w-12 h-12 -mt-5 mb-1 bg-gradient-to-tr from-[#d23284] to-[#f5c2da] text-white rounded-full shadow-lg shadow-[#d23284]/40 flex items-center justify-center text-xl border-4 border-white transition-transform active:scale-95 shrink-0">
+        <span class="material-symbols-outlined text-[24px] leading-none select-none flex items-center justify-center">calendar_month</span>
+      </div>
+      <span class="text-[10px] font-bold text-slate-600 group-hover:text-[#d23284] leading-none text-center">رزرو نوبت</span>
+    </a>
+
+    <!-- 4. Academy -->
+    <a href="courses.html" data-nav-item="academy" class="flex-1 flex flex-col items-center justify-center text-[#d23284] font-extrabold scale-105 transition-all no-underline py-1" aria-current="page">
+      <span class="material-symbols-outlined text-[22px] leading-none">school</span>
+      <span class="text-[10px] mt-1 leading-none text-center">آکادمی</span>
+    </a>
+
+    <!-- 5. Profile -->
+    <a href="user-dashboard.html" data-nav-item="profile" class="flex-1 flex flex-col items-center justify-center text-slate-500 hover:text-[#d23284] font-medium transition-all no-underline py-1">
+      <span class="material-symbols-outlined text-[22px] leading-none">person</span>
+      <span class="text-[10px] mt-1 leading-none text-center">حساب من</span>
+    </a>
+  </nav>
+</body>
+</html>

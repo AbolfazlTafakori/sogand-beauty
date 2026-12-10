@@ -32,12 +32,37 @@ export default defineConfig({
         posCashier: resolve(__dirname, 'pos-cashier.html'),
         staffCommission: resolve(__dirname, 'staff-commission.html'),
         inventory: resolve(__dirname, 'inventory.html'),
-        inventoryAdvanced: resolve(__dirname, 'inventory-advanced.html')
+        inventoryAdvanced: resolve(__dirname, 'inventory-advanced.html'),
+        auth: resolve(__dirname, 'auth.html'),
+        userDashboard: resolve(__dirname, 'user-dashboard.html'),
+        adminLogin: resolve(__dirname, 'admin-login.html'),
+        adminRoles: resolve(__dirname, 'admin-roles.html'),
+        adminQuickBooking: resolve(__dirname, 'admin-quick-booking.html'),
+        clientProfile: resolve(__dirname, 'client-profile.html'),
+        paymentCallback: resolve(__dirname, 'payment-callback.html'),
+        courses: resolve(__dirname, 'courses.html'),
+        gallery: resolve(__dirname, 'gallery.html'),
+        contact: resolve(__dirname, 'contact.html'),
+        blog: resolve(__dirname, 'blog.html'),
+        blogPost: resolve(__dirname, 'blog-post.html'),
+        adminServices: resolve(__dirname, 'admin-services.html'),
+        adminOrders: resolve(__dirname, 'admin-orders.html'),
+        adminCms: resolve(__dirname, 'admin-cms.html')
       }
     }
   },
   server: {
     port: 3000,
-    open: true
+    open: true,
+    proxy: {
+      '/api': {
+        target: 'http://localhost:4000',
+        changeOrigin: true
+      },
+      '/uploads': {
+        target: 'http://localhost:4000',
+        changeOrigin: true
+      }
+    }
   }
 });

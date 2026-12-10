@@ -1,763 +1,2243 @@
 <!DOCTYPE html>
-
-<html dir="rtl" lang="fa"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>پنل مدیریت و خدمات VIP | گلس دریم</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Vazirmatn:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;font-family:'Vazirmatn','Be Vietnam Pro',sans-serif;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {"darkMode":"class","theme":{"extend":{"colors":{"on-primary-container":"#fffbff","on-secondary-fixed":"#2d150b","on-secondary-fixed-variant":"#5f3f33","on-surface":"#28161d","on-primary":"#ffffff","surface-container":"#ffe8ee","tertiary-fixed-dim":"#a2d0c6","on-surface-variant":"#574048","surface":"#fff8f8","inverse-surface":"#3f2b32","surface-container-highest":"#fadae4","outline-variant":"#debec8","surface-container-high":"#ffe0ea","surface-container-lowest":"#ffffff","tertiary":"#38645c","on-primary-fixed":"#3e0022","on-tertiary-container":"#f4fffb","primary-fixed-dim":"#ffb0cd","surface-variant":"#fadae4","background":"#fff8f8","on-tertiary-fixed":"#00201c","outline":"#8b7079","primary-container":"#d23284","on-secondary-container":"#7a574a","surface-container-low":"#fff0f3","on-tertiary-fixed-variant":"#224e47","on-error-container":"#93000a","surface-bright":"#fff8f8","secondary-fixed-dim":"#eabdac","inverse-primary":"#ffb0cd","secondary-fixed":"#ffdbce","on-error":"#ffffff","surface-tint":"#b4136d","surface-dim":"#f1d2dc","on-background":"#28161d","tertiary-container":"#517d75","secondary-container":"#ffd0bf","inverse-on-surface":"#ffecf1","tertiary-fixed":"#bdece2","error-container":"#ffdad6","on-primary-fixed-variant":"#8c0053","error":"#ba1a1a","primary":"#b10e6b","secondary":"#795649","on-tertiary":"#ffffff","on-secondary":"#ffffff","primary-fixed":"#ffd9e4"},"borderRadius":{"DEFAULT":"1rem","lg":"2rem","xl":"3rem","full":"9999px"},"spacing":{"space-lg":"2rem","margin":"3rem","gutter":"1.5rem","space-xs":"0.375rem","space-sm":"0.75rem","margin-mobile":"1.25rem","space-md":"1.25rem","gutter-mobile":"1rem","space-xl":"3rem"},"fontFamily":{"display-lg":["Plus Jakarta Sans"],"label-lg":["Be Vietnam Pro"],"headline-md":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-md":["Be Vietnam Pro"],"label-sm":["Be Vietnam Pro"],"headline-lg":["Plus Jakarta Sans"],"headline-xl":["Plus Jakarta Sans"],"body-lg":["Be Vietnam Pro"],"headline-xl-mobile":["Plus Jakarta Sans"],"display-lg-mobile":["Plus Jakarta Sans"],"body-sm":["Be Vietnam Pro"],"body-md":["Be Vietnam Pro"]},"fontSize":{"display-lg":["48px",{"lineHeight":"1.7","fontWeight":"700"}],"label-lg":["14px",{"lineHeight":"1.7","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"1.7","fontWeight":"600"}],"headline-sm":["18px",{"lineHeight":"1.7","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"1.7","fontWeight":"500"}],"label-sm":["11px",{"lineHeight":"1.7","fontWeight":"500"}],"headline-lg":["28px",{"lineHeight":"1.7","fontWeight":"600"}],"headline-xl":["36px",{"lineHeight":"1.7","fontWeight":"600"}],"body-lg":["18px",{"lineHeight":"1.7","fontWeight":"400"}],"headline-xl-mobile":["26px",{"lineHeight":"1.7","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"1.7","fontWeight":"700"}],"body-sm":["13px",{"lineHeight":"1.7","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"1.7","fontWeight":"400"}]}}}};</script>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تقویم نوبت‌دهی و زمان‌بندی سالن | سالن و آکادمی تخصصی زیبایی سوگند</title>
+  
   <!-- Enterprise Security & Meta Tags -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="index, follow" />
+  <meta name="description" content="تقویم جامع روزانه و هفتگی نوبت‌ها، رزروهای تاییدشده و کنسل‌شده" />
+
+  <!-- Typography: Official Google Font Vazirmatn & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+
+  <!-- Tailwind CSS Engine & Global Theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#b10e6b",
+            "primary-container": "#d23284",
+            "primary-fixed": "#ffd9e4",
+            "primary-fixed-dim": "#ffb0cd",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#fffbff",
+            secondary: "#795649",
+            "secondary-container": "#ffd0bf",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#7a574a",
+            tertiary: "#38645c",
+            "tertiary-container": "#517d75",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#f4fffb",
+            surface: "#fff8f8",
+            "surface-container": "#ffe8ee",
+            "surface-container-low": "#fff0f3",
+            "surface-container-high": "#ffe0ea",
+            "surface-container-highest": "#fadae4",
+            "on-surface": "#28161d",
+            "on-surface-variant": "#574048",
+            background: "#fff8f8",
+            outline: "#8b7079",
+            "outline-variant": "#debec8"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
   <link rel="stylesheet" href="src/css/theme.css" />
   <script type="module" src="src/js/main.js"></script>
   <script type="module" src="src/js/navigator.js"></script>
-</head><body class="bg-background text-on-surface antialiased min-h-screen"><aside class="fixed right-0 top-0 h-full w-72 bg-surface-container-lowest/90 backdrop-blur-xl border-l border-primary-container/20 z-50 flex flex-col justify-between py-6 px-4 shadow-[0_4px_24px_rgba(210,50,132,0.06)]"><div class="flex flex-col gap-5 overflow-y-auto"><div class="flex items-center gap-3 px-3"><img alt="Gloss Dream Academy Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgThp5O9f6Tn2uDjsALJrL_AWXJFNmkF7Udx2Gm4XoyYzrIo_j9APD9SnVgvgyqtxWZFeCEHGum8NiA7jWDXAs9UaKcuDXoMdbVaHb6E2A0uQejv8ws7J83ACQtx6Dt3KF8nsTsNqvhfha23KzO7t8RAhfayA2HJ30JxgVjUgJBQD7mbXdeLXirNWW4Zgu8fO1jm2K7Udlqjin26ozTm4e-AeSTXodqzh04z6h158LMIdJPdpGAcX9gw"/><div class="flex flex-col text-right"><span class="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight">پنل مدیریت و اعضا</span><span class="font-label-sm text-label-sm text-on-surface-variant">مرکز تخصصی گلس دریم</span></div></div><div class="p-3 rounded-DEFAULT bg-surface-container-low border border-primary-container/20 flex items-center justify-between"><div class="flex items-center gap-2"><span class="text-lg">🌸</span><span class="font-label-sm text-label-sm text-on-surface font-semibold">۶۵۰ امتیاز شکوفه</span></div><span class="font-label-sm text-label-sm text-primary font-bold">سطح طلایی</span></div><nav class="flex flex-col gap-1.5 text-right" data-active-classes="bg-primary-container text-on-primary-container font-bold shadow-[0_4px_16px_rgba(210,50,132,0.2)] rounded-full"><a aria-current="page" class="block px-4 py-2.5 transition-all bg-primary-container text-on-primary-container font-bold shadow-[0_4px_16px_rgba(210,50,132,0.2)] rounded-full" data-path="admin-dashboard" href="admin-reception.html">مدیریت نوبت‌ها و سالن</a><a class="block px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="academy-lms" href="academy-player.html">دوره‌ها و ویدیوهای من</a><a class="block px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="hair-diagnostic-quiz" href="hair-quiz.html">مشاوره و تست هوشمند مو</a><a class="block px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="certificate-verification" href="academy-exam.html">استعلام و تأیید مدارک</a><a class="block px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="user-dashboard" href="vip-club.html">داشبورد و وضعیت هنرجو</a><a class="block px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="cart-checkout" href="cart.html">سبد خرید و رزروها</a><a class="block px-4 py-2.5 rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-label-lg text-label-lg" data-path="home" href="index.html">بازگشت به سایت اصلی</a></nav></div><div class="flex flex-col gap-2 pt-4 border-t border-outline-variant/20 px-2"><div class="flex items-center gap-3"><div class="p-[2px] rounded-full bg-gradient-to-tr from-[#E5B8A8] via-secondary-container to-primary-container shrink-0"><img alt="مدیر سیستم و هنرجوی طلایی" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV5VWukmkKvLTXn5ceGp16huGv0zaUcAOkygpfNjwGt_CxGJkBMDpqbzMgmLoAXSJzShuB9n2Id68ID1Z7MP8MCmAp60dbpkOWe8XB02XpPe_Fx4oIUEzFatwwJfesc3_KnECzAgZmHxF611Mg2EhQsQlTBN1P-CBI4YQCmA7grhVQnkFr5Lgx_MnJjS7BmMEh8GQXI_lYna_X5Qt_XcAqW_uOKXBx5Dl_0FW3KRnMQDLycSe8bJT1mQ"/></div><div class="flex flex-col text-right overflow-hidden"><span class="font-label-lg text-label-lg text-on-surface font-semibold truncate">سارا افشار</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">مدیر ارشد آکادمی گلس دریم</span></div></div></div></aside><div class="pr-72"><header class="fixed top-0 left-0 right-72 h-[84px] bg-surface-container-lowest/80 backdrop-blur-xl border-b border-primary-container/20 z-40 flex items-center justify-between px-space-lg shadow-[0_2px_12px_rgba(210,50,132,0.04)]"><div class="flex items-center gap-3"><button aria-label="Search" class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">search</span></button><button aria-label="Notifications" class="relative w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span></button></div><div class="flex items-center gap-3"><div class="flex items-center gap-1.5 bg-surface-container-low border border-primary-container/20 rounded-full px-3 py-1.5 text-on-surface"><span class="text-xs">🌸</span><span class="font-label-sm text-label-sm font-semibold">۶۵۰ امتیاز شکوفه</span></div><a class="inline-flex items-center gap-1.5 bg-gradient-to-r from-primary-container to-primary text-on-primary font-label-lg text-label-lg px-space-md py-2 rounded-full shadow-[0_6px_20px_rgba(210,50,132,0.22)] hover:opacity-95 transition-all" data-path="booking-wizard" href="booking.html">ثبت نوبت سالن ✨</a><a href="vip-club.html" title="باشگاه مشتریان VIP" class="relative flex items-center shrink-0 hover:scale-105 transition-transform"><div class="p-[2px] rounded-full bg-gradient-to-tr from-[#E5B8A8] via-secondary-container to-primary-container shadow-sm"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV5VWukmkKvLTXn5ceGp16huGv0zaUcAOkygpfNjwGt_CxGJkBMDpqbzMgmLoAXSJzShuB9n2Id68ID1Z7MP8MCmAp60dbpkOWe8XB02XpPe_Fx4oIUEzFatwwJfesc3_KnECzAgZmHxF611Mg2EhQsQlTBN1P-CBI4YQCmA7grhVQnkFr5Lgx_MnJjS7BmMEh8GQXI_lYna_X5Qt_XcAqW_uOKXBx5Dl_0FW3KRnMQDLycSe8bJT1mQ"/></div><span class="material-symbols-outlined absolute -top-1.5 -right-1 text-[#E5B8A8] text-[15px] drop-shadow-sm">workspace_premium</span></div></div></header><main class="relative pt-[84px] bg-background w-full px-space-lg py-space-md"><div class="flex flex-col w-full gap-space-lg text-right select-none">
-<!-- TOP WELCOME BAR & QUICK ACTIONS -->
-<header class="relative overflow-hidden rounded-lg bg-surface-container-lowest/80 backdrop-blur-xl p-space-lg shadow-sm">
-<div class="absolute -top-12 -left-12 w-48 h-48 rounded-full bg-gradient-to-br from-primary-fixed/30 to-secondary-container/20 blur-2xl pointer-events-none"></div>
-<div class="relative flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md z-10">
-<!-- Greeting & Live Status -->
-<div class="flex flex-col gap-2">
-<div class="flex items-center gap-3 flex-wrap">
-<span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-fixed text-label-sm font-label-sm">
-<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
-            سالن فعال - ۷ یونیت پر از ۸
-          </span>
-<span class="text-on-surface-variant font-label-md text-label-md flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px] text-primary">calendar_today</span>
-            امروز: سه‌شنبه، ۱۸ اردیبهشت ۱۴۰۳
-          </span>
-</div>
-<h1 class="text-headline-lg font-headline-lg text-on-surface font-bold tracking-tight">
-          پنل مدیریت و پایش سالن و آکادمی گلَس دریم ✨
-        </h1>
-<p class="text-body-sm font-body-sm text-on-surface-variant max-w-2xl">
-          وضعیت زنده لاین‌های تخصصی، پذیرش مراجعین VIP و پیشرفت دوره‌های مهارت‌آموزی نانوبوتاکس و اکستنشن روسی.
-        </p>
-</div>
-<!-- Quick Action CTA Buttons -->
-<div class="flex items-center gap-3 shrink-0 w-full sm:w-auto">
-<button class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-gradient-to-l from-primary to-primary-container text-on-primary font-label-lg text-label-lg shadow-md hover:shadow-lg hover:opacity-95 transition-all active:scale-95" onclick="toggleQuickModal('booking-modal')">
-<span class="material-symbols-outlined text-[20px]">add_circle</span>
-<span>ثبت نوبت دستی</span>
-</button>
-<button class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-surface-container-high text-on-surface font-label-lg text-label-lg hover:bg-surface-container-highest transition-all active:scale-95" onclick="toggleQuickModal('course-modal')">
-<span class="material-symbols-outlined text-[20px] text-primary">school</span>
-<span>افزودن درس جدید</span>
-</button>
-</div>
-</div>
-</header>
-<!-- 4 TOP KPI SUMMARY CARDS -->
-<section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-gutter">
-<!-- KPI 1: Revenue -->
-<div class="relative overflow-hidden rounded-lg bg-surface-container-lowest/90 backdrop-blur-md p-space-md shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
-<div class="flex items-center justify-between mb-3">
-<div class="flex items-center gap-2">
-<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
-<span class="material-symbols-outlined text-[22px]">payments</span>
-</div>
-<div>
-<span class="text-label-sm font-label-sm text-on-surface-variant block">درآمد خالص امروز و ماه</span>
-<span class="text-label-md font-label-md font-bold text-on-surface">جریان مالی ترکیبی</span>
-</div>
-</div>
-<span class="inline-flex items-center gap-0.5 text-label-sm font-label-sm text-tertiary font-bold bg-tertiary-fixed/60 px-2.5 py-0.5 rounded-full">
-<span class="material-symbols-outlined text-[14px]">trending_up</span>
-          +۱۸٪
-        </span>
-</div>
-<div class="my-2">
-<div class="flex items-baseline gap-1.5">
-<span class="text-headline-md font-headline-md font-bold text-on-surface tracking-tight">۲۸,۴۵۰,۰۰۰</span>
-<span class="text-label-sm font-label-sm text-on-surface-variant">تومان امروز</span>
-</div>
-<p class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">ماه جاری: ۵۴۰ میلیون تومان</p>
-</div>
-<!-- Mini Sparkline SVG -->
-<div class="py-1">
-<svg class="w-full h-8 text-primary" fill="none" viewbox="0 0 100 25">
-<path d="M0 20 Q 15 5, 30 14 T 60 8 T 85 18 T 100 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
-<path d="M0 20 Q 15 5, 30 14 T 60 8 T 85 18 T 100 4 L 100 25 L 0 25 Z" fill="currentColor" fill-opacity="0.1"></path>
-</svg>
-</div>
-<!-- Split Breakdown Pills -->
-<div class="pt-3 mt-1 flex items-center justify-between text-label-sm font-label-sm bg-surface-container-low rounded-DEFAULT px-3 py-2">
-<span class="text-on-surface-variant">بیعانه سالن: <strong class="text-on-surface">۱۶.۲ م</strong></span>
-<span class="w-1 h-3 rounded bg-outline-variant/40"></span>
-<span class="text-on-surface-variant">آکادمی: <strong class="text-primary font-bold">۱۲.۲۵ م</strong></span>
-</div>
-</div>
-<!-- KPI 2: Today Appointments -->
-<div class="relative overflow-hidden rounded-lg bg-surface-container-lowest/90 backdrop-blur-md p-space-md shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
-<div class="flex items-center justify-between mb-3">
-<div class="flex items-center gap-2">
-<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
-<span class="material-symbols-outlined text-[22px]">event_seat</span>
-</div>
-<div>
-<span class="text-label-sm font-label-sm text-on-surface-variant block">نوبت‌های رزرو سالن</span>
-<span class="text-label-md font-label-md font-bold text-on-surface">ظرفیت تکمیل</span>
-</div>
-</div>
-<span class="inline-flex items-center gap-1 text-label-sm font-label-sm text-primary font-bold bg-surface-container-high px-2.5 py-0.5 rounded-full">
-          ۱۰۰٪ رزرو
-        </span>
-</div>
-<div class="my-2">
-<div class="flex items-baseline gap-1.5">
-<span class="text-headline-md font-headline-md font-bold text-on-surface tracking-tight">۱۲</span>
-<span class="text-label-sm font-label-sm text-on-surface-variant">نوبت قطعی امروز</span>
-</div>
-<p class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">۴ در جریان • ۵ در انتظار • ۳ تکمیل</p>
-</div>
-<!-- Segmented Bar Chart SVG -->
-<div class="py-1">
-<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden flex">
-<div class="bg-primary h-full w-[25%]" title="کراتین: ۳"></div>
-<div class="bg-primary-container h-full w-[33%]" title="ناخن: ۴"></div>
-<div class="bg-secondary-fixed-dim h-full w-[17%]" title="رنگ: ۲"></div>
-<div class="bg-tertiary-fixed-dim h-full w-[25%]" title="مژه: ۳"></div>
-</div>
-</div>
-<!-- Service Line Breakdown -->
-<div class="pt-3 mt-1 grid grid-cols-2 gap-1 text-label-sm font-label-sm text-on-surface-variant">
-<span>✨ ۳ کراتین و احیا</span>
-<span>💅 ۴ کاشت و دیزاین</span>
-<span>🎨 ۲ رنگ و آمبره</span>
-<span>👁️ ۳ اکستنشن مژه</span>
-</div>
-</div>
-<!-- KPI 3: Academy Students -->
-<div class="relative overflow-hidden rounded-lg bg-surface-container-lowest/90 backdrop-blur-md p-space-md shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
-<div class="flex items-center justify-between mb-3">
-<div class="flex items-center gap-2">
-<div class="w-10 h-10 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary">
-<span class="material-symbols-outlined text-[22px]">auto_stories</span>
-</div>
-<div>
-<span class="text-label-sm font-label-sm text-on-surface-variant block">هنرجویان جدید آکادمی</span>
-<span class="text-label-md font-label-md font-bold text-on-surface">دوره‌های بهاره</span>
-</div>
-</div>
-<span class="inline-flex items-center gap-0.5 text-label-sm font-label-sm text-tertiary font-bold bg-tertiary-fixed/60 px-2.5 py-0.5 rounded-full">
-<span class="material-symbols-outlined text-[14px]">verified</span>
-          ۹ مدرک
-        </span>
-</div>
-<div class="my-2">
-<div class="flex items-baseline gap-1.5">
-<span class="text-headline-md font-headline-md font-bold text-on-surface tracking-tight">۳۴</span>
-<span class="text-label-sm font-label-sm text-on-surface-variant">هنرجوی فعال هفتگی</span>
-</div>
-<p class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">۳ مسترکلاس حضوری در آتلیه</p>
-</div>
-<!-- Donut Progress Ring Preview -->
-<div class="py-1 flex items-center justify-between">
-<span class="text-label-sm font-label-sm text-on-surface-variant">تکمیل آزمون‌های تئوری</span>
-<div class="relative w-8 h-8 flex items-center justify-center">
-<svg class="w-8 h-8 -rotate-90" viewbox="0 0 36 36">
-<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4"></path>
-<path class="text-tertiary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="82, 100" stroke-linecap="round" stroke-width="4"></path>
-</svg>
-<span class="absolute text-[9px] font-bold text-on-surface">۸۲٪</span>
-</div>
-</div>
-<div class="pt-3 mt-1 flex items-center justify-between text-label-sm font-label-sm bg-surface-container-low rounded-DEFAULT px-3 py-2">
-<span class="text-on-surface-variant">مستری بین‌الملل:</span>
-<strong class="text-tertiary font-bold">۹ تاییدیه آماده</strong>
-</div>
-</div>
-<!-- KPI 4: Blossom Club Points -->
-<div class="relative overflow-hidden rounded-lg bg-surface-container-lowest/90 backdrop-blur-md p-space-md shadow-sm flex flex-col justify-between group hover:shadow-md transition-shadow">
-<div class="flex items-center justify-between mb-3">
-<div class="flex items-center gap-2">
-<div class="w-10 h-10 rounded-full bg-primary-fixed-dim/40 flex items-center justify-center text-primary">
-<span class="text-[20px]">🌸</span>
-</div>
-<div>
-<span class="text-label-sm font-label-sm text-on-surface-variant block">باشگاه وفاداری شکوفه</span>
-<span class="text-label-md font-label-md font-bold text-on-surface">امتیازات سوخت‌شده</span>
-</div>
-</div>
-<span class="inline-flex items-center gap-0.5 text-label-sm font-label-sm text-primary font-bold bg-primary-fixed/60 px-2.5 py-0.5 rounded-full">
-          سطح VIP
-        </span>
-</div>
-<div class="my-2">
-<div class="flex items-baseline gap-1.5">
-<span class="text-headline-md font-headline-md font-bold text-on-surface tracking-tight">۱,۴۵۰</span>
-<span class="text-label-sm font-label-sm text-on-surface-variant">شکوفه مصرف‌شده</span>
-</div>
-<p class="text-label-sm font-label-sm text-on-surface-variant mt-0.5">معادل ۱,۴۵۰,۰۰۰ تومان تخفیف وفاداری</p>
-</div>
-<!-- Sparkline SVG Points -->
-<div class="py-1">
-<svg class="w-full h-8 text-primary-container" fill="none" viewbox="0 0 100 25">
-<path d="M0 18 Q 20 22, 40 10 T 75 12 T 100 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"></path>
-<path d="M0 18 Q 20 22, 40 10 T 75 12 T 100 2 L 100 25 L 0 25 Z" fill="currentColor" fill-opacity="0.12"></path>
-</svg>
-</div>
-<div class="pt-3 mt-1 flex items-center justify-between text-label-sm font-label-sm bg-surface-container-low rounded-DEFAULT px-3 py-2">
-<span class="text-on-surface-variant">کیف پول بازگشتی:</span>
-<strong class="text-primary font-bold">۲۶ مراجعه‌کننده وفادار</strong>
-</div>
-</div>
-</section>
-<!-- INTERACTIVE MASTER APPOINTMENT TIMELINE -->
-<section class="rounded-lg bg-surface-container-lowest/90 backdrop-blur-xl p-space-lg shadow-sm">
-<!-- Timeline Header & Controls -->
-<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-space-sm mb-6">
-<div>
-<div class="flex items-center gap-2">
-<h2 class="text-headline-md font-headline-md font-bold text-on-surface">تقویم جامع نوبت‌دهی سالن</h2>
-<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-primary font-label-sm text-label-sm font-semibold">تایم‌لاین زنده</span>
-</div>
-<p class="text-body-sm font-body-sm text-on-surface-variant mt-0.5">مدیریت یونیت‌های تخصصی با قابلیت مشاهده جزئیات مراجعه‌کننده و مسدودسازی بازه زمانی</p>
-</div>
-<!-- Filter Tabs & Actions -->
-<div class="flex items-center gap-2 flex-wrap">
-<div class="inline-flex rounded-full bg-surface-container p-1 text-label-sm font-label-sm">
-<button class="px-4 py-1.5 rounded-full bg-surface-container-lowest text-primary font-bold shadow-sm">همه یونیت‌ها (۴)</button>
-<button class="px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface">کراتین و مو</button>
-<button class="px-3 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface">ناخن و مژه</button>
-</div>
-<button class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:text-on-surface text-label-sm font-label-sm transition-all" id="blockSlotBtn" onclick="toggleBlockMode()">
-<span class="material-symbols-outlined text-[18px]">lock_clock</span>
-<span id="blockSlotText">مسدود کردن بازه زمانی</span>
-</button>
-</div>
-</div>
-<!-- Timeline Grid Container -->
-<div class="overflow-x-auto pb-4">
-<div class="min-w-[860px]">
-<!-- Timeline Hour Scale Header -->
-<div class="grid grid-cols-12 gap-2 pb-3 mb-2 text-label-sm font-label-sm text-on-surface-variant font-semibold">
-<div class="col-span-3 text-right pr-2">یونیت و متخصص لاین</div>
-<div class="col-span-9 grid grid-cols-6 text-center">
-<span class="py-1 rounded bg-surface-container-low">۱۰:۰۰</span>
-<span class="py-1 rounded bg-surface-container-low">۱۲:۰۰</span>
-<span class="py-1 rounded bg-surface-container-low">۱۴:۰۰</span>
-<span class="py-1 rounded bg-surface-container-low">۱۶:۰۰</span>
-<span class="py-1 rounded bg-surface-container-low">۱۸:۰۰</span>
-<span class="py-1 rounded bg-surface-container-low">۲۰:۰۰</span>
-</div>
-</div>
-<!-- Timeline Rows -->
-<div class="flex flex-col gap-3">
-<!-- UNIT 1: Keratin (Master Negar) -->
-<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low/60 rounded-DEFAULT p-2.5 transition-all hover:bg-surface-container-low">
-<div class="col-span-3 flex items-center gap-3">
-<div class="relative shrink-0">
-<img class="w-11 h-11 rounded-full object-cover shadow-sm" data-alt="Portrait of master hair therapist Negar in a luxury pink uniform in beauty salon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYue8mZ3pMsnFtnipjOEZZ9CnyjzmUiZyH6DxJWor_UzlCH4pJhEyeOv3U3Ehp2j_BaXvKGA2UbSaDq-3AYslOFiJxrv7USeWp2Ely31H99IyYNiUhJdZq2xb-FVudqktor5cbzb4CEw8LVl9wBT8PPoJTUTgJI7pJH0Nt8Z3Xk9JoY_Ky7uPqZ6YOG9kMQaf8-jbZtriO3tmFcIXGAjR2iiudhp8PvKGsc_n-LER31jdKzi_hvZzbzA"/>
-<span class="absolute bottom-0 left-0 w-3 h-3 rounded-full bg-tertiary"></span>
-</div>
-<div class="flex flex-col min-w-0">
-<span class="text-label-md font-label-md font-bold text-on-surface truncate">یونیت ۱ - کراتین و احیا</span>
-<span class="text-label-sm font-label-sm text-primary font-semibold truncate">مستر نگار رضایی</span>
-</div>
-</div>
-<div class="col-span-9 grid grid-cols-6 gap-2 relative h-16 items-center">
-<!-- Appointment 1: 10:00 - 13:00 (Takes ~1.5 cols) -->
-<div class="col-span-2 bg-surface-container-lowest/90 backdrop-blur rounded-DEFAULT p-2 shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
-<div class="flex items-center justify-between gap-1">
-<span class="text-label-sm font-label-sm font-bold text-on-surface truncate">سارا احمدی</span>
-<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-tertiary-fixed/80 text-tertiary text-[10px] font-bold">
-                    بیعانه پرداخت شد
-                  </span>
-</div>
-<div class="flex items-center justify-between text-[11px] text-on-surface-variant">
-<span>کراتین ابریشمی (۱۰-۱۳)</span>
-<button class="text-primary hover:opacity-80 inline-flex items-center gap-0.5" onclick="openClientHairModal('سارا احمدی', 'کراتین ابریشمی', 'آسیب دکلره ۴۰٪ - تخلخل بالا')" title="مشاهده عکس موی مشتری">
-<span class="material-symbols-outlined text-[15px]">photo_camera</span>
-</button>
-</div>
-</div>
-<!-- Empty space for lunch/buffer -->
-<div class="col-span-1 text-center">
-<span class="text-[11px] text-on-surface-variant/60 font-medium">ضدعفونی</span>
-</div>
-<!-- Appointment 2: 16:00 - 19:30 (Takes ~2 cols) -->
-<div class="col-span-2 bg-primary-fixed/40 backdrop-blur rounded-DEFAULT p-2 shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
-<div class="flex items-center justify-between gap-1">
-<span class="text-label-sm font-label-sm font-bold text-on-surface truncate">مهسا کریمی</span>
-<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary text-on-primary text-[10px] font-bold">
-                    حضور در سالن
-                  </span>
-</div>
-<div class="flex items-center justify-between text-[11px] text-on-surface-variant">
-<span>بوتاکس و نانواستیم</span>
-<span class="text-label-sm font-bold text-primary">یونیت فعال</span>
-</div>
-</div>
-<!-- Free slot -->
-<div class="col-span-1 flex items-center justify-center">
-<button class="px-2 py-1 rounded-full text-[11px] bg-surface-container-high/60 text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors">
-                  + نوبت آزاد
-                </button>
-</div>
-</div>
-</div>
-<!-- UNIT 2: Russian Color & Light (Master Mahsa) -->
-<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low/60 rounded-DEFAULT p-2.5 transition-all hover:bg-surface-container-low">
-<div class="col-span-3 flex items-center gap-3">
-<div class="relative shrink-0">
-<img class="w-11 h-11 rounded-full object-cover shadow-sm" data-alt="Portrait of master hair colorist Mahsa in chic aesthetic salon lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-iclJdsol0l4RogfQewBna7jO1VtozslKH4OK5P4WrQqHTNalGBuQ1uA6n4FDb8a2Ui1-i_fkYY0fHppjJcFVKlFsloynn4V31xGOn_aqdgc5N3XS4rXi6rshKVTTcaPMHT5Mi4DEwke7mYUBTG9svOo-cXMVv3gEQJ91EOAg-iyNvf12MBp3PwRdGju-BUYAaNTfzvYXyG-JK3Prvhfz0udWo0J2We8iwinAOscQ-TocO0PNlDfdaQ"/>
-<span class="absolute bottom-0 left-0 w-3 h-3 rounded-full bg-tertiary"></span>
-</div>
-<div class="flex flex-col min-w-0">
-<span class="text-label-md font-label-md font-bold text-on-surface truncate">یونیت ۲ - رنگ و لایت روسی</span>
-<span class="text-label-sm font-label-sm text-primary font-semibold truncate">مستر مهسا تهرانی</span>
-</div>
-</div>
-<div class="col-span-9 grid grid-cols-6 gap-2 relative h-16 items-center">
-<!-- Long Session: 11:00 - 16:00 (Takes ~3 cols) -->
-<div class="col-span-3 bg-surface-container-lowest/90 backdrop-blur rounded-DEFAULT p-2 shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
-<div class="flex items-center justify-between gap-1">
-<div class="flex items-center gap-1.5">
-<span class="text-label-sm font-label-sm font-bold text-on-surface">فرنوش پیروز</span>
-<span class="text-xs">🌸 VIP</span>
-</div>
-<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-tertiary-fixed/80 text-tertiary text-[10px] font-bold">
-                    بیعانه تسویه
-                  </span>
-</div>
-<div class="flex items-center justify-between text-[11px] text-on-surface-variant">
-<span>آمبره روسی و پودر اولاپلکس No.1 (۱۱:۰۰ تا ۱۶:۰۰)</span>
-<button class="text-primary hover:opacity-80 inline-flex items-center gap-0.5" onclick="openClientHairModal('فرنوش پیروز', 'آمبره روسی', 'پایه ۸ لایت قبلی - نیازمند ترمیم ریشه')" title="مشاهده مو و فرم مشاوره">
-<span class="material-symbols-outlined text-[15px]">clinical_notes</span>
-</button>
-</div>
-</div>
-<!-- Blocked / Cleaning Slot -->
-<div class="col-span-1 bg-surface-container-highest/60 rounded-DEFAULT p-2 flex items-center justify-center text-center">
-<span class="text-[10px] text-on-surface-variant font-medium flex items-center gap-1">
-<span class="material-symbols-outlined text-[13px]">lock</span> شارژ مواد
-                </span>
-</div>
-<!-- Available / Free -->
-<div class="col-span-2 flex items-center justify-center gap-2">
-<span class="text-label-sm font-label-sm text-tertiary font-medium">۱۷:۰۰ به بعد آزاد</span>
-<button class="px-3 py-1 rounded-full text-label-sm font-label-sm bg-primary/10 text-primary hover:bg-primary hover:text-on-primary transition-all">
-                  رزرو فوری
-                </button>
-</div>
-</div>
-</div>
-<!-- UNIT 3: Nail Artist Parisa -->
-<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low/60 rounded-DEFAULT p-2.5 transition-all hover:bg-surface-container-low">
-<div class="col-span-3 flex items-center gap-3">
-<div class="relative shrink-0">
-<img class="w-11 h-11 rounded-full object-cover shadow-sm" data-alt="Professional nail technician Parisa smiling in modern luxury nail spa studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCo7wrUoVRPCGWKWou52vR2pJXFkB0Ep6eTrKn7dQi8tcqFNYy0f8ZZsHagW3uOibfJlZjZypLXEwQQkUpiqg6WSK8QEmRCdIqe5cmoUu-21gv5HXuAPaB5f6IUqT8RQUkomMTgjdi-LvEwYd5sUozbhJlv2FN8znEtPsGWHRvaWv0ekAo6wQJKBCdQGVV_pMZEq_NtLNtd_o0laRdbCQC1IxaSlY8MBYr99poHWxAUVzRw0P1sBhEA4A"/>
-<span class="absolute bottom-0 left-0 w-3 h-3 rounded-full bg-tertiary"></span>
-</div>
-<div class="flex flex-col min-w-0">
-<span class="text-label-md font-label-md font-bold text-on-surface truncate">یونیت ۳ - کاشت و دیزاین ناخن</span>
-<span class="text-label-sm font-label-sm text-primary font-semibold truncate">آرتیست پریسا راد</span>
-</div>
-</div>
-<div class="col-span-9 grid grid-cols-6 gap-2 relative h-16 items-center">
-<!-- Slot 1: 10:30 - 12:00 -->
-<div class="col-span-1 bg-surface-container-lowest/90 backdrop-blur rounded-DEFAULT p-2 shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="text-[11px] font-bold text-on-surface truncate">کیانا نوری</span>
-</div>
-<span class="text-[10px] text-on-surface-variant truncate">ترمیم لمینت و ژلیش</span>
-</div>
-<!-- Slot 2: 12:30 - 14:00 -->
-<div class="col-span-1 bg-surface-container-lowest/90 backdrop-blur rounded-DEFAULT p-2 shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="text-[11px] font-bold text-on-surface truncate">نازنین راد</span>
-<span class="w-2 h-2 rounded-full bg-tertiary" title="تایید بیعانه"></span>
-</div>
-<span class="text-[10px] text-on-surface-variant truncate">کاشت پلی‌ژل نود</span>
-</div>
-<!-- Afternoon Slot 3: 15:00 - 17:00 -->
-<div class="col-span-2 bg-primary-fixed/40 backdrop-blur rounded-DEFAULT p-2 shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="text-label-sm font-label-sm font-bold text-on-surface truncate">غزل جمشیدی</span>
-<span class="px-1.5 py-0.5 rounded bg-primary text-on-primary text-[9px] font-bold">در حال انجام</span>
-</div>
-<span class="text-[11px] text-on-surface-variant">مانیکور روسی + دیزاین مرواریدی</span>
-</div>
-<!-- Evening Slot -->
-<div class="col-span-2 flex items-center justify-center">
-<button class="px-3 py-1.5 rounded-full text-label-sm font-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface">
-                  + ثبت نوبت عصر (۱۸ الی ۲۰)
-                </button>
-</div>
-</div>
-</div>
-<!-- UNIT 4: Lash & Brow (Artist Bahareh) -->
-<div class="grid grid-cols-12 gap-2 items-center bg-surface-container-low/60 rounded-DEFAULT p-2.5 transition-all hover:bg-surface-container-low">
-<div class="col-span-3 flex items-center gap-3">
-<div class="relative shrink-0">
-<img class="w-11 h-11 rounded-full object-cover shadow-sm" data-alt="Portrait of lash artist Bahareh in calm serene luxury beauty parlor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWX64tQYkq1WhGZo4DxBg1bAD8nHJibktBJxUzVxpwy5kaHXX09CK-kTVBb2GiCumBSPCQLijYRiv_uTFZyC7uIlnmKm8GsFwYR9zvSD4XiTjx6BmCKPlOexYlCC5QAgr0NeNoeLiQX0YBo5nrbP86--J2NSfOBU_D1lYFrqV4TFNOmiausgXbBFkTGBIiOpvwQs6JAiTjKe-Mi5jzZScM4qXuguAloppOg3fvuMglvrK3uUpRJ9ZHPA"/>
-<span class="absolute bottom-0 left-0 w-3 h-3 rounded-full bg-tertiary"></span>
-</div>
-<div class="flex flex-col min-w-0">
-<span class="text-label-md font-label-md font-bold text-on-surface truncate">یونیت ۴ - مژه و ابرو</span>
-<span class="text-label-sm font-label-sm text-primary font-semibold truncate">آرتیست بهاره شمس</span>
-</div>
-</div>
-<div class="col-span-9 grid grid-cols-6 gap-2 relative h-16 items-center">
-<!-- Slot: 10:00 - 12:00 -->
-<div class="col-span-2 bg-surface-container-lowest/90 backdrop-blur rounded-DEFAULT p-2 shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="text-label-sm font-label-sm font-bold text-on-surface truncate">مونا خسروی</span>
-<span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-tertiary-fixed/80 text-tertiary text-[10px] font-bold">
-                    بیعانه آنلاین
-                  </span>
-</div>
-<div class="flex items-center justify-between text-[11px] text-on-surface-variant">
-<span>اکستنشن مگا والیوم روسی (۱۰ تا ۱۲)</span>
-<span class="text-xs">🌸 ۵۰ امتیاز</span>
-</div>
-</div>
-<!-- Free & Available -->
-<div class="col-span-2 flex items-center justify-center">
-<span class="text-label-sm font-label-sm text-on-surface-variant/70">تایم استراحت و آموزش</span>
-</div>
-<div class="col-span-2 bg-surface-container-lowest/90 backdrop-blur rounded-DEFAULT p-2 shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between">
-<span class="text-label-sm font-label-sm font-bold text-on-surface truncate">نیلوفر کیان</span>
-<span class="px-1.5 py-0.5 rounded bg-surface-container-high text-primary text-[10px] font-bold">رزرو تلفنی</span>
-</div>
-<span class="text-[11px] text-on-surface-variant">لیفت و لمینت مژه و بوتاکس ابرو (۱۸-۱۹:۳۰)</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Timeline Legend Footer -->
-<div class="mt-4 pt-3 flex flex-wrap items-center justify-between gap-3 text-label-sm font-label-sm text-on-surface-variant border-t border-surface-container-high">
-<div class="flex items-center gap-4 flex-wrap">
-<span class="flex items-center gap-1.5">
-<span class="w-3 h-3 rounded-full bg-tertiary-fixed"></span>
-          بیعانه پرداخت شده (تایید شده)
-        </span>
-<span class="flex items-center gap-1.5">
-<span class="w-3 h-3 rounded-full bg-primary"></span>
-          پذیرش شده و حضور در سالن
-        </span>
-<span class="flex items-center gap-1.5">
-<span class="w-3 h-3 rounded-full bg-surface-container-highest"></span>
-          بازه زمانی مسدود یا ضدعفونی
-        </span>
-</div>
-<span class="text-primary font-semibold">پشتیبانی ۲۴ ساعته پذیرش: داخلی ۱۰۴</span>
-</div>
-</section>
-<!-- DUAL WIDGET SECTION: ACADEMY/STUDENTS & INVENTORY/WALLET -->
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
-<!-- RIGHT WIDGET: Course & Student Manager (LMS Control) -->
-<div class="lg:col-span-7 rounded-lg bg-surface-container-lowest/90 backdrop-blur-xl p-space-lg shadow-sm flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-4">
-<div class="flex items-center gap-2.5">
-<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
-<span class="material-symbols-outlined text-[22px]">workspace_premium</span>
-</div>
-<div>
-<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface">مدیریت سریع دوره‌ها و هنرجویان</h3>
-<span class="text-label-sm font-label-sm text-on-surface-variant">تایید مدارک بین‌المللی و بازخورد مدرسین</span>
-</div>
-</div>
-<span class="px-2.5 py-1 rounded-full bg-primary-fixed/50 text-primary font-label-sm text-label-sm font-bold">
-            ۳ درخواست تایید
-          </span>
-</div>
-<!-- Student Certificate Verification Queue -->
-<div class="space-y-3 mb-6">
-<h4 class="text-label-md font-label-md font-bold text-on-surface flex items-center gap-1.5">
-<span class="material-symbols-outlined text-primary text-[18px]">verified</span>
-            درخواست‌های صدور سرتیفیکیت طلایی آکادمی
-          </h4>
-<!-- Student Card 1 -->
-<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3 rounded-DEFAULT bg-surface-container-low transition-colors hover:bg-surface-container">
-<div class="flex items-center gap-3">
-<img class="w-10 h-10 rounded-full object-cover shadow-sm" data-alt="Student photo of young Persian woman smiling in beauty certificate graduation portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3aiq8PqA7UauOsHmVAdM3hiP_7xT-AVxyiR3VM9MTtBYf0Dsn9zLB-hLHe7yeSad4X8MyWHsEONT8snmaYA5ThAAf_C4PEVzGWgpBML_6F3PDictoAFpxvCGuJshMSlFV8ajLnMUs8Ebwdi_bfEomMmfOiZo8NwTUG6o6-B75TEAi1MiQxv7Ln-hNFGZg_vaSik4KZMcXAEjvUUuADqHJxbf_dRODPC1Zbrzax8K_piGzgvONx31puA"/>
-<div>
-<div class="flex items-center gap-2">
-<span class="text-label-md font-label-md font-bold text-on-surface">آیدا معتمدی</span>
-<span class="text-[10px] px-2 py-0.5 rounded-full bg-surface-container-lowest text-on-surface-variant">کد: GD-4921</span>
-</div>
-<span class="text-label-sm font-label-sm text-on-surface-variant">مسترکلاس احیای نانو کراتین روسی • نمره عملی: ۱۹.۵</span>
-</div>
-</div>
-<div class="flex items-center gap-2 self-end sm:self-center">
-<button class="px-4 py-1.5 rounded-full bg-primary text-on-primary text-label-sm font-label-sm font-bold shadow-sm hover:opacity-90 transition-all" onclick="approveCert(this, 'آیدا معتمدی')">
-                تأیید و صدور QR
-              </button>
-<button class="p-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors" title="مشاهده پروژه عملی">
-<span class="material-symbols-outlined text-[18px]">visibility</span>
-</button>
-</div>
-</div>
-<!-- Student Card 2 -->
-<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3 rounded-DEFAULT bg-surface-container-low transition-colors hover:bg-surface-container">
-<div class="flex items-center gap-3">
-<img class="w-10 h-10 rounded-full object-cover shadow-sm" data-alt="Beauty academy student portfolio photo for nail art certificate in luxury salon setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLuMBUoS-2FNr_mJSDXjgCdN8EJJdbUayu9TZHxZlJdhJJ7WIaZ-uGGc_xF6hM6Xag9JsTFQE5DqT11t7TPRocU1pMdVXZt70BKZUR9TJZ693ziHpMJcXhjxGrjylgRnMptx9AddOzjxj0rszlxssjk-A10HjxofKLok_Oxb-Cid-56D5qE9pEZoF3UNiIPLGK5dswinuSRE0hCpc4xjbuT0qda-fjdWnkHQyJY75QE9hMua4SHlmvMw"/>
-<div>
-<div class="flex items-center gap-2">
-<span class="text-label-md font-label-md font-bold text-on-surface">پریا اسدی</span>
-<span class="text-[10px] px-2 py-0.5 rounded-full bg-surface-container-lowest text-on-surface-variant">کد: GD-4928</span>
-</div>
-<span class="text-label-sm font-label-sm text-on-surface-variant">دوره جامع ژلپولیش و لمینت پیشرفته • آزمون تئوری پاس شد</span>
-</div>
-</div>
-<div class="flex items-center gap-2 self-end sm:self-center">
-<button class="px-4 py-1.5 rounded-full bg-primary text-on-primary text-label-sm font-label-sm font-bold shadow-sm hover:opacity-90 transition-all" onclick="approveCert(this, 'پریا اسدی')">
-                تأیید و صدور QR
-              </button>
-<button class="p-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors" title="مشاهده ژورنال ناخن">
-<span class="material-symbols-outlined text-[18px]">visibility</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Instructor Quick Q&A Section -->
-<div>
-<h4 class="text-label-md font-label-md font-bold text-on-surface flex items-center justify-between mb-2">
-<span class="flex items-center gap-1.5">
-<span class="material-symbols-outlined text-secondary text-[18px]">forum</span>
-              پرسش‌های منتظر پاسخ هنرجویان
-            </span>
-<span class="text-[11px] text-primary cursor-pointer hover:underline">مشاهده همه (۸ پرسش)</span>
-</h4>
-<div class="p-3.5 rounded-DEFAULT bg-surface-container-lowest shadow-sm flex flex-col gap-2.5">
-<div class="flex items-center justify-between text-label-sm font-label-sm">
-<span class="font-bold text-on-surface">فرشته کاویانی (دوره آمبره روسی):</span>
-<span class="text-on-surface-variant text-[11px]">۱۵ دقیقه پیش</span>
-</div>
-<p class="text-body-sm font-body-sm text-on-surface-variant bg-surface-container-low p-2.5 rounded">
-              «استاد تهرانی عزیز، برای مویی که قبلاً حنا داشته و الان دکلره پایه ۶ میده، شارژ مواد اولاپلکس در مرحله دوم به چه نسبتی پیشنهاد میشه؟»
+</head>
+<body class="app-shell antialiased min-h-screen bg-[#fdf8fa] text-on-surface p-4 sm:p-6 lg:p-8 overflow-x-hidden">
+  <!-- Ambient Lighting Accents -->
+  <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-32 right-1/4 h-96 w-96 rounded-full bg-pink-100/50 blur-3xl"></div>
+    <div class="absolute top-1/3 -left-20 h-96 w-96 rounded-full bg-rose-100/30 blur-3xl"></div>
+  </div>
+
+  <!-- UNIFIED SIDEBAR-ONLY ADMIN LAYOUT SHELL (Max-1440px) -->
+  <div class="max-w-[1440px] mx-auto flex flex-col lg:flex-row gap-6 items-start w-full relative z-10">
+    
+    <!-- Right Admin Navigation Sidebar (Sole Admin Shell Navigation) -->
+    <aside class="w-full lg:w-64 shrink-0 lg:sticky lg:top-6 bg-white p-5 rounded-2xl border border-[#debec8]/60 shadow-sm flex flex-col justify-between gap-6 text-right">
+      <div class="space-y-4">
+        <!-- Brand Header -->
+        <div class="flex items-center gap-3 px-1 pb-3 border-b border-slate-100">
+          <div class="w-10 h-10 rounded-xl bg-pink-50 border border-pink-100 flex items-center justify-center text-[#d23284] shrink-0 font-black text-sm">
+            SD
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">سالن و آکادمی سوگند</h2>
+            <p class="text-[11px] text-slate-500">پنل مدیریت یکپارچه سالن</p>
+          </div>
+        </div>
+
+        <!-- Primary CTA: ثبت سریع نوبت تلفنی -->
+        <a href="admin-quick-booking.html" class="btn btn-primary h-10 w-full rounded-xl text-xs font-semibold shadow-xs flex items-center justify-center gap-1.5 whitespace-nowrap">
+          <span class="material-symbols-outlined text-[18px]">add_call</span>
+          <span>📞 ثبت سریع نوبت تلفنی</span>
+        </a>
+
+        <!-- Navigation Menu Links (Single line, whitespace-nowrap) -->
+                        <nav class="flex flex-col gap-1 text-xs">
+          <a href="admin-reception.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">grid_view</span>
+            <span>داشبورد پذیرش</span>
+          </a>
+          <a href="admin-quick-booking.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">phone_in_talk</span>
+            <span>ثبت سریع نوبت تلفنی</span>
+          </a>
+          <a href="admin-calendar.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap bg-[#d23284]/10 text-[#d23284] font-bold">
+            <span class="material-symbols-outlined text-[18px]">calendar_month</span>
+            <span>تقویم و نوبت‌دهی</span>
+          </a>
+          <a href="admin-services.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">design_services</span>
+            <span>تعرفه خدمات و تخفیف‌ها</span>
+          </a>
+          <a href="admin-orders.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">local_shipping</span>
+            <span>سفارشات فروشگاه هوم‌کر</span>
+          </a>
+          <a href="admin-cms.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">post_add</span>
+            <span>مدیریت محتوا و مقالات (CMS)</span>
+          </a>
+          <a href="pos-cashier.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">payments</span>
+            <span>صندوق و پوز فروش</span>
+          </a>
+          <a href="client-crm.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">perm_contact_calendar</span>
+            <span>پرونده کلاینت‌ها (CRM)</span>
+          </a>
+          <a href="staff-shifts.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">schedule</span>
+            <span>شیفت و حضور پرسنل</span>
+          </a>
+          <a href="staff-portal.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">badge</span>
+            <span>پورتال آرتیست</span>
+          </a>
+          <a href="staff-commission.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">price_change</span>
+            <span>پورسانت و مالی</span>
+          </a>
+          <a href="inventory.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+            <span>انبار و ملزومات</span>
+          </a>
+          <a href="inventory-advanced.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">science</span>
+            <span>فرمولاسیون و میلی‌گرم</span>
+          </a>
+          <a href="admin-roles.html" class="flex items-center gap-2.5 px-3 py-2 rounded-xl transition-all whitespace-nowrap text-slate-600 hover:bg-slate-50 hover:text-slate-900 font-medium">
+            <span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+            <span>مدیران و دسترسی‌ها (RBAC)</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom of Sidebar: Logged-in Staff Profile + Compact Action Buttons -->
+      <div class="pt-4 border-t border-slate-100 space-y-3">
+        <!-- Staff Identity Box -->
+        <div class="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 border border-slate-100">
+          <div class="w-8 h-8 rounded-full bg-pink-100 text-[#d23284] flex items-center justify-center font-bold text-xs shrink-0">
+            س
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="font-bold text-slate-800 text-xs truncate">سارا افشار</div>
+            <div class="text-[10px] text-slate-400 truncate">مدیر داخلی سالن</div>
+          </div>
+        </div>
+
+        <!-- Compact Bottom Buttons: Public Site & Logout -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <a href="index.html" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition-colors whitespace-nowrap text-[11px]" title="مشاهده سایت عمومی">
+            <span class="material-symbols-outlined text-[15px]">public</span>
+            <span>سایت عمومی</span>
+          </a>
+          <a href="admin-login.html" class="flex items-center justify-center gap-1 py-1.5 px-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-medium transition-colors whitespace-nowrap text-[11px]" title="خروج به پرتال ورود">
+            <span class="material-symbols-outlined text-[15px]">logout</span>
+            <span>خروج امن</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Left Main Workspace (Massive Breathing Room) -->
+    <main class="flex-1 min-w-0 w-full space-y-6 text-right">
+
+        <!-- 1. Top Bar -->
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-800">
+              تقویم و جدول زمان‌بندی نوبت‌ها 📅
+            </h1>
+            <p class="text-xs text-slate-500">
+              مدیریت سانس‌های لاین‌های زیبایی، وضعیت یونیت‌ها و رزروهای کلاینت در شعبه الهیه.
             </p>
-<div class="flex items-center gap-2 pt-1">
-<input class="flex-1 px-4 py-2 rounded-full bg-surface-container-low text-label-sm font-label-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/30" placeholder="پاسخ صوتی یا متنی سریع به هنرجو..." type="text"/>
-<button class="px-4 py-2 rounded-full bg-secondary text-on-secondary text-label-sm font-label-sm font-bold hover:opacity-90 transition-opacity" onclick="sendQuickReply(this)">
-                ارسال پاسخ
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Date Picker Badge Button -->
+            <button type="button" id="datePickerBadgeBtn" onclick="openDatePickerModal()" class="flex items-center gap-1.5 bg-slate-50 hover:bg-pink-50/50 border border-slate-200 hover:border-[#d23284] px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-800 transition-all cursor-pointer group shadow-2xs" title="تغییر تاریخ تقویم">
+              <span class="material-symbols-outlined text-[16px] text-[#d23284] group-hover:scale-110 transition-transform">calendar_today</span>
+              <span id="currentCalendarDateText">پنج‌شنبه، ۲۰ اردیبهشت ۱۴۰۳</span>
+              <span class="material-symbols-outlined text-[16px] text-slate-400">expand_more</span>
+            </button>
+
+            <!-- Block Time Button -->
+            <button type="button" onclick="openBlockTimeModal()" class="btn btn-outline h-9 px-3.5 rounded-xl text-xs font-semibold text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all cursor-pointer flex items-center gap-1.5" id="blockSlotBtn" title="مسدودسازی سانس استراحت یا نظافت">
+              <span class="material-symbols-outlined text-[16px] text-amber-600">block</span>
+              <span id="blockSlotText">بلاک زمان ناهار/نظافت</span>
+            </button>
+
+            <!-- Quick Phone Booking Button -->
+            <button type="button" onclick="openQuickPhoneBookingModal()" class="btn btn-primary h-9 px-4 rounded-xl text-xs font-semibold shadow-xs flex items-center gap-1.5 whitespace-nowrap cursor-pointer" id="topQuickBookingBtn" title="ثبت سریع نوبت مشتری تلفنی یا حضوری">
+              <span class="material-symbols-outlined text-[16px]">add_call</span>
+              <span>+ ثبت سریع نوبت تلفنی</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. KPI Cards Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-2">
+            <span class="text-xs text-slate-500">ظرفیت سانس‌های امروز:</span>
+            <div class="flex items-baseline gap-1">
+              <span id="kpiCapacityVal" class="text-2xl font-bold text-slate-900 price-val">۸۵٪</span>
+              <span id="kpiCapacitySub" class="text-xs text-emerald-600 font-bold">(۲۸ از ۳۲ سانس)</span>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-2">
+            <span class="text-xs text-slate-500">یونیت‌های فعال در شیفت:</span>
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-bold text-[#d23284] price-val">۸</span>
+              <span class="text-xs text-slate-500">صندلی بیوتی</span>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-2">
+            <span class="text-xs text-slate-500">مجموع دریافتی بیعانه‌ها:</span>
+            <div class="flex items-baseline gap-1">
+              <span id="kpiDepositVal" class="text-2xl font-bold text-slate-900 price-val">۱۲,۲۰۰,۰۰۰</span>
+              <span class="text-xs text-slate-500">تومان</span>
+            </div>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col justify-between space-y-2">
+            <span class="text-xs text-slate-500">کنسلی یا جابجایی:</span>
+            <div class="flex items-baseline gap-1">
+              <span class="text-2xl font-bold text-emerald-600 price-val">۰</span>
+              <span class="text-xs text-slate-500">مورد در ۴۸ ساعت گذشته</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Calendar Grid Panel -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <h2 class="text-sm font-bold text-slate-800">تایم‌لاین ستونی مستر آرتیست‌ها</h2>
+            <div class="flex items-center gap-3 text-xs text-slate-500">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span>رزرو قطعی</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>در انتظار مراجعه</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>بلاک شده</span>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse min-w-[700px] text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 text-slate-700 font-bold">
+                  <th class="py-3 px-3 w-20 whitespace-nowrap">ساعت</th>
+                  <th class="py-3 px-3 whitespace-nowrap">نگار رادفر (لاین احیا)</th>
+                  <th class="py-3 px-3 whitespace-nowrap">مهسا تهرانی (لاین بوتاکس)</th>
+                  <th class="py-3 px-3 whitespace-nowrap">آیدا مقدم (رنگ و بالیاژ)</th>
+                  <th class="py-3 px-3 whitespace-nowrap">نیلوفر رستمی (ناخن و اسپا)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-600" id="calendarTimelineTbody">
+                <!-- ۱۰:۰۰ -->
+                <tr id="row-1000">
+                  <td class="py-3 px-3 font-mono font-bold text-slate-800 whitespace-nowrap">۱۰:۰۰</td>
+                  <td class="py-3 px-3 col-negar">
+                    <div class="appointment-card cursor-pointer p-2.5 rounded-xl bg-pink-50 border border-pink-200 text-right space-y-1 hover:scale-[1.01] hover:shadow-md transition-all group"
+                         data-client="سحر رادمنش"
+                         data-phone="۰۹۱۲۳۴۵۶۷۸۹"
+                         data-service="نانوریباندینگ و فیلرتراپی مو"
+                         data-master="negar"
+                         data-time="1000"
+                         data-date="۱۴۰۳/۰۲/۲۰"
+                         data-status="confirmed"
+                         data-deposit="۵۰۰,۰۰۰"
+                         data-payment="آنلاین (درگاه زیبال)"
+                         data-duration="۱۸۰ دقیقه"
+                         data-note="موی دکلره شده با الاستیسیته پایین">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="font-bold text-[#d23284] block truncate">سحر رادمنش</span>
+                        <span class="appointment-badge text-[9px] bg-pink-100 text-[#d23284] px-1.5 py-0.5 rounded font-semibold whitespace-nowrap">رزرو قطعی</span>
+                      </div>
+                      <span class="text-[11px] text-slate-700 block font-medium truncate">نانوریباندینگ مو</span>
+                      <div class="flex items-center justify-between text-[10px] text-slate-500 pt-0.5">
+                        <span>مدت: ۱۸۰ دقیقه</span>
+                        <span class="text-emerald-700 font-bold">تسویه شد</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 col-mahsa">
+                    <div class="appointment-card cursor-pointer p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-right space-y-1 hover:scale-[1.01] hover:shadow-md transition-all group"
+                         data-client="مریم حسینی"
+                         data-phone="۰۹۱۹۸۷۶۵۴۳۲"
+                         data-service="بوتاکس و احیای سرد مو"
+                         data-master="mahsa"
+                         data-time="1000"
+                         data-date="۱۴۰۳/۰۲/۲۰"
+                         data-status="waiting"
+                         data-deposit="۳۵۰,۰۰۰"
+                         data-payment="کارت به کارت"
+                         data-duration="۹۰ دقیقه"
+                         data-note="تست آلرژی انجام شده">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="font-bold text-amber-900 block truncate">مریم حسینی</span>
+                        <span class="appointment-badge text-[9px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-semibold whitespace-nowrap">در انتظار مراجعه</span>
+                      </div>
+                      <span class="text-[11px] text-slate-700 block font-medium truncate">بوتاکس مو</span>
+                      <div class="flex items-center justify-between text-[10px] text-slate-500 pt-0.5">
+                        <span>مدت: ۹۰ دقیقه</span>
+                        <span class="text-amber-700 font-bold">بیعانه ۳۵۰ ت</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 col-aida">
+                    <div class="appointment-card cursor-pointer p-2.5 rounded-xl bg-pink-50 border border-pink-200 text-right space-y-1 hover:scale-[1.01] hover:shadow-md transition-all group"
+                         data-client="مونا حسینی"
+                         data-phone="۰۹۳۵۱۱۱۲۲۳۳"
+                         data-service="بالیاژ روسی و رنگساژ تخصصی"
+                         data-master="aida"
+                         data-time="1000"
+                         data-date="۱۴۰۳/۰۲/۲۰"
+                         data-status="confirmed"
+                         data-deposit="۸۰۰,۰۰۰"
+                         data-payment="آنلاین (درگاه زیبال)"
+                         data-duration="۴ ساعت کامل"
+                         data-note="پایه دکلره ۹ به بالا">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="font-bold text-[#d23284] block truncate">مونا حسینی</span>
+                        <span class="appointment-badge text-[9px] bg-pink-100 text-[#d23284] px-1.5 py-0.5 rounded font-semibold whitespace-nowrap">رزرو قطعی</span>
+                      </div>
+                      <span class="text-[11px] text-slate-700 block font-medium truncate">بالیاژ روسی</span>
+                      <div class="flex items-center justify-between text-[10px] text-slate-500 pt-0.5">
+                        <span>مدت: ۴ ساعت</span>
+                        <span class="text-emerald-700 font-bold">تسویه شد</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 col-niloufar">
+                    <div class="appointment-card cursor-pointer p-2.5 rounded-xl bg-pink-50 border border-pink-200 text-right space-y-1 hover:scale-[1.01] hover:shadow-md transition-all group"
+                         data-client="ساناز پیروز"
+                         data-phone="۰۹۱۲۹۹۹۸۸۷۷"
+                         data-service="ژلیش ناخن و پدیکور VIP"
+                         data-master="niloufar"
+                         data-time="1000"
+                         data-date="۱۴۰۳/۰۲/۲۰"
+                         data-status="confirmed"
+                         data-deposit="۲۵۰,۰۰۰"
+                         data-payment="پوز سالن"
+                         data-duration="۶۰ دقیقه"
+                         data-note="فرم بادامی، دیزاین کروم">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="font-bold text-[#d23284] block truncate">ساناز پیروز</span>
+                        <span class="appointment-badge text-[9px] bg-pink-100 text-[#d23284] px-1.5 py-0.5 rounded font-semibold whitespace-nowrap">رزرو قطعی</span>
+                      </div>
+                      <span class="text-[11px] text-slate-700 block font-medium truncate">ژلیش ناخن و اسپا</span>
+                      <div class="flex items-center justify-between text-[10px] text-slate-500 pt-0.5">
+                        <span>مدت: ۶۰ دقیقه</span>
+                        <span class="text-emerald-700 font-bold">تسویه شد</span>
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ۱۲:۰۰ / ۱۲:۳۰ -->
+                <tr id="row-1200">
+                  <td class="py-3 px-3 font-mono font-bold text-slate-800 whitespace-nowrap">۱۲:۳۰</td>
+                  <td class="py-3 px-3 col-negar">
+                    <button type="button" class="empty-slot-btn w-full p-2.5 rounded-xl border border-dashed border-slate-200 text-slate-400 hover:text-[#d23284] hover:bg-pink-50/50 hover:border-pink-300 text-center text-xs font-medium transition-all block cursor-pointer group" data-time="1200" data-master="negar">
+                      <span class="group-hover:hidden text-slate-400">سانس آزاد برای رزرو</span>
+                      <span class="hidden group-hover:inline-flex items-center justify-center gap-1 text-[#d23284] font-bold">+ ثبت نوبت</span>
+                    </button>
+                  </td>
+                  <td class="py-3 px-3 col-mahsa">
+                    <button type="button" class="empty-slot-btn w-full p-2.5 rounded-xl border border-dashed border-slate-200 text-slate-400 hover:text-[#d23284] hover:bg-pink-50/50 hover:border-pink-300 text-center text-xs font-medium transition-all block cursor-pointer group" data-time="1200" data-master="mahsa">
+                      <span class="group-hover:hidden text-slate-400">سانس آزاد برای رزرو</span>
+                      <span class="hidden group-hover:inline-flex items-center justify-center gap-1 text-[#d23284] font-bold">+ ثبت نوبت</span>
+                    </button>
+                  </td>
+                  <td class="py-3 px-3 col-aida">
+                    <button type="button" class="empty-slot-btn w-full p-2.5 rounded-xl border border-dashed border-slate-200 text-slate-400 hover:text-[#d23284] hover:bg-pink-50/50 hover:border-pink-300 text-center text-xs font-medium transition-all block cursor-pointer group" data-time="1200" data-master="aida">
+                      <span class="group-hover:hidden text-slate-400">سانس آزاد برای رزرو</span>
+                      <span class="hidden group-hover:inline-flex items-center justify-center gap-1 text-[#d23284] font-bold">+ ثبت نوبت</span>
+                    </button>
+                  </td>
+                  <td class="py-3 px-3 col-niloufar">
+                    <button type="button" class="empty-slot-btn w-full p-2.5 rounded-xl border border-dashed border-slate-200 text-slate-400 hover:text-[#d23284] hover:bg-pink-50/50 hover:border-pink-300 text-center text-xs font-medium transition-all block cursor-pointer group" data-time="1200" data-master="niloufar">
+                      <span class="group-hover:hidden text-slate-400">سانس آزاد برای رزرو</span>
+                      <span class="hidden group-hover:inline-flex items-center justify-center gap-1 text-[#d23284] font-bold">+ ثبت نوبت</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- ۱۴:۰۰ (بازه ناهار / استراحت) -->
+                <tr id="row-1400">
+                  <td class="py-3 px-3 font-mono font-bold text-slate-800 whitespace-nowrap">۱۴:۰۰</td>
+                  <td class="py-3 px-3" colspan="4">
+                    <div class="p-2.5 rounded-xl bg-slate-100 text-slate-600 text-center font-bold border border-slate-200/80">
+                      بازه استراحت ناهار، نظافت و استریلیزاسیون ابزار سالن
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- ۱۶:۰۰ -->
+                <tr id="row-1600">
+                  <td class="py-3 px-3 font-mono font-bold text-slate-800 whitespace-nowrap">۱۶:۰۰</td>
+                  <td class="py-3 px-3 col-negar">
+                    <button type="button" class="empty-slot-btn w-full p-2.5 rounded-xl border border-dashed border-slate-200 text-slate-400 hover:text-[#d23284] hover:bg-pink-50/50 hover:border-pink-300 text-center text-xs font-medium transition-all block cursor-pointer group" data-time="1600" data-master="negar">
+                      <span class="group-hover:hidden text-slate-400">سانس آزاد برای رزرو</span>
+                      <span class="hidden group-hover:inline-flex items-center justify-center gap-1 text-[#d23284] font-bold">+ ثبت نوبت</span>
+                    </button>
+                  </td>
+                  <td class="py-3 px-3 col-mahsa">
+                    <div class="appointment-card cursor-pointer p-2.5 rounded-xl bg-pink-50 border border-pink-200 text-right space-y-1 hover:scale-[1.01] hover:shadow-md transition-all group"
+                         data-client="زهرا کریمی"
+                         data-phone="۰۹۳۰۵۵۵۴۴۳۳"
+                         data-service="نانوبوتاکس تخصصی"
+                         data-master="mahsa"
+                         data-time="1600"
+                         data-date="۱۴۰۳/۰۲/۲۰"
+                         data-status="confirmed"
+                         data-deposit="۵۰۰,۰۰۰"
+                         data-payment="آنلاین (درگاه زیبال)"
+                         data-duration="۱۲۰ دقیقه"
+                         data-note="احیای کامل تار مو">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="font-bold text-[#d23284] block truncate">زهرا کریمی</span>
+                        <span class="appointment-badge text-[9px] bg-pink-100 text-[#d23284] px-1.5 py-0.5 rounded font-semibold whitespace-nowrap">رزرو قطعی</span>
+                      </div>
+                      <span class="text-[11px] text-slate-700 block font-medium truncate">نانوبوتاکس مو</span>
+                      <div class="flex items-center justify-between text-[10px] text-slate-500 pt-0.5">
+                        <span>مدت: ۱۲۰ دقیقه</span>
+                        <span class="text-emerald-700 font-bold">بیعانه ۵۰۰ ت</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="py-3 px-3 col-aida">
+                    <button type="button" class="empty-slot-btn w-full p-2.5 rounded-xl border border-dashed border-slate-200 text-slate-400 hover:text-[#d23284] hover:bg-pink-50/50 hover:border-pink-300 text-center text-xs font-medium transition-all block cursor-pointer group" data-time="1600" data-master="aida">
+                      <span class="group-hover:hidden text-slate-400">سانس آزاد برای رزرو</span>
+                      <span class="hidden group-hover:inline-flex items-center justify-center gap-1 text-[#d23284] font-bold">+ ثبت نوبت</span>
+                    </button>
+                  </td>
+                  <td class="py-3 px-3 col-niloufar">
+                    <button type="button" class="empty-slot-btn w-full p-2.5 rounded-xl border border-dashed border-slate-200 text-slate-400 hover:text-[#d23284] hover:bg-pink-50/50 hover:border-pink-300 text-center text-xs font-medium transition-all block cursor-pointer group" data-time="1600" data-master="niloufar">
+                      <span class="group-hover:hidden text-slate-400">سانس آزاد برای رزرو</span>
+                      <span class="hidden group-hover:inline-flex items-center justify-center gap-1 text-[#d23284] font-bold">+ ثبت نوبت</span>
+                    </button>
+                  </td>
+                </tr>
+
+                <!-- ۱۹:۰۰ -->
+                <tr id="row-1900">
+                  <td class="py-3 px-3 font-mono font-bold text-slate-800 whitespace-nowrap">۱۹:۰۰</td>
+                  <td class="py-3 px-3 col-negar">
+                    <button type="button" class="empty-slot-btn w-full p-2.5 rounded-xl border border-dashed border-slate-200 text-slate-400 hover:text-[#d23284] hover:bg-pink-50/50 hover:border-pink-300 text-center text-xs font-medium transition-all block cursor-pointer group" data-time="1900" data-master="negar">
+                      <span class="group-hover:hidden text-slate-400">سانس آزاد برای رزرو</span>
+                      <span class="hidden group-hover:inline-flex items-center justify-center gap-1 text-[#d23284] font-bold">+ ثبت نوبت</span>
+                    </button>
+                  </td>
+                  <td class="py-3 px-3 col-mahsa">
+                    <button type="button" class="empty-slot-btn w-full p-2.5 rounded-xl border border-dashed border-slate-200 text-slate-400 hover:text-[#d23284] hover:bg-pink-50/50 hover:border-pink-300 text-center text-xs font-medium transition-all block cursor-pointer group" data-time="1900" data-master="mahsa">
+                      <span class="group-hover:hidden text-slate-400">سانس آزاد برای رزرو</span>
+                      <span class="hidden group-hover:inline-flex items-center justify-center gap-1 text-[#d23284] font-bold">+ ثبت نوبت</span>
+                    </button>
+                  </td>
+                  <td class="py-3 px-3 col-aida">
+                    <button type="button" class="empty-slot-btn w-full p-2.5 rounded-xl border border-dashed border-slate-200 text-slate-400 hover:text-[#d23284] hover:bg-pink-50/50 hover:border-pink-300 text-center text-xs font-medium transition-all block cursor-pointer group" data-time="1900" data-master="aida">
+                      <span class="group-hover:hidden text-slate-400">سانس آزاد برای رزرو</span>
+                      <span class="hidden group-hover:inline-flex items-center justify-center gap-1 text-[#d23284] font-bold">+ ثبت نوبت</span>
+                    </button>
+                  </td>
+                  <td class="py-3 px-3 col-niloufar">
+                    <button type="button" class="empty-slot-btn w-full p-2.5 rounded-xl border border-dashed border-slate-200 text-slate-400 hover:text-[#d23284] hover:bg-pink-50/50 hover:border-pink-300 text-center text-xs font-medium transition-all block cursor-pointer group" data-time="1900" data-master="niloufar">
+                      <span class="group-hover:hidden text-slate-400">سانس آزاد برای رزرو</span>
+                      <span class="hidden group-hover:inline-flex items-center justify-center gap-1 text-[#d23284] font-bold">+ ثبت نوبت</span>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+
+        <!-- MODAL 1: Quick Phone Booking Modal -->
+        <div id="quickPhoneBookingModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+          <div class="bg-white rounded-t-3xl sm:rounded-2xl p-6 sm:p-7 sm:max-w-xl w-full text-right space-y-5 shadow-2xl border border-slate-100 sm:my-8 max-h-[90vh] overflow-y-auto">
+            <!-- Header -->
+            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-pink-50 text-[#d23284] flex items-center justify-center font-bold">
+                  <span class="material-symbols-outlined text-[20px]">add_call</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-800 text-sm">ثبت سریع نوبت تلفنی / حضوری توسط پذیرش</h3>
+                  <p class="text-[11px] text-slate-400">درج بلادرنگ در تایم‌لاین و صدور پیامک تایید</p>
+                </div>
+              </div>
+              <button type="button" onclick="closeQuickPhoneBookingModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs transition-colors cursor-pointer">
+                ✕
               </button>
-</div>
-</div>
-</div>
-</div>
-<div class="pt-4 mt-4 flex items-center justify-between border-t border-surface-container-high text-label-sm font-label-sm">
-<span class="text-on-surface-variant">وضعیت سرور ویدیوهای آموزشی آکادمی: <strong class="text-tertiary">پایدار (۹۹.۹٪)</strong></span>
-<a class="text-primary font-bold hover:underline" href="#">ورود به پنل جامع LMS ←</a>
-</div>
-</div>
-<!-- LEFT WIDGET: Blossom Wallet & Stock/Inventory Alerts -->
-<div class="lg:col-span-5 rounded-lg bg-surface-container-lowest/90 backdrop-blur-xl p-space-lg shadow-sm flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-4">
-<div class="flex items-center gap-2.5">
-<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
-<span class="material-symbols-outlined text-[22px]">inventory_2</span>
-</div>
-<div>
-<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface">انبار مواد و نقدینگی باشگاه</h3>
-<span class="text-label-sm font-label-sm text-on-surface-variant">کنترل مصرف متریال و کیف پول شکوفه</span>
-</div>
-</div>
-<span class="w-3 h-3 rounded-full bg-error animate-ping" title="هشدار فوری انبار"></span>
-</div>
-<!-- Inventory Shortage Warning Card -->
-<div class="p-3.5 rounded-DEFAULT bg-error-container/40 mb-4">
-<div class="flex items-center gap-2 mb-2 text-error font-bold text-label-md font-label-md">
-<span class="material-symbols-outlined text-[18px]">warning</span>
-<span>هشدار کمبود مواد مصرفی لاین کراتین و رنگ</span>
-</div>
-<div class="space-y-2">
-<!-- Material Item 1 -->
-<div class="flex items-center justify-between text-label-sm font-label-sm bg-surface-container-lowest p-2 rounded">
-<div>
-<span class="font-bold text-on-surface block">پودر دکلره اولاپلکس No.1 (۵۰۰ml)</span>
-<span class="text-on-surface-variant text-[11px]">موجودی فعلی: ۱ بسته (حداقل مجاز: ۳ بسته)</span>
-</div>
-<button class="px-3 py-1 rounded-full bg-error text-on-error text-[11px] font-bold hover:opacity-90" onclick="orderStock('Olaplex No.1')">
-                سفارش فوری
+            </div>
+
+            <!-- Form -->
+            <form id="quickPhoneBookingForm" class="space-y-4 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 1. Client Name & Phone -->
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">نام و نام خانوادگی مشتری: <span class="text-rose-500">*</span></label>
+                  <input type="text" id="phoneBookingClientName" required placeholder="مثلاً: سمیرا یزدانی" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all">
+                </div>
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">شماره تماس همراه: <span class="text-rose-500">*</span></label>
+                  <input type="tel" id="phoneBookingClientPhone" dir="ltr" required placeholder="0912..." class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none font-mono text-left transition-all">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 2. Service Line & Service -->
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">انتخاب لاین تخصصی و خدمت: <span class="text-rose-500">*</span></label>
+                  <select id="phoneBookingService" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all cursor-pointer">
+                    <option value="نانوریباندینگ و فیلرتراپی مو">احیا: نانوریباندینگ و فیلرتراپی مو</option>
+                    <option value="بوتاکس پروتئین و ابریشم‌سازی">احیا: بوتاکس پروتئین و ابریشم‌سازی</option>
+                    <option value="بالیاژ روسی و کالرملتینگ">رنگ: بالیاژ روسی و کالرملتینگ</option>
+                    <option value="آمبره سامبره و دکلره کامل">رنگ: آمبره سامبره و لایت ترکیبی</option>
+                    <option value="ژلیش روسی و مانیکور اسپا">ناخن: ژلیش روسی و مانیکور اسپا</option>
+                    <option value="فیشیال تخصصی و پاکسازی پوست">پوست: فیشیال تخصصی و پاکسازی</option>
+                  </select>
+                </div>
+
+                <!-- 3. Master Artist -->
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">انتخاب مستر آرتیست مسئول: <span class="text-rose-500">*</span></label>
+                  <select id="phoneBookingMaster" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all cursor-pointer">
+                    <option value="negar">نگار رادفر (لاین احیا)</option>
+                    <option value="mahsa">مهسا تهرانی (لاین بوتاکس)</option>
+                    <option value="aida">آیدا مقدم (رنگ و بالیاژ)</option>
+                    <option value="niloufar">نیلوفر رستمی (ناخن و اسپا)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 4. Date & Time Slot -->
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">تاریخ رزرو (شمسی):</label>
+                  <input type="text" id="phoneBookingDate" value="۱۴۰۳/۰۲/۲۰" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none font-mono text-center transition-all">
+                </div>
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">انتخاب سانس ساعتی: <span class="text-rose-500">*</span></label>
+                  <select id="phoneBookingTimeSlot" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all cursor-pointer font-mono">
+                    <option value="1000">۱۰:۰۰ صبح</option>
+                    <option value="1200">۱۲:۳۰ ظهر</option>
+                    <option value="1600" selected>۱۶:۰۰ عصر</option>
+                    <option value="1900">۱۹:۰۰ عصر</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- 5. Deposit Amount & Payment Method -->
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">مبلغ بیعانه دریافتی (تومان):</label>
+                  <input type="text" id="phoneBookingDepositAmount" value="۵۰۰,۰۰۰" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none font-mono text-left transition-all">
+                </div>
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">نحوه پرداخت بیعانه:</label>
+                  <select id="phoneBookingPaymentMethod" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all cursor-pointer">
+                    <option value="کارت به کارت">کارت به کارت</option>
+                    <option value="پوز سالن">پوز سالن (دستگاه کارتخوان)</option>
+                    <option value="نقدی">پرداخت نقدی به صندوق</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Submit Buttons -->
+              <div class="pt-2 flex items-center gap-3">
+                <button type="submit" class="btn btn-primary h-11 flex-1 rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">event_available</span>
+                  <span>ثبت نهایی نوبت و درج در تقویم</span>
+                </button>
+                <button type="button" onclick="closeQuickPhoneBookingModal()" class="h-11 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition-colors cursor-pointer">
+                  انصراف
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- MODAL 2: Block Time Modal -->
+        <div id="blockTimeModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+          <div class="bg-white rounded-t-3xl sm:rounded-2xl p-6 sm:p-7 sm:max-w-lg w-full text-right space-y-5 shadow-2xl border border-slate-100 sm:my-8 max-h-[90vh] overflow-y-auto">
+            <!-- Header -->
+            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold">
+                  <span class="material-symbols-outlined text-[20px]">block</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-800 text-sm">بلاک‌سازی بازه زمانی استراحت، نظافت یا جلسات داخلی</h3>
+                  <p class="text-[11px] text-slate-400">غیرفعال‌سازی موقت سانس در تایم‌لاین تقویم</p>
+                </div>
+              </div>
+              <button type="button" onclick="closeBlockTimeModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs transition-colors cursor-pointer">
+                ✕
               </button>
-</div>
-<!-- Material Item 2 -->
-<div class="flex items-center justify-between text-label-sm font-label-sm bg-surface-container-lowest p-2 rounded">
-<div>
-<span class="font-bold text-on-surface block">کراتین کادیوو برزیلی کاکائو (۱۰۰۰ml)</span>
-<span class="text-on-surface-variant text-[11px]">موجودی فعلی: کمتر از ۲۰۰ml (۱ نوبت باقی‌مانده)</span>
-</div>
-<button class="px-3 py-1 rounded-full bg-error text-on-error text-[11px] font-bold hover:opacity-90" onclick="orderStock('Cadiveu Brasil Cacau')">
-                سفارش فوری
+            </div>
+
+            <!-- Form -->
+            <form id="blockTimeForm" class="space-y-4 text-xs">
+              <!-- 1. Target Staff / Lines -->
+              <div class="space-y-1.5">
+                <label class="font-bold text-slate-700 block">انتخاب پرسنل / لاین مشمول:</label>
+                <select id="blockStaffTarget" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all cursor-pointer">
+                  <option value="all">همه پرسنل و یونیت‌های سالن (بلاک عمومی)</option>
+                  <option value="negar">نگار رادفر (لاین احیا)</option>
+                  <option value="mahsa">مهسا تهرانی (لاین بوتاکس)</option>
+                  <option value="aida">آیدا مقدم (رنگ و بالیاژ)</option>
+                  <option value="niloufar">نیلوفر رستمی (ناخن و اسپا)</option>
+                </select>
+              </div>
+
+              <!-- 2. Time Slot & Title -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">بازه ساعتی بلاک:</label>
+                  <select id="blockTimeSlot" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all cursor-pointer font-mono">
+                    <option value="1200">۱۲:۳۰ تا ۱۳:۳۰</option>
+                    <option value="1400" selected>۱۴:۰۰ تا ۱۵:۰۰ (استراحت ناهار)</option>
+                    <option value="1600">۱۶:۰۰ تا ۱۷:۰۰</option>
+                    <option value="1900">۱۹:۰۰ تا ۲۰:۰۰</option>
+                  </select>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">عنوان بلاک:</label>
+                  <select id="blockTitleSelect" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all cursor-pointer">
+                    <option value="استراحت ناهار و پرسنل">استراحت ناهار و پرسنل</option>
+                    <option value="نظافت و استریلایزاسیون ابزار سالن">نظافت و استریلایزاسیون ابزار سالن</option>
+                    <option value="جلسه داخلی هماهنگی مسترها">جلسه داخلی هماهنگی مسترها</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label class="font-bold text-slate-700 block">یادداشت تکمیلی (اختیاری):</label>
+                <input type="text" id="blockNoteInput" placeholder="توضیح کوتاه جهت اطلاع همکاران پذیرش..." class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all">
+              </div>
+
+              <!-- Submit Buttons -->
+              <div class="pt-2 flex items-center gap-3">
+                <button type="submit" class="btn btn-primary h-11 flex-1 rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-2 cursor-pointer bg-slate-800 hover:bg-slate-900 border-none">
+                  <span class="material-symbols-outlined text-[18px]">lock_clock</span>
+                  <span>اعمال بلاک زمان در تقویم</span>
+                </button>
+                <button type="button" onclick="closeBlockTimeModal()" class="h-11 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition-colors cursor-pointer">
+                  انصراف
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- MODAL 3: Date Picker Selector Modal -->
+        <div id="calendarDatePickerModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto transition-opacity duration-200">
+          <div class="bg-white rounded-t-3xl sm:rounded-2xl p-5 sm:p-6 sm:max-w-md w-full text-right space-y-4 shadow-2xl border border-slate-100 sm:my-8 max-h-[90vh] overflow-y-auto animate-in fade-in zoom-in-95 duration-200">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-pink-50 text-[#d23284] flex items-center justify-center font-bold">
+                  <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-800 text-sm">انتخاب تاریخ تقویم سالن</h3>
+                  <p class="text-[11px] text-slate-400">تقویم ماهانه جلالی (شنبه تا جمعه)</p>
+                </div>
+              </div>
+              <button type="button" onclick="closeDatePickerModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs transition-colors cursor-pointer" title="بستن">✕</button>
+            </div>
+
+            <!-- Month Controls & Switches -->
+            <div class="space-y-2.5">
+              <!-- Month Arrow Switcher -->
+              <div class="flex items-center justify-between p-2 rounded-2xl bg-slate-50 border border-slate-100">
+                <button type="button" onclick="navigateCalendarMonth(-1)" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:border-[#d23284] text-slate-700 hover:text-[#d23284] flex items-center justify-center transition-all cursor-pointer shadow-2xs" title="ماه قبل">
+                  <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                </button>
+                <div class="text-center">
+                  <span id="calendarGridMonthTitle" class="font-bold text-slate-800 text-sm">اردیبهشت ۱۴۰۳</span>
+                  <span class="text-[10px] text-slate-400 block">سالن زیبایی سوگند الهیه</span>
+                </div>
+                <button type="button" onclick="navigateCalendarMonth(1)" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:border-[#d23284] text-slate-700 hover:text-[#d23284] flex items-center justify-center transition-all cursor-pointer shadow-2xs" title="ماه بعد">
+                  <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                </button>
+              </div>
+
+              <!-- Month Tabs -->
+              <div class="flex items-center justify-between gap-1 p-1 bg-slate-100 rounded-xl text-xs font-bold" id="monthSelectorTabs">
+                <button type="button" id="tabMonthOrdibehesht" class="month-tab-btn flex-1 py-1.5 px-3 rounded-lg bg-[#d23284] text-white transition-all cursor-pointer text-center font-bold shadow-xs" data-month="ordibehesht" onclick="switchCalendarMonth('ordibehesht')">اردیبهشت ۱۴۰۳</button>
+                <button type="button" id="tabMonthKhordad" class="month-tab-btn flex-1 py-1.5 px-3 rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer text-center font-normal" data-month="khordad" onclick="switchCalendarMonth('khordad')">خرداد ۱۴۰۳</button>
+              </div>
+            </div>
+
+            <!-- Monthly Calendar Grid View -->
+            <div class="bg-slate-50/60 rounded-2xl p-2.5 border border-slate-100">
+              <!-- Weekday Header: Saturday to Friday -->
+              <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold text-slate-400 py-1.5 border-b border-slate-200/80 mb-1">
+                <span class="py-0.5">ش</span>
+                <span class="py-0.5">ی</span>
+                <span class="py-0.5">د</span>
+                <span class="py-0.5">س</span>
+                <span class="py-0.5">چ</span>
+                <span class="py-0.5">پ</span>
+                <span class="py-0.5 text-rose-500 font-extrabold">ج</span>
+              </div>
+
+              <!-- 7-Column Monthly Days Grid -->
+              <div id="calendarMonthGrid" class="grid grid-cols-7 gap-1.5 text-xs py-1.5 justify-items-center">
+                <!-- Dynamically rendered via renderMonthCalendarGrid() -->
+              </div>
+            </div>
+
+            <!-- Calendar Legend -->
+            <div class="flex items-center justify-between text-[11px] pt-2 text-slate-500 px-1 flex-wrap gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-md border-2 border-[#d23284] bg-pink-50/50 inline-block"></span>
+                <span>امروز (۲۰)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-md bg-[#d23284] inline-block"></span>
+                <span>انتخاب‌شده</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-md bg-rose-50 border border-rose-200 text-rose-500 text-[9px] flex items-center justify-center font-bold">ج</span>
+                <span>جمعه (تعطیل)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+                <span>دارای نوبت (روشن)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded-md bg-slate-100 border border-slate-200 opacity-50 inline-block"></span>
+                <span>فاقد نوبت (خاموش)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODAL 4: Edit & Manage Appointment Modal -->
+        <div id="editAppointmentModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+          <div class="bg-white rounded-t-3xl sm:rounded-2xl p-6 sm:p-7 sm:max-w-xl w-full text-right space-y-5 shadow-2xl border border-slate-100 sm:my-8 max-h-[90vh] overflow-y-auto">
+            <!-- Header -->
+            <div class="flex items-center justify-between pb-3.5 border-b border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-pink-50 text-[#d23284] flex items-center justify-center font-bold">
+                  <span class="material-symbols-outlined text-[20px]">edit_calendar</span>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-800 text-sm">ویرایش و مدیریت نوبت آرتیست</h3>
+                  <p class="text-[11px] text-slate-400">تغییر زمان، تخصیص به مستر دیگر یا لغو و عودت بیعانه</p>
+                </div>
+              </div>
+              <button type="button" onclick="closeEditAppointmentModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center text-xs transition-colors cursor-pointer">
+                ✕
               </button>
-</div>
-</div>
-</div>
-<!-- Customer Club Blossom Wallet Quick Stats -->
-<div class="p-3.5 rounded-DEFAULT bg-surface-container-low">
-<div class="flex items-center justify-between mb-2">
-<span class="text-label-md font-label-md font-bold text-on-surface flex items-center gap-1.5">
-<span>🌸</span>
-              گردش کیف پول شکوفه باشگاه
-            </span>
-<span class="text-label-sm font-label-sm text-primary font-bold">ارزش: ۵۴,۲۰۰,۰۰۰ تومان</span>
-</div>
-<!-- Progress Ratio Indicator -->
-<div class="space-y-1.5">
-<div class="flex justify-between text-[11px] text-on-surface-variant">
-<span>امتیازهای شارژ شده ماه</span>
-<span class="font-bold text-on-surface">۵,۴۲۰ شکوفه</span>
-</div>
-<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
-<div class="bg-primary h-full w-[72%] rounded-full"></div>
-</div>
-<div class="flex justify-between text-[11px] text-on-surface-variant pt-1">
-<span>خرج شده در سالن: ۷۲٪</span>
-<span>تبدیل به دوره آموزشی: ۲۸٪</span>
-</div>
-</div>
-</div>
-</div>
-<div class="pt-4 mt-4 flex items-center justify-between border-t border-surface-container-high text-label-sm font-label-sm">
-<span class="text-on-surface-variant">تأمین‌کننده رسمی: <strong class="text-on-surface">نمایندگی رولبون و اولاپلکس</strong></span>
-<button class="text-secondary font-bold hover:underline flex items-center gap-1">
-<span>گزارش جامع انبارگردانی</span>
-<span class="material-symbols-outlined text-[16px]">chevron_left</span>
-</button>
-</div>
-</div>
-</section>
-<!-- MODALS & FLYOUTS (Controlled via vanilla JS) -->
-<!-- Client Hair Diagnostic Quick Modal -->
-<div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm hidden items-center justify-center p-4" id="hairModal">
-<div class="relative w-full max-w-lg rounded-xl bg-surface-container-lowest p-space-lg shadow-xl animate-in fade-in duration-200">
-<div class="flex items-center justify-between mb-4">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-primary text-[24px]">face_retouching_natural</span>
-<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface" id="hairModalClient">جزئیات مو و پرونده</h3>
-</div>
-<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high" onclick="closeHairModal()">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<div class="space-y-4">
-<!-- Before / Target Hair Image Showcase -->
-<div class="grid grid-cols-2 gap-3">
-<div class="relative rounded-lg overflow-hidden group">
-<img class="w-full h-40 object-cover" data-alt="Client natural curly and frizzy hair before smoothing keratin treatment in bright salon lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgVVaiTbDJAGh6NTUBRifUKrDYZJ-vrZzTuY4f2GKNQk4OOL0-_qXfBK6OH5U0Z2TnleQTH-V75NHDHMvep68aVjGfNVgpRKpPIS3csZ9_BAJSsrvSSYJx4j92MEgZOGO_YAseegrGqN-TDTPofH4giywtVt8FNFBAtq8Mzf393zA56uZ2k4N2NPLhnpF7nRVqA7yKBLY0BfpbGgMDlha0eZ9ty-spd9p0aDaIBZojuy7-L7qo12ku7w"/>
-<span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full bg-inverse-surface/80 text-inverse-on-surface text-[10px] font-bold">وضعیت فعلی مو</span>
-</div>
-<div class="relative rounded-lg overflow-hidden group">
-<img class="w-full h-40 object-cover" data-alt="Silk smooth glossy straight hair model showcasing targeted dream glass hair result in luxury beauty salon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmd6acws4D2PMHSIIaILvmMJSOe8YKKOELTLjHFMWM_ByeTaDSN7ggu91O15P1yLHPj6f3BeOTwElKKr2fFvuUT5hKyoZvJRGYQunpNMs7nAxgn2m6NFLaqoauih55C-tpuyZi25Sgcn_0YHLH3eQKPsQm82evkcXO5dsLZivaz8JZI7URIl2iz5bVNWl90I5U5XCFAGOPBCdtlyf0qH6ibS6c0dG5FIGvuBDrwq5Od9YqoEmIr17IOg"/>
-<span class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-full bg-primary/90 text-on-primary text-[10px] font-bold">نتیجه مد نظر (گلس دریم)</span>
-</div>
-</div>
-<div class="p-3.5 rounded-DEFAULT bg-surface-container-low text-label-sm font-label-sm space-y-1.5">
-<div class="flex justify-between">
-<span class="text-on-surface-variant">خدمت درخواستی:</span>
-<span class="font-bold text-on-surface" id="hairModalService">کراتین ابریشمی</span>
-</div>
-<div class="flex justify-between">
-<span class="text-on-surface-variant">تشخیص هوشمند تخلخل و آسیب:</span>
-<span class="font-bold text-primary" id="hairModalDiagnosis">تخلخل بالا - نیاز به اولاپلکس No.2</span>
-</div>
-<div class="flex justify-between">
-<span class="text-on-surface-variant">امتیاز شکوفه مصرفی در نوبت:</span>
-<span class="font-bold text-tertiary">۱۵۰ امتیاز تخفیف VIP</span>
-</div>
-</div>
-<div class="flex items-center gap-3 pt-2">
-<button class="flex-1 py-2.5 rounded-full bg-primary text-on-primary font-label-lg text-label-lg font-bold shadow-md hover:opacity-95" onclick="closeHairModal()">
-            تأیید و برگشت به نوبت‌ها
-          </button>
-<button class="px-4 py-2.5 rounded-full bg-surface-container-high text-on-surface font-label-lg text-label-lg">
-            چاپ پرونده
-          </button>
-</div>
-</div>
-</div>
-</div>
-<!-- Manual Booking Fast Modal -->
-<div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm hidden items-center justify-center p-4" id="booking-modal">
-<div class="relative w-full max-w-md rounded-xl bg-surface-container-lowest p-space-lg shadow-xl">
-<div class="flex items-center justify-between mb-4">
-<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface">ثبت نوبت دستی سالن</h3>
-<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high" onclick="toggleQuickModal('booking-modal')">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<form class="space-y-3 text-right" onsubmit="handleManualBooking(event)">
-<div>
-<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1">نام مراجعه‌کننده</label>
-<input class="w-full px-4 py-2.5 rounded-full bg-surface-container-low text-label-md font-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="مثال: رویا کمالی" required="" type="text"/>
-</div>
-<div>
-<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1">شماره همراه</label>
-<input class="w-full px-4 py-2.5 rounded-full bg-surface-container-low text-label-md font-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40 text-left" dir="ltr" placeholder="0912..." required="" type="tel"/>
-</div>
-<div class="grid grid-cols-2 gap-2">
-<div>
-<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1">انتخاب یونیت</label>
-<select class="w-full px-3 py-2.5 rounded-full bg-surface-container-low text-label-sm font-label-sm text-on-surface focus:outline-none">
-<option>یونیت ۱ (کراتین)</option>
-<option>یونیت ۲ (رنگ و لایت)</option>
-<option>یونیت ۳ (ناخن)</option>
-<option>یونیت ۴ (مژه)</option>
-</select>
-</div>
-<div>
-<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1">ساعت حضور</label>
-<select class="w-full px-3 py-2.5 rounded-full bg-surface-container-low text-label-sm font-label-sm text-on-surface focus:outline-none">
-<option>۱۲:۰۰ الی ۱۴:۰۰</option>
-<option>۱۴:۳۰ الی ۱۶:۳۰</option>
-<option>۱۷:۰۰ الی ۱۹:۰۰</option>
-</select>
-</div>
-</div>
-<div class="pt-3">
-<button class="w-full py-3 rounded-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-label-lg text-label-lg font-bold shadow-md hover:opacity-95 transition-all" type="submit">
-            ثبت و ارسال پیامک خوش‌آمد
-          </button>
-</div>
-</form>
-</div>
-</div>
-<!-- New Course Fast Modal -->
-<div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm hidden items-center justify-center p-4" id="course-modal">
-<div class="relative w-full max-w-md rounded-xl bg-surface-container-lowest p-space-lg shadow-xl">
-<div class="flex items-center justify-between mb-4">
-<h3 class="text-headline-sm font-headline-sm font-bold text-on-surface">افزودن درس به آکادمی</h3>
-<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high" onclick="toggleQuickModal('course-modal')">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<form class="space-y-3 text-right" onsubmit="handleLessonSubmit(event)">
-<div>
-<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1">عنوان درس جدید</label>
-<input class="w-full px-4 py-2.5 rounded-full bg-surface-container-low text-label-md font-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="مثال: متد بستن کوتیکول در نانواستیم" required="" type="text"/>
-</div>
-<div>
-<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1">دوره مربوطه</label>
-<select class="w-full px-3 py-2.5 rounded-full bg-surface-container-low text-label-sm font-label-sm text-on-surface focus:outline-none">
-<option>مسترکلاس احیای نانو کراتین روسی</option>
-<option>دوره تخصصی بلیدینگ و میکرو فیبروز</option>
-<option>پکیج صفر تا صد آمبره و کاتالوگ‌خوانی</option>
-</select>
-</div>
-<div>
-<label class="block text-label-sm font-label-sm text-on-surface-variant mb-1">آپلود ویدیوی تدریس 4K</label>
-<div class="p-4 rounded-DEFAULT bg-surface-container-low text-center cursor-pointer hover:bg-surface-container transition-colors">
-<span class="material-symbols-outlined text-primary text-[28px] block mb-1">cloud_upload</span>
-<span class="text-label-sm font-label-sm text-on-surface-variant">فایل ویدیویی یا استریم اسپات را رها کنید</span>
-</div>
-</div>
-<div class="pt-3">
-<button class="w-full py-3 rounded-full bg-tertiary text-on-tertiary font-label-lg text-label-lg font-bold shadow-md hover:opacity-95 transition-all" type="submit">
-            انتشار درس در پنل هنرجویان
-          </button>
-</div>
-</form>
-</div>
-</div>
-</div>
+            </div>
+
+            <!-- Form -->
+            <form id="editAppointmentForm" class="space-y-4 text-xs">
+              <!-- Hidden references to track original slot location -->
+              <input type="hidden" id="editOriginalTime">
+              <input type="hidden" id="editOriginalMaster">
+
+              <!-- 1. Client Name & Phone -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">نام و نام خانوادگی مشتری:</label>
+                  <input type="text" id="editClientName" required class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all">
+                </div>
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">شماره تماس مشتری:</label>
+                  <input type="tel" id="editClientPhone" dir="ltr" required class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all text-right font-mono">
+                </div>
+              </div>
+
+              <!-- 2. Service & Master Artist -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">خدمت انتخابی:</label>
+                  <select id="editServiceSelect" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all cursor-pointer">
+                    <option value="نانوریباندینگ و فیلرتراپی مو">نانوریباندینگ و فیلرتراپی مو (لاین تخصصی احیا)</option>
+                    <option value="بوتاکس و احیای سرد مو">بوتاکس و احیای سرد مو</option>
+                    <option value="نانوبوتاکس تخصصی">نانوبوتاکس تخصصی</option>
+                    <option value="پروتئین‌تراپی و کلاژن‌تراپی">پروتئین‌تراپی و کلاژن‌تراپی</option>
+                    <option value="بالیاژ روسی و رنگساژ تخصصی">بالیاژ روسی و رنگساژ تخصصی</option>
+                    <option value="دکلره کامل و رنگ ترکیبی">دکلره کامل و رنگ ترکیبی</option>
+                    <option value="ژلیش ناخن و پدیکور VIP">ژلیش ناخن و پدیکور VIP</option>
+                    <option value="فیشیال تخصصی و پاکسازی VIP">فیشیال تخصصی و پاکسازی VIP</option>
+                  </select>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">مستر آرتیست مجری:</label>
+                  <select id="editMasterSelect" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all cursor-pointer">
+                    <option value="negar">نگار رادفر (لاین احیا)</option>
+                    <option value="mahsa">مهسا تهرانی (لاین بوتاکس)</option>
+                    <option value="aida">آیدا مقدم (رنگ و بالیاژ)</option>
+                    <option value="niloufar">نیلوفر رستمی (ناخن و اسپا)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 3. Time Slot & Date -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">سانس زمانی:</label>
+                  <select id="editTimeSlotSelect" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all cursor-pointer font-mono">
+                    <option value="1000">۱۰:۰۰ تا ۱۲:۰۰ (صبح)</option>
+                    <option value="1200">۱۲:۳۰ تا ۱۴:۰۰ (ظهر)</option>
+                    <option value="1600">۱۶:۰۰ تا ۱۸:۰۰ (عصر)</option>
+                    <option value="1900">۱۹:۰۰ تا ۲۱:۰۰ (شب)</option>
+                  </select>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">تاریخ نوبت:</label>
+                  <input type="text" id="editAppointmentDate" value="۱۴۰۳/۰۲/۲۰" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] text-slate-800 outline-none font-mono text-center transition-all">
+                </div>
+              </div>
+
+              <!-- 4. Appointment Status & Deposit Amount -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">وضعیت نوبت:</label>
+                  <select id="editStatusSelect" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all cursor-pointer">
+                    <option value="confirmed">رزرو قطعی (بیعانه تایید شده)</option>
+                    <option value="waiting">در انتظار مراجعه مشتری</option>
+                    <option value="completed">انجام‌شده و تسویه کامل</option>
+                    <option value="cancelled">لغو شده / عودت بیعانه</option>
+                  </select>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">مبلغ بیعانه / تسویه (تومان):</label>
+                  <input type="text" id="editDepositAmount" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all font-mono">
+                </div>
+              </div>
+
+              <!-- 5. Settlement / Payment Method & Notes -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">شیوه پرداخت:</label>
+                  <select id="editPaymentMethod" class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all cursor-pointer">
+                    <option value="آنلاین (درگاه زیبال)">آنلاین (درگاه زیبال)</option>
+                    <option value="کارت به کارت">کارت به کارت (فیش بانکی)</option>
+                    <option value="پوز سالن">پوز حضوری سالن</option>
+                    <option value="تسویه نقدی">تسویه نقدی در پذیرش</option>
+                  </select>
+                </div>
+                <div class="space-y-1.5">
+                  <label class="font-bold text-slate-700 block">یادداشت تکمیلی / وضعیت تار مو:</label>
+                  <input type="text" id="editNoteInput" placeholder="توضیحات پرونده یا آلرژی مو..." class="w-full h-10 px-3 rounded-xl bg-slate-50 border border-slate-200 focus:bg-white focus:border-[#d23284] outline-none transition-all">
+                </div>
+              </div>
+
+              <!-- Modal Actions -->
+              <div class="pt-3 flex items-center justify-between gap-3 border-t border-slate-100">
+                <button type="button" onclick="deleteActiveAppointment()" class="h-11 px-4 rounded-xl border border-rose-300 hover:bg-rose-50 text-rose-600 text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]">delete</span>
+                  <span>حذف / لغو کامل نوبت</span>
+                </button>
+
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="closeEditAppointmentModal()" class="h-11 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition-colors cursor-pointer">
+                    انصراف
+                  </button>
+                  <button type="submit" class="btn btn-primary h-11 px-5 rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-2 cursor-pointer bg-[#d23284] hover:bg-[#b02269] text-white border-none">
+                    <span class="material-symbols-outlined text-[18px]">save</span>
+                    <span>ذخیره تغییرات نوبت</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Floating Green/Info Success Toast Notification -->
+        <div id="calendarToast" class="fixed bottom-6 left-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700 max-w-md">
+          <span id="calendarToastIcon" class="material-symbols-outlined text-emerald-400 text-[20px]">check_circle</span>
+          <span id="calendarToastMsg" class="text-xs font-medium">نوبت تلفنی مشتری با موفقیت در تقویم ثبت و پیامک تأیید ارسال شد.</span>
+        </div>
+
+                <!-- Modals -->
+        <div id="hairModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto">
+          <div class="bg-white rounded-2xl p-6 max-w-md w-full text-right space-y-3">
+            <h3 class="font-bold text-slate-800 text-sm" id="hairModalClient">جزئیات پرونده مو</h3>
+            <p class="text-xs text-slate-600" id="hairModalService"></p>
+            <p class="text-xs text-slate-500" id="hairModalDiagnosis"></p>
+            <button class="btn btn-primary h-9 w-full rounded-xl text-xs font-semibold" onclick="toggleQuickModal('hairModal')">بستن</button>
+          </div>
+        </div>
+        <div id="booking-modal" class="hidden"></div>
+        <div id="course-modal" class="hidden"></div>
+    </main>
+  </div>
+<!-- 3. PERSISTENT STICKY FOOTER -->
+  
 <script>
+  // Global Toast Function
+  let toastTimeout = null;
+  function showCalendarToast(msg, isSuccess = true) {
+    const toast = document.getElementById('calendarToast');
+    const msgEl = document.getElementById('calendarToastMsg');
+    const iconEl = document.getElementById('calendarToastIcon');
+    if (!toast || !msgEl) return;
+    
+    if (toastTimeout) clearTimeout(toastTimeout);
+    msgEl.textContent = msg;
+    if (iconEl) {
+      iconEl.textContent = isSuccess ? 'check_circle' : 'info';
+      iconEl.className = isSuccess ? 'material-symbols-outlined text-emerald-400 text-[20px]' : 'material-symbols-outlined text-amber-400 text-[20px]';
+    }
+    toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+    toast.classList.add('translate-y-0', 'opacity-100');
+
+    toastTimeout = setTimeout(() => {
+      toast.classList.remove('translate-y-0', 'opacity-100');
+      toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+    }, 4000);
+  }
+
+  // 1. QUICK PHONE BOOKING MODAL
+  function openQuickPhoneBookingModal() {
+    const modal = document.getElementById('quickPhoneBookingModal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function closeQuickPhoneBookingModal() {
+    const modal = document.getElementById('quickPhoneBookingModal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  function openQuickPhoneBookingModalForSlot(timeSlot, masterId) {
+    const timeSelect = document.getElementById('phoneBookingTimeSlot');
+    const masterSelect = document.getElementById('phoneBookingMaster');
+    if (timeSelect && timeSlot) {
+      timeSelect.value = timeSlot;
+    }
+    if (masterSelect && masterId) {
+      masterSelect.value = masterId;
+    }
+    openQuickPhoneBookingModal();
+  }
+
+  // 2. BLOCK TIME MODAL
+  function openBlockTimeModal() {
+    const modal = document.getElementById('blockTimeModal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function closeBlockTimeModal() {
+    const modal = document.getElementById('blockTimeModal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  // 3. DATE PICKER SELECTOR MODAL & SCHEDULE REPOSITORY
+  const CALENDAR_SCHEDULES = {
+    'ordibehesht': [
+      {
+        dateStr: 'چهارشنبه، ۱۹ اردیبهشت ۱۴۰۳',
+        badge: 'گذشته (تکمیل)',
+        badgeClass: 'text-[10px] text-slate-400',
+        capacityVal: '۱۰۰٪',
+        capacitySub: '(۳۲ از ۳۲ سانس)',
+        depositVal: '۱۴,۶۰۰,۰۰۰',
+        rows: {
+          '1000': {
+            negar: { client: 'رویا کریمی', phone: '۰۹۱۲۱۱۱۴۴۵۵', service: 'نانوریباندینگ و احیا', status: 'completed', deposit: 'تسویه کامل', duration: '۱۸۰ دقیقه' },
+            mahsa: { client: 'پریسا کاظمی', phone: '۰۹۳۵۲۲۲۳۳۴۴', service: 'بوتاکس کلاژن', status: 'completed', deposit: 'تسویه کامل', duration: '۹۰ دقیقه' },
+            aida: { client: 'شیرین اسدی', phone: '۰۹۱۲۷۷۷۸۸۹۹', service: 'رنگ و آمبره روسی', status: 'completed', deposit: 'تسویه کامل', duration: '۲۴۰ دقیقه' },
+            niloufar: { client: 'مهناز نوری', phone: '۰۹۱۲۰۹۸۷۶۵۴', service: 'کاشت ژل و لمینت', status: 'completed', deposit: 'تسویه کامل', duration: '۶۰ دقیقه' }
+          },
+          '1200': {
+            negar: { client: 'مهدیه رفیعی', phone: '۰۹۳۰۴۴۴۵۵۶۶', service: 'فیلرتراپی مو', status: 'completed', deposit: 'تسویه کامل', duration: '۱۲۰ دقیقه' },
+            mahsa: { client: 'سمیرا داوودی', phone: '۰۹۱۲۳۳۳۲۲۱۱', service: 'اسپا و تراپی مو', status: 'completed', deposit: 'تسویه کامل', duration: '۶۰ دقیقه' },
+            aida: { client: 'ناهید باقری', phone: '۰۹۱۹۴۴۴۸۸۱۱', service: 'بالیاژ کاراملی', status: 'completed', deposit: 'تسویه کامل', duration: '۱۸۰ دقیقه' },
+            niloufar: { client: 'الهام مقدسی', phone: '۰۹۱۲۵۵۵۰۱۴۴', service: 'پدیکور VIP', status: 'completed', deposit: 'تسویه کامل', duration: '۶۰ دقیقه' }
+          },
+          '1400': 'break',
+          '1600': {
+            negar: { client: 'ترانه علوی', phone: '۰۹۱۲۶۶۶۹۹۲۲', service: 'پروتئین‌تراپی مو', status: 'completed', deposit: 'تسویه کامل', duration: '۱۲۰ دقیقه' },
+            mahsa: { client: 'مینا خسروی', phone: '۰۹۳۵۸۸۸۳۳۲۲', service: 'نانوبوتاکس سرد', status: 'completed', deposit: 'تسویه کامل', duration: '۹۰ دقیقه' },
+            aida: { client: 'بهناز فراهانی', phone: '۰۹۱۲۹۹۹۳۳۴۴', service: 'لایت مو با فویل', status: 'completed', deposit: 'تسویه کامل', duration: '۱۵۰ دقیقه' },
+            niloufar: { client: 'پرستو جلالی', phone: '۰۹۳۰۱۱۱۵۵۹۹', service: 'دیزاین ناخن', status: 'completed', deposit: 'تسویه کامل', duration: '۶۰ دقیقه' }
+          },
+          '1900': {
+            negar: null,
+            mahsa: { client: 'سیمین فرهمند', phone: '۰۹۱۲۸۸۸۴۴۱۱', service: 'هیدروژن‌تراپی مو', status: 'completed', deposit: 'تسویه کامل', duration: '۶۰ دقیقه' },
+            aida: null,
+            niloufar: null
+          }
+        }
+      },
+      {
+        dateStr: 'پنج‌شنبه، ۲۰ اردیبهشت ۱۴۰۳',
+        badge: 'جاری',
+        badgeClass: 'text-[10px] font-bold bg-[#d23284] text-white px-1.5 py-0.5 rounded',
+        capacityVal: '۸۵٪',
+        capacitySub: '(۲۸ از ۳۲ سانس)',
+        depositVal: '۱۲,۲۰۰,۰۰۰',
+        rows: {
+          '1000': {
+            negar: { client: 'سحر رادمنش', phone: '۰۹۱۲۳۴۵۶۷۸۹', service: 'نانوریباندینگ و فیلرتراپی مو', status: 'confirmed', deposit: '۵۰۰,۰۰۰', duration: '۱۸۰ دقیقه' },
+            mahsa: { client: 'مریم حسینی', phone: '۰۹۱۹۸۷۶۵۴۳۲', service: 'بوتاکس و احیای سرد مو', status: 'waiting', deposit: '۳۵۰,۰۰۰', duration: '۹۰ دقیقه' },
+            aida: { client: 'مونا حسینی', phone: '۰۹۳۵۱۱۱۲۲۳۳', service: 'بالیاژ روسی و رنگساژ تخصصی', status: 'confirmed', deposit: '۸۰۰,۰۰۰', duration: '۴ ساعت کامل' },
+            niloufar: { client: 'ساناز پیروز', phone: '۰۹۱۲۹۹۹۸۸۷۷', service: 'ژلیش ناخن و پدیکور VIP', status: 'confirmed', deposit: '۲۵۰,۰۰۰', duration: '۶۰ دقیقه' }
+          },
+          '1200': { negar: null, mahsa: null, aida: null, niloufar: null },
+          '1400': 'break',
+          '1600': {
+            negar: null,
+            mahsa: { client: 'زهرا کریمی', phone: '۰۹۳۰۵۵۵۴۴۳۳', service: 'نانوبوتاکس تخصصی', status: 'confirmed', deposit: '۵۰۰,۰۰۰', duration: '۱۲۰ دقیقه' },
+            aida: null,
+            niloufar: null
+          },
+          '1900': { negar: null, mahsa: null, aida: null, niloufar: null }
+        }
+      },
+      {
+        dateStr: 'شنبه، ۲۲ اردیبهشت ۱۴۰۳',
+        badge: '۸ سانس آزاد',
+        badgeClass: 'text-[10px] text-emerald-600 font-bold',
+        capacityVal: '۷۵٪',
+        capacitySub: '(۲۴ از ۳۲ سانس)',
+        depositVal: '۱۰,۴۵۰,۰۰۰',
+        rows: {
+          '1000': {
+            negar: { client: 'الناز شاکری', phone: '۰۹۱۲۳۳۳۴۴۵۵', service: 'نانوریباندینگ و فیلرتراپی مو', status: 'confirmed', deposit: '۶۰۰,۰۰۰', duration: '۱۸۰ دقیقه' },
+            mahsa: null,
+            aida: { client: 'رعنا قریشی', phone: '۰۹۳۵۶۶۶۷۷۸۸', service: 'بالیاژ روسی و رنگساژ تخصصی', status: 'confirmed', deposit: 'تسویه کامل', duration: '۲۴۰ دقیقه' },
+            niloufar: { client: 'شیوا نوروزی', phone: '۰۹۱۲۸۸۸۹۹۰۰', service: 'ژلیش ناخن و پدیکور VIP', status: 'confirmed', deposit: 'تسویه کامل', duration: '۶۰ دقیقه' }
+          },
+          '1200': {
+            negar: null,
+            mahsa: { client: 'فرشته بهرامی', phone: '۰۹۱۹۱۱۱۲۲۳۳', service: 'بوتاکس و احیای سرد مو', status: 'waiting', deposit: '۳۰۰,۰۰۰', duration: '۹۰ دقیقه' },
+            aida: null,
+            niloufar: null
+          },
+          '1400': 'break',
+          '1600': {
+            negar: { client: 'شیدا مرادی', phone: '۰۹۱۲۷۷۷۱۱۲۲', service: 'نانوبوتاکس تخصصی', status: 'waiting', deposit: '۴۵۰,۰۰۰', duration: '۱۲۰ دقیقه' },
+            mahsa: null,
+            aida: { client: 'الهام کاظمی', phone: '۰۹۳۰۹۹۹۴۴۳۳', service: 'رنگ ریشه و فیلرتراپی', status: 'confirmed', deposit: '۳۵۰,۰۰۰', duration: '۱۲۰ دقیقه' },
+            niloufar: { client: 'سودابه پیروز', phone: '۰۹۱۲۵۵۵۹۹۸۸', service: 'کاشت ژل و دیزاین کروم', status: 'confirmed', deposit: '۲۰۰,۰۰۰', duration: '۶۰ دقیقه' }
+          },
+          '1900': {
+            negar: null,
+            mahsa: { client: 'نگین عابدی', phone: '۰۹۱۲۴۴۴۶۶۸۸', service: 'اسپا و هیدروژن‌تراپی مو', status: 'confirmed', deposit: '۳۵۰,۰۰۰', duration: '۶۰ دقیقه' },
+            aida: null,
+            niloufar: null
+          }
+        }
+      },
+      {
+        dateStr: 'یکشنبه، ۲۳ اردیبهشت ۱۴۰۳',
+        badge: '۱۲ سانس آزاد',
+        badgeClass: 'text-[10px] text-emerald-600 font-bold',
+        capacityVal: '۶۲٪',
+        capacitySub: '(۲۰ از ۳۲ سانس)',
+        depositVal: '۸,۹۰۰,۰۰۰',
+        rows: {
+          '1000': {
+            negar: { client: 'پرستو مقصودی', phone: '۰۹۱۲۵۵۵۱۱۲۲', service: 'نانوریباندینگ و فیلرتراپی مو', status: 'confirmed', deposit: '۵۰۰,۰۰۰', duration: '۱۸۰ دقیقه' },
+            mahsa: { client: 'غزاله صادقی', phone: '۰۹۳۵۴۴۴۳۳۲۲', service: 'بوتاکس کلاژن سرد', status: 'confirmed', deposit: '۴۰۰,۰۰۰', duration: '۹۰ دقیقه' },
+            aida: null,
+            niloufar: { client: 'دنیا کیانی', phone: '۰۹۱۲۳۳۳۸۸۷۷', service: 'لمینت و پدیکور روسی', status: 'waiting', deposit: '۲۰۰,۰۰۰', duration: '۶۰ دقیقه' }
+          },
+          '1200': { negar: null, mahsa: null, aida: null, niloufar: null },
+          '1400': 'break',
+          '1600': {
+            negar: null,
+            mahsa: null,
+            aida: { client: 'مهشید افشار', phone: '۰۹۱۲۶۶۶۳۳۴۴', service: 'هایلایت استخوانی و براشینگ', status: 'confirmed', deposit: '۷۰۰,۰۰۰', duration: '۱۸۰ دقیقه' },
+            niloufar: null
+          },
+          '1900': { negar: null, mahsa: null, aida: null, niloufar: null }
+        }
+      },
+      {
+        dateStr: 'دوشنبه، ۲۴ اردیبهشت ۱۴۰۳',
+        badge: '۱۵ سانس آزاد',
+        badgeClass: 'text-[10px] text-emerald-600 font-bold',
+        capacityVal: '۵۳٪',
+        capacitySub: '(۱۷ از ۳۲ سانس)',
+        depositVal: '۷,۲۰۰,۰۰۰',
+        rows: {
+          '1000': {
+            negar: null,
+            mahsa: { client: 'گلناز پاشایی', phone: '۰۹۱۲۹۹۹۱۱۴۴', service: 'نانوبوتاکس سرد', status: 'waiting', deposit: '۳۰۰,۰۰۰', duration: '۹۰ دقیقه' },
+            aida: { client: 'سمانه ابراهیمی', phone: '۰۹۳۰۵۵۵۷۷۲۲', service: 'آمبره پاییزی', status: 'confirmed', deposit: '۶۰۰,۰۰۰', duration: '۲۰۰ دقیقه' },
+            niloufar: null
+          },
+          '1200': { negar: null, mahsa: null, aida: null, niloufar: null },
+          '1400': 'break',
+          '1600': {
+            negar: { client: 'یاسمن طاهری', phone: '۰۹۱۲۴۴۴۵۵۷۷', service: 'پروتئین‌تراپی مو', status: 'confirmed', deposit: '۴۵۰,۰۰۰', duration: '۱۲۰ دقیقه' },
+            mahsa: null,
+            aida: null,
+            niloufar: { client: 'عاطفه نادری', phone: '۰۹۱۲۲۲۲۳۳۶۶', service: 'کاشت ناخن VIP', status: 'confirmed', deposit: '۲۵۰,۰۰۰', duration: '۶۰ دقیقه' }
+          },
+          '1900': { negar: null, mahsa: null, aida: null, niloufar: null }
+        }
+      },
+      {
+        dateStr: 'سه‌شنبه، ۲۵ اردیبهشت ۱۴۰۳',
+        badge: '۹ سانس آزاد',
+        badgeClass: 'text-[10px] text-emerald-600 font-bold',
+        capacityVal: '۷۲٪',
+        capacitySub: '(۲۳ از ۳۲ سانس)',
+        depositVal: '۹,۸۰۰,۰۰۰',
+        rows: {
+          '1000': {
+            negar: { client: 'شقایق رضایی', phone: '۰۹۱۲۳۳۳۹۹۰۰', service: 'نانوریباندینگ و احیا', status: 'confirmed', deposit: '۵۵۰,۰۰۰', duration: '۱۸۰ دقیقه' },
+            mahsa: null,
+            aida: { client: 'ندا حبیبی', phone: '۰۹۳۵۲۲۲۴۴۶۶', service: 'بالیاژ شکلاتی', status: 'confirmed', deposit: '۷۵۰,۰۰۰', duration: '۲۰۰ دقیقه' },
+            niloufar: { client: 'مهتاب کریمی', phone: '۰۹۱۲۴۴۴۸۸۳۳', service: 'ژلیش و اسپا ناخن', status: 'confirmed', deposit: '۲۵۰,۰۰۰', duration: '۶۰ دقیقه' }
+          },
+          '1200': {
+            negar: null,
+            mahsa: { client: 'مهرناز شریفی', phone: '۰۹۱۹۷۷۷۴۴۱۱', service: 'بوتاکس کلاژن سرد', status: 'waiting', deposit: '۳۵۰,۰۰۰', duration: '۹۰ دقیقه' },
+            aida: null,
+            niloufar: null
+          },
+          '1400': 'break',
+          '1600': {
+            negar: { client: 'طناز کمالی', phone: '۰۹۱۲۸۸۸۲۲۳۳', service: 'فیلرتراپی مو', status: 'confirmed', deposit: '۵۰۰,۰۰۰', duration: '۱۲۰ دقیقه' },
+            mahsa: null,
+            aida: null,
+            niloufar: null
+          },
+          '1900': { negar: null, mahsa: null, aida: null, niloufar: null }
+        }
+      }
+    ],
+    'khordad': [
+      {
+        dateStr: 'شنبه، ۵ خرداد ۱۴۰۳',
+        badge: '۱۶ سانس آزاد',
+        badgeClass: 'text-[10px] text-emerald-600 font-bold',
+        capacityVal: '۵۰٪',
+        capacitySub: '(۱۶ از ۳۲ سانس)',
+        depositVal: '۶,۵۰۰,۰۰۰',
+        rows: {
+          '1000': {
+            negar: { client: 'بهاره نوری', phone: '۰۹۱۲۵۵۵۸۸۲۲', service: 'نانوریباندینگ و فیلرتراپی مو', status: 'confirmed', deposit: '۶۰۰,۰۰۰', duration: '۱۸۰ دقیقه' },
+            mahsa: null,
+            aida: null,
+            niloufar: { client: 'تینا صادقی', phone: '۰۹۱۲۳۳۳۰۱۴۴', service: 'ژلیش ناخن', status: 'confirmed', deposit: '۲۰۰,۰۰۰', duration: '۶۰ دقیقه' }
+          },
+          '1200': { negar: null, mahsa: null, aida: null, niloufar: null },
+          '1400': 'break',
+          '1600': {
+            negar: null,
+            mahsa: { client: 'فرنوش داودی', phone: '۰۹۱۹۴۴۴۷۷۳۳', service: 'بوتاکس مو', status: 'confirmed', deposit: '۴۰۰,۰۰۰', duration: '۹۰ دقیقه' },
+            aida: { client: 'روژین حسینی', phone: '۰۹۳۰۱۱۱۶۶۵۵', service: 'بالیاژ کرم کارامل', status: 'waiting', deposit: '۵۰۰,۰۰۰', duration: '۱۸۰ دقیقه' },
+            niloufar: null
+          },
+          '1900': { negar: null, mahsa: null, aida: null, niloufar: null }
+        }
+      },
+      {
+        dateStr: 'یکشنبه، ۶ خرداد ۱۴۰۳',
+        badge: '۱۴ سانس آزاد',
+        badgeClass: 'text-[10px] text-emerald-600 font-bold',
+        capacityVal: '۵۶٪',
+        capacitySub: '(۱۸ از ۳۲ سانس)',
+        depositVal: '۷,۸۰۰,۰۰۰',
+        rows: {
+          '1000': {
+            negar: null,
+            mahsa: { client: 'گیتی صبوری', phone: '۰۹۱۲۶۶۶۸۸۴۴', service: 'نانوبوتاکس سرد', status: 'confirmed', deposit: '۳۵۰,۰۰۰', duration: '۹۰ دقیقه' },
+            aida: { client: 'مهشید کاظمی', phone: '۰۹۳۵۸۸۸۱۱۲۲', service: 'لایت بلوند اروپایی', status: 'confirmed', deposit: '۸۰۰,۰۰۰', duration: '۲۴۰ دقیقه' },
+            niloufar: null
+          },
+          '1200': { negar: null, mahsa: null, aida: null, niloufar: null },
+          '1400': 'break',
+          '1600': {
+            negar: { client: 'فاطمه احمدی', phone: '۰9127773355', service: 'پروتئین‌تراپی مو', status: 'waiting', deposit: '۴۰۰,۰۰۰', duration: '۱۲۰ دقیقه' },
+            mahsa: null,
+            aida: null,
+            niloufar: { client: 'سوگل رفیعی', phone: '۰۹۱۲۴۴۴۹۹۰۰', service: 'کاشت ژل روسی', status: 'confirmed', deposit: '۲۵۰,۰۰۰', duration: '۶۰ دقیقه' }
+          },
+          '1900': { negar: null, mahsa: null, aida: null, niloufar: null }
+        }
+      },
+      {
+        dateStr: 'دوشنبه، ۷ خرداد ۱۴۰۳',
+        badge: '۱۰ سانس آزاد',
+        badgeClass: 'text-[10px] text-emerald-600 font-bold',
+        capacityVal: '۶۸٪',
+        capacitySub: '(۲۲ از ۳۲ سانس)',
+        depositVal: '۹,۱۰۰,۰۰۰',
+        rows: {
+          '1000': {
+            negar: { client: 'مهدیه کریمی', phone: '۰۹۱۲۳۳۳۶۶۴۴', service: 'نانوریباندینگ و احیا', status: 'confirmed', deposit: '۵۵۰,۰۰۰', duration: '۱۸۰ دقیقه' },
+            mahsa: { client: 'لیلا منصوری', phone: '۰۹۱۹۵۵۵۸۸۳۳', service: 'بوتاکس کلاژن', status: 'confirmed', deposit: '۳۵۰,۰۰۰', duration: '۹۰ دقیقه' },
+            aida: null,
+            niloufar: { client: 'نگار باقری', phone: '۰۹۳۰۲۲۲۴۴۸۸', service: 'پدیکور و اسپا VIP', status: 'confirmed', deposit: '۲۵۰,۰۰۰', duration: '۶۰ دقیقه' }
+          },
+          '1200': { negar: null, mahsa: null, aida: null, niloufar: null },
+          '1400': 'break',
+          '1600': {
+            negar: null,
+            mahsa: null,
+            aida: { client: 'ساغر پیروز', phone: '۰۹۱۲۹۹۹۲۲۱۱', service: 'آمبره روسی', status: 'confirmed', deposit: '۸۰۰,۰۰۰', duration: '۲۰۰ دقیقه' },
+            niloufar: null
+          },
+          '1900': { negar: null, mahsa: null, aida: null, niloufar: null }
+        }
+      },
+      {
+        dateStr: 'سه‌شنبه، ۸ خرداد ۱۴۰۳',
+        badge: '۱۸ سانس آزاد',
+        badgeClass: 'text-[10px] text-emerald-600 font-bold',
+        capacityVal: '۴۳٪',
+        capacitySub: '(۱۴ از ۳۲ سانس)',
+        depositVal: '۵,۹۰۰,۰۰۰',
+        rows: {
+          '1000': {
+            negar: null,
+            mahsa: null,
+            aida: { client: 'الهه شمس', phone: '۰۹۱۲۴۴۴۱۱۲۲', service: 'رنگ و فیلرتراپی', status: 'waiting', deposit: '۴۰۰,۰۰۰', duration: '۱۲۰ دقیقه' },
+            niloufar: { client: 'پگاه فرید', phone: '۰۹۳۵۱۱۱۳۳۵۵', service: 'ژلیش دست و پا', status: 'confirmed', deposit: '۲۰۰,۰۰۰', duration: '۶۰ دقیقه' }
+          },
+          '1200': { negar: null, mahsa: null, aida: null, niloufar: null },
+          '1400': 'break',
+          '1600': {
+            negar: { client: 'شیما خسروی', phone: '۰۹۱۲۸۸۸۵۵۷۷', service: 'نانوبوتاکس تخصصی', status: 'confirmed', deposit: '۵۰۰,۰۰۰', duration: '۱۲۰ دقیقه' },
+            mahsa: null,
+            aida: null,
+            niloufar: null
+          },
+          '1900': { negar: null, mahsa: null, aida: null, niloufar: null }
+        }
+      }
+    ]
+  };
+
+  // Persian Calendar Configuration & Helpers
+  const MONTH_CONFIGS = {
+    'ordibehesht': {
+      title: 'اردیبهشت ۱۴۰۳',
+      name: 'اردیبهشت',
+      days: 31,
+      firstDayOffset: 0, // ۱ اردیبهشت = شنبه (Saturday index 0)
+      todayDay: 20       // ۲۰ اردیبهشت = امروز
+    },
+    'khordad': {
+      title: 'خرداد ۱۴۰۳',
+      name: 'خرداد',
+      days: 31,
+      firstDayOffset: 3, // ۱ خرداد = سه‌شنبه (Tuesday index 3)
+      todayDay: null
+    }
+  };
+
+  const WEEK_DAYS_NAMES = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنج‌شنبه', 'جمعه'];
+
+  function toPersianDigits(num) {
+    if (num === null || num === undefined) return '';
+    const farsi = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    return String(num).replace(/[0-9]/g, d => farsi[d]);
+  }
+
+  function buildPersianDateStr(monthKey, dayNum) {
+    const cfg = MONTH_CONFIGS[monthKey] || MONTH_CONFIGS['ordibehesht'];
+    const weekdayIdx = (cfg.firstDayOffset + dayNum - 1) % 7;
+    const weekday = WEEK_DAYS_NAMES[weekdayIdx];
+    return `${weekday}، ${toPersianDigits(dayNum)} ${cfg.name} ۱۴۰۳`;
+  }
+
+  let currentSelectedMonth = 'ordibehesht';
+  let activeCalendarDate = 'پنج‌شنبه، ۲۰ اردیبهشت ۱۴۰۳';
+
+  function getDatePickerModal() {
+    return document.getElementById('calendarDatePickerModal') || document.getElementById('datePickerModal');
+  }
+
+  function openDatePickerModal() {
+    const modal = getDatePickerModal();
+    if (modal) {
+      if (activeCalendarDate.includes('خرداد')) {
+        currentSelectedMonth = 'khordad';
+      } else {
+        currentSelectedMonth = 'ordibehesht';
+      }
+      switchCalendarMonth(currentSelectedMonth);
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function closeDatePickerModal() {
+    const modal = getDatePickerModal();
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  function navigateCalendarMonth(direction) {
+    const months = ['ordibehesht', 'khordad'];
+    let idx = months.indexOf(currentSelectedMonth);
+    if (direction < 0 && idx > 0) {
+      switchCalendarMonth(months[idx - 1]);
+    } else if (direction > 0 && idx < months.length - 1) {
+      switchCalendarMonth(months[idx + 1]);
+    } else if (direction > 0 && idx === months.length - 1) {
+      showCalendarToast('برنامه ماه‌های بعد به زودی فعال می‌شود.', false);
+    } else if (direction < 0 && idx === 0) {
+      showCalendarToast('آرشیو ماه‌های قبل در دسترس نیست.', false);
+    }
+  }
+
+  function switchCalendarMonth(monthKey) {
+    currentSelectedMonth = monthKey;
+    const cfg = MONTH_CONFIGS[monthKey] || MONTH_CONFIGS['ordibehesht'];
+
+    // Update Month Title in Top Bar
+    const titleEl = document.getElementById('calendarGridMonthTitle');
+    if (titleEl) {
+      titleEl.textContent = cfg.title;
+    }
+
+    // Update Tabs
+    const tabOrdibehesht = document.getElementById('tabMonthOrdibehesht');
+    const tabKhordad = document.getElementById('tabMonthKhordad');
+
+    if (monthKey === 'ordibehesht') {
+      if (tabOrdibehesht) {
+        tabOrdibehesht.className = 'month-tab-btn flex-1 py-1.5 px-3 rounded-lg bg-[#d23284] text-white transition-all cursor-pointer text-center font-bold shadow-xs';
+      }
+      if (tabKhordad) {
+        tabKhordad.className = 'month-tab-btn flex-1 py-1.5 px-3 rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer text-center font-normal';
+      }
+    } else {
+      if (tabKhordad) {
+        tabKhordad.className = 'month-tab-btn flex-1 py-1.5 px-3 rounded-lg bg-[#d23284] text-white transition-all cursor-pointer text-center font-bold shadow-xs';
+      }
+      if (tabOrdibehesht) {
+        tabOrdibehesht.className = 'month-tab-btn flex-1 py-1.5 px-3 rounded-lg text-slate-600 hover:text-slate-900 transition-all cursor-pointer text-center font-normal';
+      }
+    }
+
+    renderMonthCalendarGrid(monthKey);
+  }
+
+  // Salon Official Launch Date & Configuration
+  const SALON_LAUNCH = {
+    month: 'ordibehesht',
+    startDay: 19 // ۱۹ اردیبهشت ۱۴۰۳: تاریخ افتتاح رسمی و آغاز ثبت نوبت‌ها
+  };
+
+  async function handleInactiveDayClick(dateStr) {
+    const ok = window.showConfirmModal
+      ? await window.showConfirmModal({
+          title: `فعال‌سازی نوبت‌دهی ${dateStr}`,
+          message: `تاریخ «${dateStr}» در حال حاضر فاقد رزرو و خاموش است. آیا مایلید این تاریخ را برای ثبت سانس‌ها فعال نمایید؟`,
+          confirmText: 'بله، فعال شود',
+          cancelText: 'انصراف'
+        })
+      : true;
+    if (ok) {
+      activateCalendarDay(dateStr);
+    } else {
+      showCalendarToast(`تاریخ ${dateStr} فاقد نوبت است (خاموش).`, false);
+    }
+  }
+
+  window.activateCalendarDay = function(dateStr) {
+    const foundDay = getOrCreateDayData(dateStr);
+    selectCalendarDate(dateStr);
+    showCalendarToast(`تاریخ ${dateStr} با موفقیت فعال شد و در تقویم روشن گردید.`, true);
+  };
+
+  function renderMonthCalendarGrid(monthKey) {
+    const container = document.getElementById('calendarMonthGrid');
+    if (!container) return;
+
+    const cfg = MONTH_CONFIGS[monthKey] || MONTH_CONFIGS['ordibehesht'];
+    const existingDays = CALENDAR_SCHEDULES[monthKey] || [];
+    let html = '';
+
+    // 1. Render empty offset cells before day 1
+    for (let i = 0; i < cfg.firstDayOffset; i++) {
+      html += `<div class="w-9 h-9 sm:w-10 sm:h-10"></div>`;
+    }
+
+    // 2. Render all 1 to 31 days
+    for (let d = 1; d <= cfg.days; d++) {
+      const weekdayIdx = (cfg.firstDayOffset + d - 1) % 7;
+      const isFriday = (weekdayIdx === 6);
+      const dateStr = buildPersianDateStr(monthKey, d);
+      const isSelected = (dateStr === activeCalendarDate);
+      const isToday = (cfg.todayDay === d);
+      const isBeforeLaunch = (monthKey === 'ordibehesht' && d < SALON_LAUNCH.startDay);
+      const hasScheduleData = existingDays.some(item => item.dateStr === dateStr);
+      const isActiveDay = hasScheduleData || isToday;
+
+      if (isFriday) {
+        // Friday Holiday cell: subtle red tint, disabled
+        html += `
+          <button type="button" disabled 
+                  class="calendar-day-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex flex-col items-center justify-center text-xs font-bold text-rose-400 bg-rose-50/50 opacity-60 cursor-not-allowed select-none border border-rose-100/50" 
+                  title="جمعه ${toPersianDigits(d)} ${cfg.name} - تعطیل رسمی سالن">
+            <span>${toPersianDigits(d)}</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-300/60 mt-0.5"></span>
+          </button>
+        `;
+      } else if (isBeforeLaunch) {
+        // Locked / disabled prior to salon start date
+        html += `
+          <button type="button" disabled 
+                  class="calendar-day-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex flex-col items-center justify-center text-xs font-bold opacity-40 cursor-not-allowed bg-slate-50 text-slate-300 select-none border border-slate-100" 
+                  title="قبل از تاریخ افتتاحیه سالن (${toPersianDigits(d)} ${cfg.name} ۱۴۰۳)">
+            <span>${toPersianDigits(d)}</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-transparent mt-0.5"></span>
+          </button>
+        `;
+      } else if (!isActiveDay) {
+        // Inactive day ("خاموش"): Future/past day with no appointments, bookings, or financial records
+        html += `
+          <button type="button" 
+                  class="calendar-day-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex flex-col items-center justify-center text-xs font-medium opacity-40 cursor-not-allowed bg-slate-50 text-slate-400 select-none border border-slate-100 hover:border-pink-300 hover:opacity-80 transition-all" 
+                  onclick="handleInactiveDayClick('${dateStr}')" 
+                  title="${dateStr} - فاقد رزرو (خاموش) - کلیک جهت فعال‌سازی روز">
+            <span>${toPersianDigits(d)}</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-300 mt-0.5"></span>
+          </button>
+        `;
+      } else {
+        // Active day ("روشن"): Contains active appointments, logs, or sessions (indicated by green dot legend)
+        let cellClass = '';
+        let dotClass = '';
+
+        if (isSelected) {
+          cellClass = 'bg-[#d23284] text-white shadow-md scale-105 font-bold ring-2 ring-pink-300 ring-offset-1 cursor-pointer';
+          dotClass = 'bg-white';
+        } else if (isToday) {
+          cellClass = 'border-2 border-[#d23284] text-[#d23284] bg-pink-50/50 hover:bg-pink-100/70 font-bold shadow-2xs cursor-pointer';
+          dotClass = 'bg-[#d23284]';
+        } else if (monthKey === 'ordibehesht' && d < 20) {
+          // Completed past day with active records (19 Ordibehesht)
+          cellClass = 'bg-slate-100 text-slate-700 hover:bg-slate-200/80 font-bold border border-slate-200 shadow-2xs cursor-pointer';
+          dotClass = 'bg-slate-400';
+        } else {
+          // Future active days with active appointments (e.g. 22, 23, 24, 25 Ordibehesht; 5, 6, 7, 8 Khordad)
+          cellClass = 'bg-white border-2 border-emerald-500/40 text-slate-800 hover:border-[#d23284] hover:bg-pink-50/40 hover:text-[#d23284] font-bold shadow-xs cursor-pointer';
+          dotClass = 'bg-emerald-500';
+        }
+
+        html += `
+          <button type="button" 
+                  class="calendar-day-btn w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex flex-col items-center justify-center text-xs transition-all select-none ${cellClass}"
+                  data-date="${dateStr}"
+                  onclick="selectCalendarDate('${dateStr}')"
+                  title="${dateStr} - دارای نوبت فعال (روشن)">
+            <span>${toPersianDigits(d)}</span>
+            <span class="w-1.5 h-1.5 rounded-full ${dotClass} mt-0.5"></span>
+          </button>
+        `;
+      }
+    }
+
+    container.innerHTML = html;
+  }
+
+  // Backward compatibility alias
+  function renderDaysForMonth(monthKey) {
+    renderMonthCalendarGrid(monthKey);
+  }
+
+  function getOrCreateDayData(dateStr) {
+    for (const m in CALENDAR_SCHEDULES) {
+      const match = CALENDAR_SCHEDULES[m].find(d => d.dateStr === dateStr);
+      if (match) return match;
+    }
+
+    const isKhordad = dateStr.includes('خرداد');
+    const mKey = isKhordad ? 'khordad' : 'ordibehesht';
+    const dayMatch = dateStr.match(/(\d+)/);
+    const dayNum = dayMatch ? parseInt(dayMatch[1]) : 20;
+    const isPast = (!isKhordad && dayNum < 20);
+
+    const generated = {
+      dateStr: dateStr,
+      badge: isPast ? 'گذشته (تکمیل)' : '۱۶ سانس آزاد',
+      badgeClass: isPast ? 'text-[10px] text-slate-400' : 'text-[10px] text-emerald-600 font-bold',
+      capacityVal: isPast ? '۱۰۰٪' : '۵۰٪',
+      capacitySub: isPast ? '(۳۲ از ۳۲ سانس)' : '(۱۶ از ۳۲ سانس)',
+      depositVal: isPast ? '۱۴,۲۰۰,۰۰۰' : '۷,۵۰۰,۰۰۰',
+      rows: {
+        '1000': {
+          negar: { client: 'رویا حسینی', phone: '۰۹۱۲۴۴۴۱۱۲۲', service: 'نانوریباندینگ و احیا', status: isPast ? 'completed' : 'confirmed', deposit: '۵۰۰,۰۰۰', duration: '۱۸۰ دقیقه' },
+          mahsa: null,
+          aida: { client: 'سحر کریمی', phone: '۰۹۳۵۳۳۳۴۴۵۵', service: 'بالیاژ کاراملی', status: isPast ? 'completed' : 'waiting', deposit: '۷۰۰,۰۰۰', duration: '۱۸۰ دقیقه' },
+          niloufar: null
+        },
+        '1200': { negar: null, mahsa: null, aida: null, niloufar: null },
+        '1400': 'break',
+        '1600': {
+          negar: null,
+          mahsa: { client: 'فرنوش داودی', phone: '۰۹۱۹۴۴۴۷۷۳۳', service: 'بوتاکس کلاژن', status: isPast ? 'completed' : 'confirmed', deposit: '۳۵۰,۰۰۰', duration: '۹۰ دقیقه' },
+          aida: null,
+          niloufar: { client: 'مهناز شریفی', phone: '۰۹۱۲۸۸۸۳۳۲۲', service: 'ژلیش و اسپا', status: isPast ? 'completed' : 'confirmed', deposit: '۲۵۰,۰۰۰', duration: '۶۰ دقیقه' }
+        },
+        '1900': { negar: null, mahsa: null, aida: null, niloufar: null }
+      }
+    };
+
+    if (!CALENDAR_SCHEDULES[mKey]) CALENDAR_SCHEDULES[mKey] = [];
+    CALENDAR_SCHEDULES[mKey].push(generated);
+    return generated;
+  }
+
+  function selectCalendarDate(dateStr) {
+    activeCalendarDate = dateStr;
+
+    // Detect month and sync
+    if (dateStr.includes('خرداد')) {
+      currentSelectedMonth = 'khordad';
+    } else {
+      currentSelectedMonth = 'ordibehesht';
+    }
+
+    // 1. Re-render monthly grid: strictly guarantees SINGLE active selection (mutually exclusive)
+    renderMonthCalendarGrid(currentSelectedMonth);
+
+    // 2. Instantly update the top date badge in calendar header
+    const textEl = document.getElementById('currentCalendarDateText');
+    if (textEl) {
+      textEl.textContent = dateStr;
+    }
+    const phoneDateIn = document.getElementById('phoneBookingDate');
+    if (phoneDateIn) phoneDateIn.value = dateStr;
+
+    // 3. Find or create day data and dynamically update KPIs & Timeline
+    const foundDay = getOrCreateDayData(dateStr);
+    if (foundDay) {
+      // Update KPIs
+      const kpiCapVal = document.getElementById('kpiCapacityVal');
+      const kpiCapSub = document.getElementById('kpiCapacitySub');
+      const kpiDeposit = document.getElementById('kpiDepositVal');
+
+      if (kpiCapVal) kpiCapVal.textContent = foundDay.capacityVal;
+      if (kpiCapSub) kpiCapSub.textContent = foundDay.capacitySub;
+      if (kpiDeposit) kpiDeposit.textContent = foundDay.depositVal;
+
+      // Update Timeline rows
+      renderTimelineRowsForDate(foundDay);
+      syncCalendarFromServer(dateStr);
+    }
+
+    // 4. Smooth close with fade-out
+    setTimeout(() => {
+      closeDatePickerModal();
+    }, 250);
+
+    showCalendarToast(`برنامه نوبت‌های ${dateStr} بارگذاری شد.`, true);
+  }
+
+  // Expose methods to window for global access
+  window.openDatePickerModal = openDatePickerModal;
+  window.closeDatePickerModal = closeDatePickerModal;
+  window.switchCalendarMonth = switchCalendarMonth;
+  window.navigateCalendarMonth = navigateCalendarMonth;
+  window.selectCalendarDate = selectCalendarDate;
+  window.renderMonthCalendarGrid = renderMonthCalendarGrid;
+  window.renderDaysForMonth = renderDaysForMonth;
+  window.handleInactiveDayClick = handleInactiveDayClick;
+
+  function renderTimelineRowsForDate(dayData) {
+    const tbody = document.getElementById('calendarTimelineTbody');
+    if (!tbody || !dayData || !dayData.rows) return;
+
+    const masters = ['negar', 'mahsa', 'aida', 'niloufar'];
+    const timeSlots = [
+      { id: '1000', label: '۱۰:۰۰' },
+      { id: '1200', label: '۱۲:۳۰' },
+      { id: '1400', label: '۱۴:۰۰' },
+      { id: '1600', label: '۱۶:۰۰' },
+      { id: '1900', label: '۱۹:۰۰' }
+    ];
+
+    let html = '';
+
+    timeSlots.forEach(slot => {
+      const slotData = dayData.rows[slot.id];
+
+      if (slot.id === '1400' && slotData === 'break') {
+        html += `
+          <tr id="row-1400">
+            <td class="py-3 px-3 font-mono font-bold text-slate-800 whitespace-nowrap">${slot.label}</td>
+            <td class="py-3 px-3" colspan="4">
+              <div class="p-2.5 rounded-xl bg-slate-100 text-slate-600 text-center font-bold border border-slate-200/80">
+                بازه استراحت ناهار، نظافت و استریلیزاسیون ابزار سالن
+              </div>
+            </td>
+          </tr>
+        `;
+      } else {
+        html += `<tr id="row-${slot.id}">`;
+        html += `<td class="py-3 px-3 font-mono font-bold text-slate-800 whitespace-nowrap">${slot.label}</td>`;
+
+        masters.forEach(m => {
+          html += `<td class="py-3 px-3 col-${m}">`;
+          const appt = (slotData && slotData[m]) ? slotData[m] : null;
+
+          if (appt) {
+            appt.master = m;
+            appt.time = slot.id;
+            appt.date = dayData.dateStr;
+            html += renderAppointmentCardHtml(appt);
+          } else {
+            html += renderEmptySlotHtml(slot.id, m);
+          }
+
+          html += `</td>`;
+        });
+
+        html += `</tr>`;
+      }
+    });
+
+    tbody.innerHTML = html;
+  }
+
+  // Helper to render empty slot button HTML
+  function renderEmptySlotHtml(timeSlot, masterId) {
+    return `
+      <button type="button" class="empty-slot-btn w-full p-2.5 rounded-xl border border-dashed border-slate-200 text-slate-400 hover:text-[#d23284] hover:bg-pink-50/50 hover:border-pink-300 text-center text-xs font-medium transition-all block cursor-pointer group" data-time="${timeSlot}" data-master="${masterId}">
+        <span class="group-hover:hidden text-slate-400">سانس آزاد برای رزرو</span>
+        <span class="hidden group-hover:inline-flex items-center justify-center gap-1 text-[#d23284] font-bold">+ ثبت نوبت</span>
+      </button>
+    `;
+  }
+
+  const MASTER_CODE_TO_NAME = {
+    negar: 'نگار رادفر',
+    mahsa: 'مهسا تهرانی',
+    aida: 'آیدا مقدم',
+    niloufar: 'نیلوفر رستمی'
+  };
+
+  function toMasterCode(staffName) {
+    const s = String(staffName || '');
+    if (s.includes('نگار')) return 'negar';
+    if (s.includes('مهسا')) return 'mahsa';
+    if (s.includes('آیدا')) return 'aida';
+    if (s.includes('نیلوفر')) return 'niloufar';
+    return 'negar';
+  }
+
+  function toLatinNums(s) {
+    return String(s || '').replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  }
+
+  const SLOT_KEY_TO_TIME = {
+    '1000': '10:00',
+    '1200': '12:30',
+    '1400': '14:00',
+    '1600': '16:00',
+    '1900': '19:00'
+  };
+
+  function toSlotKey(timeSlot) {
+    const clean = toLatinNums(timeSlot).replace(/\s/g, '');
+    if (clean === '1000' || clean.startsWith('10')) return '1000';
+    if (clean === '1200' || clean.startsWith('12') || clean.startsWith('13')) return '1200';
+    if (clean === '1400' || clean.startsWith('14')) return '1400';
+    if (clean === '1600' || clean.startsWith('16') || clean.startsWith('17')) return '1600';
+    if (clean === '1900' || clean.startsWith('18') || clean.startsWith('19') || clean.startsWith('20')) return '1900';
+    return '1600';
+  }
+
+  function toShamsiApiDate(dateDisplay) {
+    const latin = toLatinNums(dateDisplay).trim();
+    if (/^14\d{2}\/\d{2}\/\d{2}$/.test(latin)) return latin;
+    const dayM = latin.match(/\b(\d{1,2})\b/);
+    const day = dayM ? dayM[1].padStart(2, '0') : '20';
+    const month = latin.includes('خرداد') ? '03' : '02';
+    return `1403/${month}/${day}`;
+  }
+
+  function mapServerStatusToCal(status) {
+    switch (String(status || '').toUpperCase()) {
+      case 'WAITING': return 'waiting';
+      case 'COMPLETED': return 'completed';
+      case 'CANCELLED': return 'cancelled';
+      default: return 'confirmed';
+    }
+  }
+
+  function mapCalStatusToServer(status) {
+    switch (String(status || '').toLowerCase()) {
+      case 'waiting': return 'WAITING';
+      case 'completed': return 'COMPLETED';
+      case 'cancelled': return 'CANCELLED';
+      default: return 'CONFIRMED';
+    }
+  }
+
+  // Helper to render appointment card HTML
+  function renderAppointmentCardHtml(data) {
+    let bgBorder = 'bg-pink-50 border-pink-200';
+    let titleColor = 'text-[#d23284]';
+    let badgeHtml = '<span class="appointment-badge text-[9px] bg-pink-100 text-[#d23284] px-1.5 py-0.5 rounded font-semibold whitespace-nowrap">رزرو قطعی</span>';
+
+    if (data.status === 'waiting') {
+      bgBorder = 'bg-amber-50 border-amber-200';
+      titleColor = 'text-amber-900';
+      badgeHtml = '<span class="appointment-badge text-[9px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-semibold whitespace-nowrap">در انتظار مراجعه</span>';
+    } else if (data.status === 'completed') {
+      bgBorder = 'bg-emerald-50 border-emerald-200';
+      titleColor = 'text-emerald-900';
+      badgeHtml = '<span class="appointment-badge text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-semibold whitespace-nowrap">انجام‌شده</span>';
+    } else if (data.status === 'cancelled') {
+      bgBorder = 'bg-slate-50 border-slate-200';
+      titleColor = 'text-slate-600';
+      badgeHtml = '<span class="appointment-badge text-[9px] bg-slate-200 text-slate-700 px-1.5 py-0.5 rounded font-semibold whitespace-nowrap">لغو شده</span>';
+    }
+
+    const shortService = data.service.split('(')[0].trim();
+
+    return `
+      <div class="appointment-card cursor-pointer p-2.5 rounded-xl ${bgBorder} border text-right space-y-1 hover:scale-[1.01] hover:shadow-md transition-all group"
+           data-db-id="${data.dbId || ''}"
+           data-client="${data.client}"
+           data-phone="${data.phone}"
+           data-service="${data.service}"
+           data-master="${data.master}"
+           data-time="${data.time}"
+           data-date="${data.date || '۱۴۰۳/۰۲/۲۰'}"
+           data-status="${data.status}"
+           data-deposit="${data.deposit}"
+           data-payment="${data.payment || 'آنلاین'}"
+           data-duration="${data.duration || '۱۲۰ دقیقه'}"
+           data-note="${data.note || ''}">
+        <div class="flex items-center justify-between gap-1">
+          <span class="font-bold ${titleColor} block truncate">${data.client}</span>
+          ${badgeHtml}
+        </div>
+        <span class="text-[11px] text-slate-700 block font-medium truncate">${shortService}</span>
+        <div class="flex items-center justify-between text-[10px] text-slate-500 pt-0.5">
+          <span>مدت: ${data.duration || '۱۲۰ دقیقه'}</span>
+          <span class="text-emerald-700 font-bold">${data.deposit.includes('تسویه') ? 'تسویه شد' : 'بیعانه ' + data.deposit + ' ت'}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  // 4. EDIT & MANAGE APPOINTMENT MODAL
+  let activeEditingCard = null;
+
+  function openEditAppointmentModal(cardEl) {
+    if (!cardEl) return;
+    activeEditingCard = cardEl;
+
+    const modal = document.getElementById('editAppointmentModal');
+    if (!modal) return;
+
+    // Fill form fields from card's data attributes
+    const client = cardEl.dataset.client || '';
+    const phone = cardEl.dataset.phone || '';
+    const service = cardEl.dataset.service || '';
+    const master = cardEl.dataset.master || 'negar';
+    const time = cardEl.dataset.time || '1000';
+    const date = cardEl.dataset.date || '۱۴۰۳/۰۲/۲۰';
+    const status = cardEl.dataset.status || 'confirmed';
+    const deposit = cardEl.dataset.deposit || '۵۰۰,۰۰۰';
+    const payment = cardEl.dataset.payment || 'آنلاین (درگاه زیبال)';
+    const note = cardEl.dataset.note || '';
+
+    const nameInput = document.getElementById('editClientName');
+    const phoneInput = document.getElementById('editClientPhone');
+    const serviceSelect = document.getElementById('editServiceSelect');
+    const masterSelect = document.getElementById('editMasterSelect');
+    const timeSelect = document.getElementById('editTimeSlotSelect');
+    const dateInput = document.getElementById('editAppointmentDate');
+    const statusSelect = document.getElementById('editStatusSelect');
+    const depositInput = document.getElementById('editDepositAmount');
+    const paymentSelect = document.getElementById('editPaymentMethod');
+    const noteInput = document.getElementById('editNoteInput');
+    const origTime = document.getElementById('editOriginalTime');
+    const origMaster = document.getElementById('editOriginalMaster');
+
+    if (nameInput) nameInput.value = client;
+    if (phoneInput) phoneInput.value = phone;
+    if (serviceSelect) {
+      let matched = false;
+      for (let i = 0; i < serviceSelect.options.length; i++) {
+        if (serviceSelect.options[i].value === service || service.includes(serviceSelect.options[i].value)) {
+          serviceSelect.selectedIndex = i;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched && service) {
+        serviceSelect.value = serviceSelect.options[0].value;
+      }
+    }
+    if (masterSelect) masterSelect.value = master;
+    if (timeSelect) timeSelect.value = time;
+    if (dateInput) dateInput.value = date;
+    if (statusSelect) statusSelect.value = status;
+    if (depositInput) depositInput.value = deposit;
+    if (paymentSelect) paymentSelect.value = payment;
+    if (noteInput) noteInput.value = note;
+    if (origTime) origTime.value = time;
+    if (origMaster) origMaster.value = master;
+
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  function closeEditAppointmentModal() {
+    const modal = document.getElementById('editAppointmentModal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    activeEditingCard = null;
+  }
+
+  async function deleteActiveAppointment() {
+    if (!activeEditingCard) return;
+
+    const dbId = activeEditingCard.dataset.dbId || '';
+    if (dbId && window.SogandAPI?.isHttpEnvironment?.() && window.AdminCore?.getToken?.()) {
+      const delRes = await window.SogandAPI.request(`/api/v1/appointments/${encodeURIComponent(dbId)}`, {
+        method: 'DELETE',
+        authMode: 'admin'
+      });
+      if (!delRes?.offline && !delRes?.ok) {
+        showCalendarToast(delRes?.error?.message || 'خطا در حذف نوبت', false);
+        return;
+      }
+    }
+
+    const origTime = activeEditingCard.dataset.time;
+    const origMaster = activeEditingCard.dataset.master;
+    const parentCell = activeEditingCard.closest('td');
+
+    if (parentCell) {
+      parentCell.innerHTML = renderEmptySlotHtml(origTime, origMaster);
+    }
+
+    closeEditAppointmentModal();
+    showCalendarToast('نوبت مورد نظر لغو و سانس آزاد گردید.', false);
+  }
+
+  function refreshCalendarKpis() {
+    const totalSlots = Math.max(1, document.querySelectorAll('#calendarTimelineTbody tr').length * 4);
+    const bookedCards = Array.from(document.querySelectorAll('#calendarTimelineTbody .appointment-card'));
+    const bookedCount = bookedCards.length;
+    const capPct = Math.min(100, Math.round((bookedCount / totalSlots) * 100));
+    const totalDeposits = bookedCards.reduce((sum, el) => {
+      const raw = el.dataset.deposit || '0';
+      return sum + (window.Security ? window.Security.parsePriceNumber(raw) : 0);
+    }, 0);
+
+    const kpiCapSub = document.getElementById('kpiCapacitySub');
+    const kpiCapVal = document.getElementById('kpiCapacityVal');
+    if (kpiCapSub && kpiCapVal) {
+      kpiCapVal.textContent = toPersianDigits(capPct) + '٪';
+      kpiCapSub.textContent = `(${toPersianDigits(bookedCount)} از ${toPersianDigits(totalSlots)} سانس)`;
+    }
+
+    const kpiDeposit = document.getElementById('kpiDepositVal');
+    if (kpiDeposit && totalDeposits > 0) {
+      kpiDeposit.textContent = toPersianDigits(totalDeposits.toLocaleString('en-US'));
+    }
+  }
+
+  async function syncCalendarFromServer(dateStrOverride) {
+    if (!window.SogandAPI?.isHttpEnvironment?.() || !window.AdminCore?.getToken?.()) return;
+    const targetShamsi = toShamsiApiDate(dateStrOverride || activeCalendarDate);
+    const [apptsRes, blocksRes] = await Promise.all([
+      window.SogandAPI.request(`/api/v1/appointments?date=${encodeURIComponent(targetShamsi)}`, { authMode: 'admin' }),
+      window.SogandAPI.request(`/api/v1/calendar/blocks?date=${encodeURIComponent(targetShamsi)}`, { authMode: 'admin' })
+    ]);
+
+    if (apptsRes?.ok && Array.isArray(apptsRes.data) && apptsRes.data.length > 0) {
+      apptsRes.data.forEach((a) => {
+        const slotKey = toSlotKey(a.timeSlot);
+        const masterKey = toMasterCode(a.staffName);
+        const targetRow = document.getElementById(`row-${slotKey}`);
+        const cell = targetRow?.querySelector(`.col-${masterKey}`);
+        if (cell) {
+          cell.innerHTML = renderAppointmentCardHtml({
+            dbId: a.id,
+            client: a.clientName,
+            phone: a.clientPhone,
+            service: a.serviceTitle,
+            master: masterKey,
+            time: slotKey,
+            date: a.dateShamsi || targetShamsi,
+            status: mapServerStatusToCal(a.status),
+            deposit: a.paymentStatus === 'PAID' ? 'تسویه کامل' : toPersianDigits(Number(a.depositAmount || 0).toLocaleString('en-US')),
+            payment: a.depositMethod || 'آنلاین',
+            duration: `${toPersianDigits(a.durationMinutes || 120)} دقیقه`,
+            note: a.notes || ''
+          });
+        }
+      });
+    }
+
+    if (blocksRes?.ok && Array.isArray(blocksRes.data)) {
+      blocksRes.data.forEach((blk) => {
+        const slotKey = toSlotKey(blk.timeSlot);
+        const targetRow = document.getElementById(`row-${slotKey}`);
+        if (!targetRow) return;
+        if (!blk.staffId || blk.staffId === 'all') {
+          const timeLabel = targetRow.cells[0]?.textContent || blk.timeSlot;
+          targetRow.innerHTML = `
+            <td class="py-3 px-3 font-mono font-bold text-slate-800 whitespace-nowrap">${timeLabel}</td>
+            <td class="py-3 px-3" colspan="4">
+              <div class="p-2.5 rounded-xl bg-slate-100 text-slate-600 text-center font-bold border border-slate-200/80 shadow-2xs">
+                بازه مسدودشده: ${blk.title} ${blk.note ? '— (' + blk.note + ')' : ''}
+              </div>
+            </td>
+          `;
+        } else {
+          const masterKey = toMasterCode(blk.staffId);
+          const cell = targetRow.querySelector(`.col-${masterKey}`) || targetRow.querySelector(`.col-${blk.staffId}`);
+          if (cell) {
+            cell.innerHTML = `
+              <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 text-center font-bold text-[11px] shadow-2xs">
+                <span>بلاک: ${blk.title}</span>
+                ${blk.note ? '<span class="text-[9px] block text-slate-400 font-normal mt-0.5">' + blk.note + '</span>' : ''}
+              </div>
+            `;
+          }
+        }
+      });
+    }
+
+    refreshCalendarKpis();
+  }
+
+  // DOMContentLoaded Form Handlers
+  document.addEventListener('DOMContentLoaded', () => {
+    // Initialize date picker list for active month
+    renderDaysForMonth(currentSelectedMonth);
+    syncCalendarFromServer(activeCalendarDate);
+
+    // Modal backdrop click close
+    const datePickerModal = getDatePickerModal();
+    if (datePickerModal) {
+      datePickerModal.addEventListener('click', (e) => {
+        if (e.target === datePickerModal) {
+          closeDatePickerModal();
+        }
+      });
+    }
+    // Timeline table click delegation for cards and empty slots
+    const tbody = document.getElementById('calendarTimelineTbody');
+    if (tbody) {
+      tbody.addEventListener('click', (e) => {
+        const card = e.target.closest('.appointment-card');
+        if (card) {
+          openEditAppointmentModal(card);
+          return;
+        }
+
+        const emptyBtn = e.target.closest('.empty-slot-btn');
+        if (emptyBtn) {
+          const slotTime = emptyBtn.dataset.time;
+          const slotMaster = emptyBtn.dataset.master;
+          openQuickPhoneBookingModalForSlot(slotTime, slotMaster);
+          return;
+        }
+      });
+    }
+
+    // Edit Appointment Form Submit
+    const editForm = document.getElementById('editAppointmentForm');
+    if (editForm) {
+      editForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!activeEditingCard) return;
+
+        const dbId = activeEditingCard.dataset.dbId || '';
+        const newClient = document.getElementById('editClientName')?.value.trim() || 'مشتری';
+        const newPhone = document.getElementById('editClientPhone')?.value.trim() || '';
+        const newService = document.getElementById('editServiceSelect')?.value || 'خدمت تخصصی سالن';
+        const newMaster = document.getElementById('editMasterSelect')?.value || 'negar';
+        const newTime = document.getElementById('editTimeSlotSelect')?.value || '1000';
+        const newDate = document.getElementById('editAppointmentDate')?.value || '۱۴۰۳/۰۲/۲۰';
+        const newStatus = document.getElementById('editStatusSelect')?.value || 'confirmed';
+        const newDeposit = document.getElementById('editDepositAmount')?.value.trim() || '۵۰۰,۰۰۰';
+        const newPayment = document.getElementById('editPaymentMethod')?.value || 'آنلاین';
+        const newNote = document.getElementById('editNoteInput')?.value.trim() || '';
+
+        const origTime = document.getElementById('editOriginalTime')?.value || activeEditingCard.dataset.time;
+        const origMaster = document.getElementById('editOriginalMaster')?.value || activeEditingCard.dataset.master;
+
+        if (dbId && window.SogandAPI?.isHttpEnvironment?.() && window.AdminCore?.getToken?.()) {
+          const patchRes = await window.SogandAPI.request(`/api/v1/appointments/${encodeURIComponent(dbId)}`, {
+            method: 'PATCH',
+            authMode: 'admin',
+            body: {
+              dateShamsi: toShamsiApiDate(newDate),
+              timeSlot: SLOT_KEY_TO_TIME[newTime] || newTime,
+              staffName: MASTER_CODE_TO_NAME[newMaster] || newMaster,
+              status: mapCalStatusToServer(newStatus),
+              notes: newNote
+            }
+          });
+          if (!patchRes?.offline && !patchRes?.ok) {
+            showCalendarToast(patchRes?.error?.message || 'خطا در بروزرسانی نوبت', false);
+            return;
+          }
+        }
+
+        const cardData = {
+          dbId,
+          client: newClient,
+          phone: newPhone,
+          service: newService,
+          master: newMaster,
+          time: newTime,
+          date: newDate,
+          status: newStatus,
+          deposit: newDeposit,
+          payment: newPayment,
+          duration: activeEditingCard.dataset.duration || '۱۲۰ دقیقه',
+          note: newNote
+        };
+
+        const newCardMarkup = renderAppointmentCardHtml(cardData);
+
+        // Check if moved to a different slot or master
+        if (origTime !== newTime || origMaster !== newMaster) {
+          // Clear old slot
+          const oldRow = document.getElementById(`row-${origTime}`);
+          if (oldRow) {
+            const oldCell = oldRow.querySelector(`.col-${origMaster}`);
+            if (oldCell) {
+              oldCell.innerHTML = renderEmptySlotHtml(origTime, origMaster);
+            }
+          }
+
+          // Insert into new slot
+          const targetRow = document.getElementById(`row-${newTime}`);
+          if (targetRow) {
+            const targetCell = targetRow.querySelector(`.col-${newMaster}`);
+            if (targetCell) {
+              targetCell.innerHTML = newCardMarkup;
+            }
+          }
+        } else {
+          // Same slot, replace in place
+          const parentCell = activeEditingCard.closest('td');
+          if (parentCell) {
+            parentCell.innerHTML = newCardMarkup;
+          }
+        }
+
+        refreshCalendarKpis();
+        closeEditAppointmentModal();
+        showCalendarToast('تغییرات نوبت با موفقیت ذخیره و پیامک بروزرسانی برای مشتری ارسال شد.', true);
+      });
+    }
+
+    // Quick Phone Booking Form Submit
+    const bookingForm = document.getElementById('quickPhoneBookingForm');
+    if (bookingForm) {
+      bookingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const clientName = document.getElementById('phoneBookingClientName')?.value.trim() || 'مشتری تلفنی';
+        const clientPhone = toLatinNums(document.getElementById('phoneBookingClientPhone')?.value.trim() || '09123456789');
+        const service = document.getElementById('phoneBookingService')?.value || 'خدمت تخصصی سالن';
+        const master = document.getElementById('phoneBookingMaster')?.value || 'negar';
+        const timeSlot = document.getElementById('phoneBookingTimeSlot')?.value || '1600';
+        const deposit = document.getElementById('phoneBookingDepositAmount')?.value.trim() || '۵۰۰,۰۰۰';
+        const paymentMethod = document.getElementById('phoneBookingPaymentMethod')?.value || 'کارت به کارت';
+
+        const bookingDate = (document.getElementById('phoneBookingDate')?.value || activeCalendarDate || '۱۴۰۳/۰۲/۲۰').trim();
+        const cleanDepositNum = window.Security ? window.Security.parsePriceNumber(deposit) : (parseInt(toLatinNums(deposit).replace(/[^0-9]/g, ''), 10) || 0);
+
+        let createdDbId = '';
+        if (window.SogandAPI?.isHttpEnvironment?.() && window.AdminCore?.getToken?.()) {
+          const apiRes = await window.SogandAPI.request('/api/v1/appointments/admin', {
+            method: 'POST',
+            authMode: 'admin',
+            body: {
+              clientName,
+              clientPhone: clientPhone || '09123456789',
+              staffName: MASTER_CODE_TO_NAME[master] || master,
+              serviceTitle: service,
+              dateShamsi: toShamsiApiDate(bookingDate),
+              timeSlot: SLOT_KEY_TO_TIME[timeSlot] || '16:00',
+              totalPrice: Math.max(2000000, cleanDepositNum * 2),
+              depositAmount: cleanDepositNum,
+              depositMethod: paymentMethod,
+              channel: 'PHONE',
+              overrideCapacity: false
+            }
+          });
+          if (!apiRes?.offline && !apiRes?.ok) {
+            showCalendarToast(apiRes?.error?.message || 'خطا در ثبت نوبت تلفنی', false);
+            return;
+          }
+          if (apiRes?.ok && apiRes.data?.id) createdDbId = apiRes.data.id;
+        }
+
+        const targetRow = document.getElementById(`row-${timeSlot}`);
+        if (targetRow) {
+          const targetCell = targetRow.querySelector(`.col-${master}`);
+          if (targetCell) {
+            const cardData = {
+              dbId: createdDbId,
+              client: clientName,
+              phone: clientPhone,
+              service: service,
+              master: master,
+              time: timeSlot,
+              date: bookingDate,
+              status: 'confirmed',
+              deposit: deposit,
+              payment: paymentMethod,
+              duration: '۱۲۰ دقیقه',
+              note: 'نوبت ثبت تلفنی توسط پذیرش'
+            };
+            targetCell.innerHTML = renderAppointmentCardHtml(cardData);
+          }
+        }
+
+        window.SogandDB?.addAppointment?.({
+          clientName,
+          clientPhone,
+          serviceTitle: service,
+          masterName: MASTER_CODE_TO_NAME[master] || master,
+          date: bookingDate,
+          time: timeSlot,
+          depositPaid: cleanDepositNum,
+          status: 'confirmed'
+        });
+
+        refreshCalendarKpis();
+
+        closeQuickPhoneBookingModal();
+        bookingForm.reset();
+        document.getElementById('phoneBookingDate').value = activeCalendarDate || '۱۴۰۳/۰۲/۲۰';
+        document.getElementById('phoneBookingDepositAmount').value = '۵۰۰,۰۰۰';
+
+        showCalendarToast('نوبت تلفنی مشتری با موفقیت در تقویم ثبت و پیامک تأیید ارسال شد.', true);
+      });
+    }
+
+    // Block Time Form Submit
+    const blockForm = document.getElementById('blockTimeForm');
+    if (blockForm) {
+      blockForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const staffTarget = document.getElementById('blockStaffTarget')?.value || 'all';
+        const timeSlot = document.getElementById('blockTimeSlot')?.value || '1400';
+        const blockTitle = document.getElementById('blockTitleSelect')?.value || 'استراحت ناهار و پرسنل';
+        const note = document.getElementById('blockNoteInput')?.value.trim() || '';
+
+        if (window.SogandAPI?.isHttpEnvironment?.() && window.AdminCore?.getToken?.()) {
+          const blkRes = await window.SogandAPI.request('/api/v1/calendar/blocks', {
+            method: 'POST',
+            authMode: 'admin',
+            body: {
+              staffId: staffTarget === 'all' ? null : (MASTER_CODE_TO_NAME[staffTarget] || staffTarget),
+              dateShamsi: toShamsiApiDate(activeCalendarDate),
+              timeSlot: SLOT_KEY_TO_TIME[timeSlot] || '14:00',
+              title: blockTitle,
+              note
+            }
+          });
+          if (!blkRes?.offline && !blkRes?.ok) {
+            showCalendarToast(blkRes?.error?.message || 'خطا در مسدودسازی سانس', false);
+            return;
+          }
+        }
+
+        const targetRow = document.getElementById(`row-${timeSlot}`);
+        if (targetRow) {
+          if (staffTarget === 'all') {
+            const timeLabel = targetRow.cells[0]?.textContent || '';
+            targetRow.innerHTML = `
+              <td class="py-3 px-3 font-mono font-bold text-slate-800 whitespace-nowrap">${timeLabel}</td>
+              <td class="py-3 px-3" colspan="4">
+                <div class="p-2.5 rounded-xl bg-slate-100 text-slate-600 text-center font-bold border border-slate-200/80 shadow-2xs">
+                  بازه مسدودشده: ${blockTitle} ${note ? '— (' + note + ')' : ''}
+                </div>
+              </td>
+            `;
+          } else {
+            const targetCell = targetRow.querySelector(`.col-${staffTarget}`);
+            if (targetCell) {
+              targetCell.innerHTML = `
+                <div class="p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 text-center font-bold text-[11px] shadow-2xs">
+                  <span>بلاک: ${blockTitle}</span>
+                  ${note ? '<span class="text-[9px] block text-slate-400 font-normal mt-0.5">' + note + '</span>' : ''}
+                </div>
+              `;
+            }
+          }
+        }
+
+        closeBlockTimeModal();
+        blockForm.reset();
+        showCalendarToast('بازه زمانی با موفقیت در تقویم مسدود شد.', true);
+      });
+    }
+  });
+
   function toggleQuickModal(id) {
     const el = document.getElementById(id);
     if (!el) return;
@@ -775,60 +2255,19 @@
     document.getElementById('hairModalService').innerText = service;
     document.getElementById('hairModalDiagnosis').innerText = diag;
     const modal = document.getElementById('hairModal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
   }
 
   function closeHairModal() {
     const modal = document.getElementById('hairModal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-  }
-
-  let isBlockMode = false;
-  function toggleBlockMode() {
-    isBlockMode = !isBlockMode;
-    const btn = document.getElementById('blockSlotBtn');
-    const txt = document.getElementById('blockSlotText');
-    if (isBlockMode) {
-      btn.classList.add('bg-error', 'text-on-error');
-      btn.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
-      txt.innerText = 'حالت مسدودسازی فعال است (کلیک روی اسلات)';
-    } else {
-      btn.classList.remove('bg-error', 'text-on-error');
-      btn.classList.add('bg-surface-container-high', 'text-on-surface-variant');
-      txt.innerText = 'مسدود کردن بازه زمانی';
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
   }
-
-  function approveCert(btn, name) {
-    btn.disabled = true;
-    btn.innerText = '✓ صادر شد';
-    btn.classList.remove('bg-primary');
-    btn.classList.add('bg-tertiary');
-    alert('سرتیفیکیت رسمی آکادمی با هولوگرام آنلاین برای خانم ' + name + ' با موفقیت صادر و ایمیل شد.');
-  }
-
-  function sendQuickReply(btn) {
-    const input = btn.previousElementSibling;
-    if (!input.value.trim()) return;
-    alert('پاسخ مدرس برای هنرجو ارسال گردید: ' + input.value);
-    input.value = '';
-  }
-
-  function orderStock(item) {
-    alert('سفارش شارژ فوری اقلام [' + item + '] برای مدیر بازرگانی و انبار مرکزی ارسال شد.');
-  }
-
-  function handleManualBooking(e) {
-    e.preventDefault();
-    alert('نوبت جدید با موفقیت ثبت شد و پیامک یادآوری برای مشتری ارسال گردید.');
-    toggleQuickModal('booking-modal');
-  }
-
-  function handleLessonSubmit(e) {
-    e.preventDefault();
-    alert('درس جدید بارگذاری شد و در داشبورد هنرجویان دوره قرار گرفت.');
-    toggleQuickModal('course-modal');
-  }
-</script></main></div></body></html>
+</script>
+</body>
+</html>
