@@ -6,6 +6,7 @@ import { generateTrackingCode, normalizeIranianMobile, toLatinDigits } from '../
 import { PaymentService, releaseExpiredPendingHolds, resolveAppBaseUrl } from '../lib/payments/payment.service.js';
 import { requireCustomer, requirePermission, requireStaff } from '../lib/rbac.js';
 import { SmsService } from '../lib/sms/sms.service.js';
+import { withCodeRetry } from '../lib/codes.js';
 
 const createAppointmentSchema = z.object({
   clientName: z.string().min(2),
@@ -54,7 +55,7 @@ async function createBookedAppointment(
       ? Math.max(100000, Math.round(data.totalPrice * 0.3))
       : data.depositAmount;
 
-  return prisma.$transaction(async (tx) => {
+  return withCodeRetry(() => prisma.$transaction(async (tx) => {
     let resolvedStaffId = data.staffId || null;
     if (!resolvedStaffId && data.staffName) {
       const matchedStaff = await tx.staffAccount.findFirst({
@@ -146,7 +147,7 @@ async function createBookedAppointment(
         hairPhotoUrl: data.hairPhotoUrl || null
       }
     });
-  });
+  }));
 }
 
 export async function appointmentsRoutes(app: FastifyInstance): Promise<void> {

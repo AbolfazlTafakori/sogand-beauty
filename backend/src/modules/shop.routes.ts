@@ -5,6 +5,7 @@ import { AppError } from '../lib/errors.js';
 import { generateRrn, generateTrackingCode, normalizeIranianMobile } from '../lib/auth.js';
 import { computeCheckoutTotals } from '../lib/finance.js';
 import { csvRow } from '../lib/csv.js';
+import { withCodeRetry } from '../lib/codes.js';
 import { PaymentService, resolveAppBaseUrl } from '../lib/payments/payment.service.js';
 import { requirePermission } from '../lib/rbac.js';
 import { SmsService } from '../lib/sms/sms.service.js';
@@ -79,7 +80,7 @@ export async function shopRoutes(app: FastifyInstance): Promise<void> {
     const phone = normalizeIranianMobile(body.customerPhone);
     const useGateway = (body.paymentMode === 'GATEWAY' || body.initiatePayment === true) && body.paymentMethod === 'ONLINE';
 
-    const result = await prisma.$transaction(async (tx) => {
+    const result = await withCodeRetry(() => prisma.$transaction(async (tx) => {
       const resolvedItems: Array<{
         productId: string | null;
         itemType: 'PRODUCT' | 'SERVICE' | 'COURSE';
@@ -225,7 +226,7 @@ export async function shopRoutes(app: FastifyInstance): Promise<void> {
       });
 
       return { order, breakdown };
-    });
+    }));
 
     if (useGateway) {
       const payment = await PaymentService.initiatePayment({
