@@ -280,6 +280,19 @@ ensure_prerequisites() {
   log_ok "Environment prerequisites ready (Docker + Compose + Git + OpenSSL)."
 }
 
+open_firewall_http() {
+  # Open HTTP/HTTPS so Let's Encrypt ACME http-01 challenges and the public
+  # site are reachable. Without this, an active ufw silently blocks 80/443 and
+  # Certbot issuance fails ("Timeout during connect" / challenge 404).
+  if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -qi '^Status: active'; then
+    log_info "Active ufw firewall detected; allowing inbound 80/tcp and 443/tcp..."
+    ufw allow 80/tcp  >/dev/null 2>&1 || true
+    ufw allow 443/tcp >/dev/null 2>&1 || true
+    ufw reload        >/dev/null 2>&1 || true
+    log_ok "Firewall ports 80 and 443 are open for Nginx + Certbot."
+  fi
+}
+
 check_nginx_domain_collision() {
   local dom="$1"
   [[ -z "$dom" || ! -d /etc/nginx/sites-enabled ]] && return 0
@@ -309,6 +322,7 @@ configure_nginx_and_ssl() {
   fi
 
   check_nginx_domain_collision "$dom"
+  open_firewall_http
 
   local bak=""
   if [[ -f "$conf_avail" ]]; then
@@ -402,7 +416,7 @@ EOF
     domain_ips=$(getent ahostsv4 "$dom" 2>/dev/null | awk '{print $1}' | sort -u | tr '\n' ' ' || true)
 
     local run_certbot=true
-    if [[ "$FORCE_SSL" == false && -n "$server_ip" ]] && ! echo "$domain_ips" | grep -qw "$server_ip"; then
+    if [[ "$FORCE_SSL" == false && -n "$server_ip" ]] && ! echo "$domain_ips" | grep -qFw "$server_ip"; then
       log_warn "DNS pre-flight: A record for '${dom}' (${domain_ips:-none}) does not match server IP (${server_ip})."
       if [[ "$UNATTENDED" == true ]]; then
         log_warn "Skipping SSL in unattended mode to avoid Let's Encrypt rate limits."
@@ -427,7 +441,7 @@ EOF
         upsert_env "$env_file" "APP_BASE_URL" "https://${dom}"
         upsert_env "$env_file" "ALLOWED_ORIGINS" "https://${dom}"
         log_ok "SSL enabled (https://${dom}) and APP_BASE_URL updated."
-        docker compose -p "$PROJECT_NAME" -f "$INSTALL_DIR/app/docker-compose.prod.yml" --env-file "$env_file" up -d app
+        docker compose -p "$PROJECT_NAME" -f "$INSTALL_DIR/app/docker-compose.prod.yml" --env-file "$env_file" up -d --force-recreate app
       else
         log_warn "Certbot SSL failed; site remains available on HTTP. Run 'sudo sogand ssl' after DNS fixes."
       fi

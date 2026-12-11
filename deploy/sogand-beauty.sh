@@ -498,6 +498,18 @@ cmd_security_menu() {
   esac
 }
 
+open_firewall_http() {
+  # Ensure ufw (if active) permits HTTP/HTTPS so Certbot ACME challenges and the
+  # public site are reachable; a silently-blocking firewall is a common cause of
+  # failed Let's Encrypt issuance.
+  if command -v ufw >/dev/null 2>&1 && ufw status 2>/dev/null | grep -qi '^Status: active'; then
+    ufw allow 80/tcp  >/dev/null 2>&1 || true
+    ufw allow 443/tcp >/dev/null 2>&1 || true
+    ufw reload        >/dev/null 2>&1 || true
+    echo -e "  ${GREEN}[OK]${NC} Firewall ports 80/443 opened for Nginx + Certbot."
+  fi
+}
+
 write_isolated_nginx() {
   local dom="$1"
   local port="$2"
@@ -597,11 +609,12 @@ cmd_ssl_domain_menu() {
       if ! command -v certbot >/dev/null 2>&1; then
         apt-get update -qq && apt-get install -y -qq certbot python3-certbot-nginx
       fi
+      open_firewall_http
 
       local srv_ip dom_ips
       srv_ip=$(curl -4fsSL --max-time 5 https://api.ipify.org 2>/dev/null || true)
       dom_ips=$(getent ahostsv4 "$dom" 2>/dev/null | awk '{print $1}' | sort -u | tr '\n' ' ' || true)
-      if [[ -n "$srv_ip" ]] && ! echo "$dom_ips" | grep -qw "$srv_ip"; then
+      if [[ -n "$srv_ip" ]] && ! echo "$dom_ips" | grep -qFw "$srv_ip"; then
         echo -e "  ${YELLOW}[WARN]${NC} DNS A record (${dom_ips:-none}) does not match server IP (${srv_ip})."
         read -r -p "  Continue Certbot anyway? [y/N]: " ans
         [[ "$ans" =~ ^[Yy]$ ]] || return 0
