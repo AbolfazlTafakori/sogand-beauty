@@ -9,7 +9,7 @@ import { SogandAPI } from './api-client.js';
 
 export const SITE_CONFIG_STORAGE_KEY = 'sogand_site_config_v1';
 
-const LOGO_URL = 'https://lh3.googleusercontent.com/aida-public/AB6AXuBgThp5O9f6Tn2uDjsALJrL_AWXJFNmkF7Udx2Gm4XoyYzrIo_j9APD9SnVgvgyqtxWZFeCEHGum8NiA7jWDXAs9UaKcuDXoMdbVaHb6E2A0uQejv8ws7J83ACQtx6Dt3KF8nsTsNqvhfha23KzO7t8RAhfayA2HJ30JxgVjUgJBQD7mbXdeLXirNWW4Zgu8fO1jm2K7Udlqjin26ozTm4e-AeSTXodqzh04z6h158LMIdJPdpGAcX9gw';
+const LOGO_URL = '/logo.webp';
 
 export const DEFAULT_SITE_CONFIG = {
   brand: {

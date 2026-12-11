@@ -72,7 +72,7 @@ const DEFAULT_SITE_CONFIG = {
     announcementLink: 'booking.html',
     certificateBadge: 'دارای سرتیفیکیت رسمی QAL انگلیس',
     copyrightText: '© ۱۴۰۳ تمامی حقوق مادی و معنوی متعلق به سالن و آکادمی تخصصی سوگند است.',
-    logoUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBgThp5O9f6Tn2uDjsALJrL_AWXJFNmkF7Udx2Gm4XoyYzrIo_j9APD9SnVgvgyqtxWZFeCEHGum8NiA7jWDXAs9UaKcuDXoMdbVaHb6E2A0uQejv8ws7J83ACQtx6Dt3KF8nsTsNqvhfha23KzO7t8RAhfayA2HJ30JxgVjUgJBQD7mbXdeLXirNWW4Zgu8fO1jm2K7Udlqjin26ozTm4e-AeSTXodqzh04z6h158LMIdJPdpGAcX9gw'
+    logoUrl: '/logo.webp'
   },
   primaryFooterBranchId: 'fereshteh',
   branches: [
