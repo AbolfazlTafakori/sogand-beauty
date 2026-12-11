@@ -103,22 +103,36 @@ require_installed() {
 }
 
 load_env() {
-  set -a
-  # shellcheck disable=SC1090
-  source "$ENV_FILE"
-  set +a
+  [[ -f "$ENV_FILE" ]] || return 0
+  local line k v
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    [[ -z "$line" || "$line" =~ ^[[:space:]]*# ]] && continue
+    if [[ "$line" =~ ^([A-Za-z_][A-Za-z0-9_]*)=(.*)$ ]]; then
+      k="${BASH_REMATCH[1]}"
+      v="${BASH_REMATCH[2]}"
+      printf -v "$k" '%s' "$v"
+      export "$k"
+    fi
+  done < "$ENV_FILE"
 }
 
 upsert_env() {
   local key="$1"
   local val="$2"
-  local escaped
-  escaped=$(printf '%s\n' "$val" | sed -e 's/[&\\/]/\\&/g')
-  if grep -qE "^${key}=" "$ENV_FILE" 2>/dev/null; then
-    sed -i "s|^${key}=.*|${key}=${escaped}|" "$ENV_FILE"
+  local tmp
+  tmp="$(mktemp)"
+  if [[ -f "$ENV_FILE" ]]; then
+    SOGAND_ENV_K="$key" SOGAND_ENV_V="$val" awk '
+      BEGIN { k = ENVIRON["SOGAND_ENV_K"]; v = ENVIRON["SOGAND_ENV_V"]; found = 0 }
+      index($0, k "=") == 1 { print k "=" v; found = 1; next }
+      { print }
+      END { if (!found) print k "=" v }
+    ' "$ENV_FILE" > "$tmp"
   else
-    echo "${key}=${val}" >> "$ENV_FILE"
+    printf '%s=%s\n' "$key" "$val" > "$tmp"
   fi
+  mv "$tmp" "$ENV_FILE"
+  chmod 600 "$ENV_FILE"
 }
 
 is_port_owned_by_sogand() {
@@ -467,7 +481,7 @@ cmd_security_menu() {
       uname="${uname:-director.sogand}"
       read -r -s -p "  New password (min 8 chars): " npass; echo ""
       [[ ${#npass} -lt 8 ]] && { echo -e "  ${RED}[ERR]${NC} Password must be at least 8 characters."; return 1; }
-      dc exec -T app npx tsx scripts/reset-admin-password.ts "$uname" "$npass"
+      dc exec -T -e TARGET_USERNAME="$uname" -e TARGET_PASSWORD="$npass" app npx tsx scripts/reset-admin-password.ts
       ;;
     2)
       read -r -p "  New Paya PIN (e.g. 6 digits): " npin

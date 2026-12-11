@@ -4,8 +4,18 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import zlib from 'node:zlib';
 import { PrismaClient } from '@prisma/client';
-import { hashSecret } from '../src/lib/auth.js';
-import { computeArtistNetCommission } from '../src/lib/finance.js';
+import type { hashSecret as HashSecretType } from '../src/lib/auth.js';
+import type { computeArtistNetCommission as ComputeCommissionType } from '../src/lib/finance.js';
+
+// Support both local TS dev execution (src/ present) and production Docker runner (compiled dist/ only).
+const useSrc = fs.existsSync(new URL('../src/lib/auth.ts', import.meta.url));
+const [{ hashSecret }, { computeArtistNetCommission }] = (await Promise.all([
+  import(useSrc ? '../src/lib/auth.js' : '../dist/lib/auth.js'),
+  import(useSrc ? '../src/lib/finance.js' : '../dist/lib/finance.js')
+])) as [
+  { hashSecret: typeof HashSecretType },
+  { computeArtistNetCommission: typeof ComputeCommissionType }
+];
 
 function createSamplePng(r: number, g: number, b: number): Buffer {
   const sig = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);

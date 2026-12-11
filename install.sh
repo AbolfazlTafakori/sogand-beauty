@@ -167,17 +167,44 @@ read_input() {
   printf -v "$var_name" '%s' "$input"
 }
 
+load_env_safe() {
+  local file="$1"
+  [[ -f "$file" ]] || return 0
+  local line k v
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    [[ -z "$line" || "$line" =~ ^[[:space:]]*# ]] && continue
+    if [[ "$line" =~ ^([A-Za-z_][A-Za-z0-9_]*)=(.*)$ ]]; then
+      k="${BASH_REMATCH[1]}"
+      v="${BASH_REMATCH[2]}"
+      printf -v "$k" '%s' "$v"
+      export "$k"
+    fi
+  done < "$file"
+}
+
+quote_sh() {
+  local val="${1:-}"
+  printf "'%s'" "${val//\'/\'\\\'\'}"
+}
+
 upsert_env() {
   local file="$1"
   local key="$2"
   local val="$3"
-  local escaped
-  escaped=$(printf '%s\n' "$val" | sed -e 's/[&\\/]/\\&/g')
-  if grep -qE "^${key}=" "$file" 2>/dev/null; then
-    sed -i "s|^${key}=.*|${key}=${escaped}|" "$file"
+  local tmp
+  tmp="$(mktemp)"
+  if [[ -f "$file" ]]; then
+    SOGAND_ENV_K="$key" SOGAND_ENV_V="$val" awk '
+      BEGIN { k = ENVIRON["SOGAND_ENV_K"]; v = ENVIRON["SOGAND_ENV_V"]; found = 0 }
+      index($0, k "=") == 1 { print k "=" v; found = 1; next }
+      { print }
+      END { if (!found) print k "=" v }
+    ' "$file" > "$tmp"
   else
-    echo "${key}=${val}" >> "$file"
+    printf '%s=%s\n' "$key" "$val" > "$tmp"
   fi
+  mv "$tmp" "$file"
+  chmod 600 "$file"
 }
 
 is_port_owned_by_sogand() {
@@ -460,11 +487,6 @@ main() {
   fi
 
   DOMAIN="$(sanitize_domain "$DOMAIN")"
-  if [[ -n "$DOMAIN" && "$SSL_MODE" == "auto" ]]; then
-    SSL_MODE="yes"
-  elif [[ -z "$DOMAIN" ]]; then
-    SSL_MODE="no"
-  fi
 
   [[ -t 1 ]] && clear 2>/dev/null || true
   box_top
@@ -479,15 +501,34 @@ main() {
   chmod 755 "$INSTALL_DIR"
 
   local env_file="$INSTALL_DIR/config/.env.production"
+  local result_file="$INSTALL_DIR/config/install-result.env"
   local is_upgrade=false
-  [[ -f "$env_file" ]] && is_upgrade=true
+  local is_partial=false
+  if [[ -f "$env_file" && -f "$result_file" ]]; then
+    is_upgrade=true
+  elif [[ -f "$env_file" ]]; then
+    is_partial=true
+  fi
 
+  local prev_saved_pass=""
   if [[ "$is_upgrade" == true ]]; then
     log_warn "Existing installation detected in ${INSTALL_DIR}. Running safe in-place upgrade."
-    set -a; source "$env_file"; set +a
+    load_env_safe "$env_file"
+    prev_saved_pass="$(set +u; (source "$result_file" 2>/dev/null && printf '%s' "${ADMIN_PASSWORD:-}") || true)"
     if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'sogand_beauty_postgres' && [[ -x "$INSTALL_DIR/app/deploy/backup-db.sh" ]]; then
       log_info "Creating pre-upgrade database backup..."
       SOGAND_INSTALL_DIR="$INSTALL_DIR" bash "$INSTALL_DIR/app/deploy/backup-db.sh" >>"$INSTALL_DIR/logs/install.log" 2>&1 || true
+    fi
+  elif [[ "$is_partial" == true ]]; then
+    log_warn "Incomplete previous installation detected (missing install-result.env). Running safe recovery..."
+    load_env_safe "$env_file"
+    if [[ -z "$DOMAIN" && -n "${APP_BASE_URL:-}" ]]; then
+      local prev_host
+      prev_host="$(sanitize_domain "$APP_BASE_URL")"
+      prev_host="${prev_host%%:*}"
+      if [[ -n "$prev_host" && "$prev_host" != "127.0.0.1" && "$prev_host" != "localhost" ]]; then
+        DOMAIN="$prev_host"
+      fi
     fi
   fi
 
@@ -504,8 +545,12 @@ main() {
     echo ""
     if [[ -z "$DOMAIN" ]]; then
       read_input "  Domain name (optional, e.g. beauty.example.com | Enter for local only): " DOMAIN ""
-      DOMAIN="$(sanitize_domain "$DOMAIN")"
+    else
+      local dom_ans=""
+      read_input "  Domain name [${DOMAIN}]: " dom_ans "$DOMAIN"
+      DOMAIN="$dom_ans"
     fi
+    DOMAIN="$(sanitize_domain "$DOMAIN")"
 
     if [[ -n "$DOMAIN" && "$NO_NGINX" == false ]]; then
       if [[ "$SSL_MODE" == "auto" ]]; then
@@ -543,6 +588,17 @@ main() {
     fi
   fi
 
+  DOMAIN="$(sanitize_domain "$DOMAIN")"
+  if [[ -n "$DOMAIN" && "$NO_NGINX" == false ]]; then
+    [[ "$SSL_MODE" == "auto" ]] && SSL_MODE="yes"
+  else
+    SSL_MODE="no"
+  fi
+
+  if [[ -n "$ADMIN_PASS" && ${#ADMIN_PASS} -lt 8 ]]; then
+    die "Owner password must be at least 8 characters."
+  fi
+
   local resolved_port="$auto_port"
   if ! is_port_free "$resolved_port"; then
     resolved_port="$(find_free_port $((resolved_port + 1)))" || die "No free loopback port available in 4000..4999."
@@ -552,7 +608,7 @@ main() {
   sync_source_code
 
   log_step "[3/7]" "Generating secrets..."
-  if [[ "$is_upgrade" == false ]]; then
+  if [[ "$is_upgrade" == false && "$is_partial" == false ]]; then
     local pg_user="sogand_beauty_admin"
     local pg_db="sogand_beauty_prod"
     local pg_pass jwt_secret paya_pin sms_prov pay_prov base_url origins
@@ -560,9 +616,6 @@ main() {
     jwt_secret="$(openssl rand -hex 32)"
     paya_pin="$(awk 'BEGIN{srand(); printf "%06d", int(rand()*900000)+100000}')"
     [[ -z "$ADMIN_PASS" ]] && ADMIN_PASS="Sg$(openssl rand -hex 7)"
-    if [[ ${#ADMIN_PASS} -lt 8 ]]; then
-      die "Owner password must be at least 8 characters."
-    fi
 
     sms_prov="${SMS_PROVIDER_ARG:-console}"
     pay_prov="${PAYMENT_PROVIDER_ARG:-mock}"
@@ -612,12 +665,23 @@ EOF
     chmod 600 "$env_file"
     log_ok "Generated isolated secrets in ${env_file} (mode 0600)."
   else
+    [[ "$is_partial" == true && -z "$ADMIN_PASS" ]] && ADMIN_PASS="Sg$(openssl rand -hex 7)"
     upsert_env "$env_file" "APP_HOST_PORT" "$resolved_port"
     upsert_env "$env_file" "SOGAND_UPLOADS_DIR" "${INSTALL_DIR}/data/uploads"
     [[ -n "$SMS_PROVIDER_ARG" ]] && upsert_env "$env_file" "SMS_PROVIDER" "$SMS_PROVIDER_ARG"
     [[ -n "$PAYMENT_PROVIDER_ARG" ]] && upsert_env "$env_file" "PAYMENT_PROVIDER" "$PAYMENT_PROVIDER_ARG"
-    [[ -n "$DOMAIN" ]] && upsert_env "$env_file" "APP_BASE_URL" "http://${DOMAIN}"
-    log_ok "Preserved existing secrets and updated runtime environment."
+    if [[ -n "$DOMAIN" ]]; then
+      if [[ -f "/etc/letsencrypt/live/${DOMAIN}/fullchain.pem" ]]; then
+        upsert_env "$env_file" "APP_BASE_URL" "https://${DOMAIN}"
+      else
+        upsert_env "$env_file" "APP_BASE_URL" "http://${DOMAIN}"
+      fi
+      upsert_env "$env_file" "ALLOWED_ORIGINS" "https://${DOMAIN},http://${DOMAIN}"
+    elif [[ "$is_partial" == true ]]; then
+      upsert_env "$env_file" "APP_BASE_URL" "http://127.0.0.1:${resolved_port}"
+      upsert_env "$env_file" "ALLOWED_ORIGINS" "http://127.0.0.1:${resolved_port}"
+    fi
+    log_ok "Preserved existing database secrets and updated runtime environment."
   fi
 
   chown -R 1000:1000 "$INSTALL_DIR/data/uploads"
@@ -640,10 +704,16 @@ EOF
   log_step "[5/7]" "Seeding database & securing owner account..."
   if [[ "$is_upgrade" == false ]]; then
     docker compose -p "$PROJECT_NAME" -f "$INSTALL_DIR/app/docker-compose.prod.yml" --env-file "$env_file" exec -T app npx tsx prisma/seed.ts
-    docker compose -p "$PROJECT_NAME" -f "$INSTALL_DIR/app/docker-compose.prod.yml" --env-file "$env_file" exec -T app npx tsx scripts/reset-admin-password.ts director.sogand "$ADMIN_PASS"
+    docker compose -p "$PROJECT_NAME" -f "$INSTALL_DIR/app/docker-compose.prod.yml" --env-file "$env_file" exec -T \
+      -e TARGET_USERNAME="director.sogand" \
+      -e TARGET_PASSWORD="$ADMIN_PASS" \
+      app npx tsx scripts/reset-admin-password.ts
     log_ok "Seed completed and Owner password rotated for director.sogand."
   elif [[ -n "$ADMIN_PASS" ]]; then
-    docker compose -p "$PROJECT_NAME" -f "$INSTALL_DIR/app/docker-compose.prod.yml" --env-file "$env_file" exec -T app npx tsx scripts/reset-admin-password.ts director.sogand "$ADMIN_PASS"
+    docker compose -p "$PROJECT_NAME" -f "$INSTALL_DIR/app/docker-compose.prod.yml" --env-file "$env_file" exec -T \
+      -e TARGET_USERNAME="director.sogand" \
+      -e TARGET_PASSWORD="$ADMIN_PASS" \
+      app npx tsx scripts/reset-admin-password.ts
     log_ok "Owner password updated for director.sogand."
   else
     log_ok "Upgrade mode: existing database & owner credentials preserved."
@@ -677,27 +747,28 @@ EOF
     log_info "Nightly backup cron skipped (--no-backup-cron)."
   fi
 
-  set -a; source "$env_file"; set +a
+  load_env_safe "$env_file"
   local final_url="$APP_BASE_URL"
   local ssl_state="Not Configured"
   if [[ -n "$DOMAIN" && -f "/etc/letsencrypt/live/${DOMAIN}/fullchain.pem" ]]; then
     ssl_state="Active (Let's Encrypt)"
   fi
 
-  cat > "$INSTALL_DIR/config/install-result.env" <<EOF
-INSTALL_DIR=${INSTALL_DIR}
-INSTALL_DATE=$(date -Iseconds)
-DOMAIN=${DOMAIN:-none}
-ACCESS_URL=${final_url}
-LOOPBACK_PORT=${resolved_port}
-SSL_STATUS=${ssl_state}
-ADMIN_USERNAME=director.sogand
-ADMIN_PASSWORD=${ADMIN_PASS:-[UNCHANGED_UPGRADE]}
-PAYA_SETTLE_PIN=${PAYA_SETTLE_PIN}
-SMS_PROVIDER=${SMS_PROVIDER}
-PAYMENT_PROVIDER=${PAYMENT_PROVIDER}
-EOF
-  chmod 600 "$INSTALL_DIR/config/install-result.env"
+  local stored_pass="${ADMIN_PASS:-${prev_saved_pass:-[UNCHANGED_UPGRADE]}}"
+  {
+    printf 'INSTALL_DIR=%s\n' "$(quote_sh "$INSTALL_DIR")"
+    printf 'INSTALL_DATE=%s\n' "$(quote_sh "$(date -Iseconds)")"
+    printf 'DOMAIN=%s\n' "$(quote_sh "${DOMAIN:-none}")"
+    printf 'ACCESS_URL=%s\n' "$(quote_sh "$final_url")"
+    printf 'LOOPBACK_PORT=%s\n' "$(quote_sh "$resolved_port")"
+    printf 'SSL_STATUS=%s\n' "$(quote_sh "$ssl_state")"
+    printf 'ADMIN_USERNAME=%s\n' "'director.sogand'"
+    printf 'ADMIN_PASSWORD=%s\n' "$(quote_sh "$stored_pass")"
+    printf 'PAYA_SETTLE_PIN=%s\n' "$(quote_sh "${PAYA_SETTLE_PIN:-}")"
+    printf 'SMS_PROVIDER=%s\n' "$(quote_sh "${SMS_PROVIDER:-console}")"
+    printf 'PAYMENT_PROVIDER=%s\n' "$(quote_sh "${PAYMENT_PROVIDER:-mock}")"
+  } > "$result_file"
+  chmod 600 "$result_file"
 
   echo ""
   box_top

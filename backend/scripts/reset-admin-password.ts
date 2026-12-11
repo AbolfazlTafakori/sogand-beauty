@@ -1,11 +1,24 @@
 import 'dotenv/config';
-import { prisma } from '../src/lib/prisma.js';
-import { hashSecret } from '../src/lib/auth.js';
+import fs from 'node:fs';
+import type { prisma as PrismaType } from '../src/lib/prisma.js';
+import type { hashSecret as HashSecretType } from '../src/lib/auth.js';
+
+// Resolve from src/ in dev or compiled dist/ inside minimal production containers.
+const useSrc = fs.existsSync(new URL('../src/lib/prisma.ts', import.meta.url));
+const [{ prisma }, { hashSecret }] = (await Promise.all([
+  import(useSrc ? '../src/lib/prisma.js' : '../dist/lib/prisma.js'),
+  import(useSrc ? '../src/lib/auth.js' : '../dist/lib/auth.js')
+])) as [{ prisma: typeof PrismaType }, { hashSecret: typeof HashSecretType }];
 
 async function main() {
-  const [, , usernameArg, newPasswordArg] = process.argv;
+  const [, , usernameCli, newPasswordCli] = process.argv;
+  const usernameArg = (process.env.TARGET_USERNAME ?? usernameCli ?? '').trim();
+  const newPasswordArg = process.env.TARGET_PASSWORD ?? newPasswordCli ?? '';
   if (!usernameArg || !newPasswordArg) {
-    console.error('Usage: tsx scripts/reset-admin-password.ts <username_or_staffCode> <new_password>');
+    console.error(
+      'Usage: tsx scripts/reset-admin-password.ts <username_or_staffCode> <new_password>\n' +
+        '   or: TARGET_USERNAME=... TARGET_PASSWORD=... tsx scripts/reset-admin-password.ts'
+    );
     process.exit(1);
   }
 
