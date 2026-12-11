@@ -318,8 +318,10 @@
           return;
         }
 
-        if (!res?.offline) {
-          window.showToast?.(res?.error?.message || 'نام کاربری یا رمز عبور نادرست است.', 'error');
+        // On a real server origin never fake a login: a wrong password or an
+        // unreachable server must surface as an error, not a silent demo session.
+        if (!res?.offline || window.SogandAPI?.isHttpEnvironment?.()) {
+          window.showToast?.(res?.error?.message || 'نام کاربری یا رمز عبور نادرست است یا سرور در دسترس نیست.', 'error');
           return;
         }
 

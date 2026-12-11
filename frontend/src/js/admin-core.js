@@ -981,6 +981,78 @@ export const AdminCore = {
     return checker(session.permissions || {});
   },
 
+  // On phones/tablets the admin sidebar was full-width and stacked on top of
+  // the page, pushing all content off the first screen. Turn it into an
+  // off-canvas drawer with a toggle + backdrop below the lg breakpoint, while
+  // leaving the desktop sticky sidebar untouched.
+  setupMobileSidebar(aside) {
+    if (typeof document === 'undefined' || !aside || aside.dataset.mobileNavReady) return;
+    aside.dataset.mobileNavReady = '1';
+    aside.classList.add('admin-shell-aside');
+
+    if (!document.getElementById('admin-mobile-nav-style')) {
+      const style = document.createElement('style');
+      style.id = 'admin-mobile-nav-style';
+      style.textContent = `
+        #adminMobileNavToggle{position:fixed;top:14px;inset-inline-end:14px;z-index:70;display:none;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 14px;border-radius:14px;background:#d23284;color:#fff;border:none;font-weight:700;font-size:13px;box-shadow:0 6px 16px rgba(15,23,42,.22);cursor:pointer;}
+        #adminMobileNavToggle .material-symbols-outlined{font-size:20px;}
+        #adminMobileNavBackdrop{position:fixed;inset:0;z-index:55;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:opacity .25s ease;}
+        #adminMobileNavBackdrop.is-open{opacity:1;pointer-events:auto;}
+        @media (max-width:1023px){
+          aside.admin-shell-aside{position:fixed;top:0;inset-inline-end:0;bottom:0;z-index:60;width:86%;max-width:320px;margin:0;border-radius:0;overflow-y:auto;transform:translateX(100%);transition:transform .28s ease;}
+          aside.admin-shell-aside.is-open{transform:translateX(0);}
+          html[dir="rtl"] aside.admin-shell-aside{transform:translateX(100%);}
+          html[dir="rtl"] aside.admin-shell-aside.is-open{transform:translateX(0);}
+          #adminMobileNavToggle{display:inline-flex;}
+        }
+        @media (min-width:1024px){
+          #adminMobileNavToggle,#adminMobileNavBackdrop{display:none !important;}
+          aside.admin-shell-aside{transform:none !important;}
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    let backdrop = document.getElementById('adminMobileNavBackdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = 'adminMobileNavBackdrop';
+      document.body.appendChild(backdrop);
+    }
+
+    let toggle = document.getElementById('adminMobileNavToggle');
+    if (!toggle) {
+      toggle = document.createElement('button');
+      toggle.id = 'adminMobileNavToggle';
+      toggle.type = 'button';
+      toggle.setAttribute('aria-label', 'باز و بستن منوی مدیریت');
+      toggle.innerHTML = '<span class="material-symbols-outlined">menu</span><span>منوی مدیریت</span>';
+      document.body.appendChild(toggle);
+    }
+
+    const open = () => {
+      aside.classList.add('is-open');
+      backdrop.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    };
+    const close = () => {
+      aside.classList.remove('is-open');
+      backdrop.classList.remove('is-open');
+      document.body.style.overflow = '';
+    };
+
+    toggle.addEventListener('click', () => {
+      if (aside.classList.contains('is-open')) close();
+      else open();
+    });
+    backdrop.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    // Tapping a destination link should dismiss the drawer.
+    aside.querySelectorAll('nav a[href], a.btn-primary[href]').forEach((link) => {
+      link.addEventListener('click', close);
+    });
+  },
+
   hydrateAdminShell(providedSession) {
     if (typeof document === 'undefined') return;
     const aside = document.querySelector('aside');
@@ -989,6 +1061,8 @@ export const AdminCore = {
     // Identify operational admin shell (contains nav to admin-reception.html / admin-roles.html)
     const isAdminAside = Boolean(aside.querySelector('a[href="admin-reception.html"]'));
     if (!isAdminAside) return;
+
+    this.setupMobileSidebar(aside);
 
     const session = providedSession || this.getSession();
 

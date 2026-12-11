@@ -369,8 +369,97 @@ if (typeof window !== 'undefined') {
   window.SogandAPI = SogandAPI;
 }
 
+// 4.5 CENTRALIZED AUTH SESSION — login state, route guards, real logout
+const USER_SESSION_KEY = 'sogand_user_session';
+const CUSTOMER_PROTECTED_PAGES = ['user-dashboard.html'];
+
+export const AuthSession = {
+  getUserToken() { return SogandAPI.getStoredToken('user'); },
+  getAdminToken() { return SogandAPI.getStoredToken('admin'); },
+  isCustomerLoggedIn() { return Boolean(this.getUserToken()); },
+  isAdminLoggedIn() { return Boolean(this.getAdminToken()); },
+
+  // Real logout: wipe the stored credential + cached session, then leave the page.
+  logoutCustomer(redirectTo = 'auth.html') {
+    SogandAPI.setUserToken('');
+    try {
+      if (typeof localStorage !== 'undefined') localStorage.removeItem(USER_SESSION_KEY);
+    } catch { /* ignore */ }
+    if (typeof window !== 'undefined') window.location.replace(redirectTo || 'auth.html');
+  },
+
+  logoutAdmin(redirectTo = 'admin-login.html') {
+    AdminCore.clearSession();
+    if (typeof window !== 'undefined') window.location.replace(redirectTo || 'admin-login.html');
+  }
+};
+
+if (typeof window !== 'undefined') {
+  window.AuthSession = AuthSession;
+}
+
+function currentFileName() {
+  if (typeof window === 'undefined') return '';
+  return (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+}
+
+// A page carries the admin operations shell when its sidebar links to the reception desk.
+function isAdminShellPage() {
+  return typeof document !== 'undefined' && Boolean(document.querySelector('aside a[href="admin-reception.html"]'));
+}
+
+// Route guard. Returns true when it redirected (caller must stop initializing).
+// Only enforced on a real server origin, so offline/file:// demo browsing still works.
+function enforceAuthGuard() {
+  if (typeof document === 'undefined' || !SogandAPI.isHttpEnvironment()) return false;
+  const file = currentFileName();
+
+  if (isAdminShellPage() && file !== 'admin-login.html' && !AuthSession.getAdminToken()) {
+    window.location.replace('admin-login.html');
+    return true;
+  }
+
+  if (CUSTOMER_PROTECTED_PAGES.includes(file) && !AuthSession.getUserToken()) {
+    window.location.replace('auth.html');
+    return true;
+  }
+
+  return false;
+}
+
+// Turn the "خروج" anchors (which were plain links that never cleared the token)
+// into genuine logout actions scoped to the page type.
+function setupLogoutControls() {
+  if (typeof document === 'undefined') return;
+  const adminPage = isAdminShellPage();
+  document.querySelectorAll('a').forEach((a) => {
+    const icon = a.querySelector('.material-symbols-outlined');
+    const isLogout = Boolean(icon) && (icon.textContent || '').trim() === 'logout';
+    if (!isLogout || a.dataset.logoutBound) return;
+    a.dataset.logoutBound = '1';
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const href = a.getAttribute('href') || '';
+      if (adminPage) AuthSession.logoutAdmin(href || 'admin-login.html');
+      else AuthSession.logoutCustomer(href || 'auth.html');
+    });
+  });
+}
+
+// Not-logged-in visitors who tap "account" should land on the login page,
+// not an empty dashboard. Leaves the admin shell's own nav untouched.
+function reflectAccountLinks() {
+  if (typeof document === 'undefined' || !SogandAPI.isHttpEnvironment()) return;
+  if (AuthSession.getUserToken()) return;
+  document.querySelectorAll('a[href="user-dashboard.html"]').forEach((a) => {
+    if (a.closest('aside')) return;
+    a.setAttribute('href', 'auth.html');
+  });
+}
+
 // 5. MAIN DOM READY HOOKS
 export function initApp() {
+  if (enforceAuthGuard()) return;
   CartStore.updateBadges();
   hydrateSiteContent();
   AdminCore.hydrateAdminShell();
@@ -397,6 +486,8 @@ export function initApp() {
 
   setupMobileDrawer();
   setupBottomNav();
+  setupLogoutControls();
+  reflectAccountLinks();
 
   if (typeof window !== 'undefined') {
     window.addEventListener('storage', (e) => {

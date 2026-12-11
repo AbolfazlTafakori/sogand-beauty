@@ -632,8 +632,10 @@
               loggedInAt: new Date().toISOString()
             }));
           } catch { /* ignore */ }
-        } else if (!res?.offline) {
-          window.showToast?.(res?.error?.message || 'کد تایید واردشده نامعتبر است.', 'error');
+        } else if (!res?.offline || window.SogandAPI?.isHttpEnvironment?.()) {
+          // Real server origin: a bad code or an unreachable server is an error,
+          // never a silently faked session.
+          window.showToast?.(res?.error?.message || 'کد تایید واردشده نامعتبر است یا سرور در دسترس نیست.', 'error');
           return;
         } else {
           try {
