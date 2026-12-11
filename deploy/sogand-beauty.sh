@@ -77,6 +77,20 @@ box_kv() {
   printf "${CYAN}│${NC}%s${val_color}%s${NC}%*s${CYAN}│${NC}\n" "$prefix" "$val" "$pad" ""
 }
 
+menu_head() {
+  local text="$1"
+  local inner=$((BOX_W - 2))
+  printf "${CYAN}│${NC}${DIM}%-${inner}s${NC}${CYAN}│${NC}\n" "  ─ ${text} ─"
+}
+
+menu_item() {
+  local num="$1" text="$2" color="${3:-$NC}"
+  local inner=$((BOX_W - 2))
+  local line
+  line="$(printf "  %2s) %s" "$num" "$text")"
+  printf "${CYAN}│${NC}${color}%-${inner}s${NC}${CYAN}│${NC}\n" "$line"
+}
+
 dc() {
   docker compose -p "$PROJECT_NAME" -f "$APP_DIR/docker-compose.prod.yml" --env-file "$ENV_FILE" "$@"
 }
@@ -738,20 +752,27 @@ interactive_loop() {
   while true; do
     print_status_header
     box_top
-    box_center "Management Menu" "$BOLD"
+    box_center "Management Menu  ·  sudo sogand" "$MAGENTA$BOLD"
     box_mid
-    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 1) Status & Resource Health"
-    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 2) Service Control (Start / Stop / Restart)"
-    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 3) Safe Update (Backup -> Pull -> Rebuild -> Migrate)"
-    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 4) Live Logs (App / Postgres / System / Nginx)"
-    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 5) Backup & Restore"
-    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 6) SMS Panel Config & Test (Kavenegar / SMS.ir / Console)"
-    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 7) Payment Gateway Config (ZarinPal / Zibal / Mock)"
-    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 8) Security, Passwords, Paya PIN & Audit Logs"
-    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 9) Domain, Loopback Port, Nginx & Let's Encrypt SSL"
-    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" "10) Show Install Summary"
-    printf "${CYAN}│${NC}  ${RED}%-60s${NC}${CYAN}│${NC}\n" "11) Clean Surgical Uninstall"
-    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 0) Exit"
+    menu_head "Operations"
+    menu_item 1 "Status & Resource Health"
+    menu_item 2 "Service Control  (Start / Stop / Restart)"
+    menu_item 3 "Safe Update  (Backup -> Pull -> Rebuild -> Migrate)"
+    menu_item 4 "Live Logs  (App / Postgres / System / Nginx)"
+    box_mid
+    menu_head "Data & Integrations"
+    menu_item 5 "Backup & Restore  (PostgreSQL + Uploads)"
+    menu_item 6 "SMS Panel  (Kavenegar / SMS.ir / Console)"
+    menu_item 7 "Payment Gateway  (ZarinPal / Zibal / Mock)"
+    box_mid
+    menu_head "Security & Network"
+    menu_item 8 "Security, Passwords, Paya PIN & Audit"
+    menu_item 9 "Domain, Port, Nginx & Let's Encrypt SSL"
+    box_mid
+    menu_head "System"
+    menu_item 10 "Show Install Summary"
+    menu_item 11 "Clean Surgical Uninstall" "$RED"
+    menu_item 0 "Exit"
     box_bot
     echo ""
     read -r -p "  Select option [0-11]: " choice || break

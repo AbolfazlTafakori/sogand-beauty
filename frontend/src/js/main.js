@@ -570,7 +570,10 @@ export function setupBottomNav() {
       }
     } else {
       const bubble = link.querySelector('div');
-      const label = link.querySelector('span:last-child');
+      // The label is the link's own direct-child <span>; `span:last-child`
+      // wrongly matched the icon <span> (last child of the inner bubble div),
+      // overwriting its `material-symbols-outlined` class and breaking the icon.
+      const label = link.querySelector(':scope > span');
       if (isActive) {
         if (bubble) bubble.classList.add('ring-4', 'ring-[#d23284]/40');
         if (label) label.className = 'text-[10px] font-extrabold text-[#d23284] leading-none text-center';
