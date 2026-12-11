@@ -933,3 +933,31 @@ body,
     margin-top: auto !important;
   }
 }
+
+/* =====================================================================
+   Fluid responsive typography
+   The design uses fixed pixel font sizes (text-[Npx]) that never scaled
+   with the screen. These overrides make every fixed size fluid: it caps
+   at the original design value on tablet/desktop (so desktop is unchanged)
+   and scales down gracefully on small phones. No responsive text prefixes
+   are used anywhere in the markup, so these single-class overrides are safe.
+   ===================================================================== */
+.text-\[14px\] { font-size: clamp(12.5px, 3.2vw, 14px); }
+.text-\[15px\] { font-size: clamp(13px, 3.4vw, 15px); }
+.text-\[16px\] { font-size: clamp(13.5px, 3.65vw, 16px); }
+.text-\[17px\] { font-size: clamp(14px, 3.9vw, 17px); }
+.text-\[18px\] { font-size: clamp(15px, 4.1vw, 18px); }
+.text-\[19px\] { font-size: clamp(15.5px, 4.3vw, 19px); }
+.text-\[20px\] { font-size: clamp(16px, 4.6vw, 20px); }
+.text-\[22px\] { font-size: clamp(17px, 5vw, 22px); }
+.text-\[24px\] { font-size: clamp(18px, 5.5vw, 24px); }
+.text-\[26px\] { font-size: clamp(19px, 6vw, 26px); }
+.text-\[28px\] { font-size: clamp(20px, 6.4vw, 28px); }
+.text-\[30px\] { font-size: clamp(21px, 6.9vw, 30px); }
+.text-\[32px\] { font-size: clamp(22px, 7.3vw, 32px); }
+.text-\[36px\] { font-size: clamp(24px, 8.2vw, 36px); }
+
+/* Prevent accidental horizontal overflow on very small screens site-wide. */
+@media (max-width: 480px) {
+  html, body { overflow-x: hidden; }
+}
