@@ -64,6 +64,12 @@ async function createBookedAppointment(
       if (matchedStaff) resolvedStaffId = matchedStaff.id;
     }
 
+    // Serialize concurrent bookings for the same staff + date + slot. Without this
+    // a transaction-level lock, the check-then-insert below races under PostgreSQL's
+    // default READ COMMITTED isolation and the same slot can be booked twice.
+    const slotLockKey = `appt:${normDate}|${normSlot}|${(resolvedStaffId ?? data.staffName.trim()).toLowerCase()}`;
+    await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${slotLockKey}))`;
+
     if (!overrideCapacity) {
       const conflict = await tx.appointment.findFirst({
         where: {

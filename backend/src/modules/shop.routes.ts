@@ -4,6 +4,7 @@ import { prisma } from '../lib/prisma.js';
 import { AppError } from '../lib/errors.js';
 import { generateRrn, generateTrackingCode, normalizeIranianMobile } from '../lib/auth.js';
 import { computeCheckoutTotals } from '../lib/finance.js';
+import { csvRow } from '../lib/csv.js';
 import { PaymentService, resolveAppBaseUrl } from '../lib/payments/payment.service.js';
 import { requirePermission } from '../lib/rbac.js';
 import { SmsService } from '../lib/sms/sms.service.js';
@@ -363,9 +364,9 @@ export async function shopRoutes(app: FastifyInstance): Promise<void> {
   app.get('/api/v1/orders/export.csv', { preHandler: [requirePermission('orders')] }, async (_request, reply) => {
     const orders = await prisma.order.findMany({ include: { items: true }, orderBy: { createdAt: 'desc' } });
     const headers = ['کد سفارش', 'نام مشتری', 'موبایل', 'وضعیت سفارش', 'مبلغ کل (تومان)', 'کد رهگیری', 'آدرس'];
-    const lines = [headers.map((h) => `"${h}"`).join(',')];
+    const lines = [csvRow(headers)];
     for (const o of orders) {
-      lines.push([
+      lines.push(csvRow([
         o.orderCode,
         o.customerName,
         o.customerPhone,
@@ -373,7 +374,7 @@ export async function shopRoutes(app: FastifyInstance): Promise<void> {
         String(o.totalAmount),
         o.postalTrackingCode || '-',
         o.shippingAddress
-      ].map((c) => `"${String(c).replace(/"/g, '""')}"`).join(','));
+      ]));
     }
 
     reply.header('Content-Type', 'text/csv; charset=utf-8');

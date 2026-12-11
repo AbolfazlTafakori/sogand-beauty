@@ -97,15 +97,24 @@ export async function academyRoutes(app: FastifyInstance): Promise<void> {
       const paidAmount = body.paymentType === 'FULL' ? totalPrice : 1000000;
 
       if (body.courseId) {
-        const courseExists = await tx.course.findUnique({ where: { id: body.courseId }, select: { id: true } });
+        const courseExists = await tx.course.findUnique({
+          where: { id: body.courseId },
+          select: { id: true, capacityRemaining: true }
+        });
         if (!courseExists) {
           throw new AppError(404, 'COURSE_NOT_FOUND', 'دوره یا کارگاه انتخاب‌شده یافت نشد.');
         }
-        if (!isGateway) {
-          await tx.course.updateMany({
+        // Enforce capacity only when it is tracked (null = unlimited). The guarded
+        // decrement previously no-oped silently on a full course and still created
+        // the booking, letting capacity be exceeded.
+        if (!isGateway && courseExists.capacityRemaining !== null) {
+          const cap = await tx.course.updateMany({
             where: { id: body.courseId, capacityRemaining: { gt: 0 } },
             data: { capacityRemaining: { decrement: 1 } }
           });
+          if (cap.count === 0) {
+            throw new AppError(409, 'COURSE_FULL', 'ظرفیت این کارگاه تکمیل شده است؛ امکان ثبت‌نام نیست.');
+          }
         }
       }
 

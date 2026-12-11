@@ -4,6 +4,7 @@ import { prisma } from '../lib/prisma.js';
 import { AppError } from '../lib/errors.js';
 import { hashSecret, normalizeIranianMobile, toLatinDigits } from '../lib/auth.js';
 import { computeArtistNetCommission, computeCommissionSummary } from '../lib/finance.js';
+import { csvRow } from '../lib/csv.js';
 import { requirePermission, requireStaff } from '../lib/rbac.js';
 
 const createStaffSchema = z.object({
@@ -72,6 +73,10 @@ export async function staffRoutes(app: FastifyInstance): Promise<void> {
 
   app.post('/api/v1/staff/accounts', { preHandler: [requirePermission('roles')] }, async (request, reply) => {
     const body = createStaffSchema.parse(request.body);
+    // Privilege-escalation guard: only an OWNER may mint an OWNER-role account.
+    if (body.role === 'OWNER' && request.user.role !== 'OWNER') {
+      throw new AppError(403, 'OWNER_ROLE_FORBIDDEN', 'فقط مالک سالن می‌تواند حساب با نقش «مالک» ایجاد کند.');
+    }
     const mobile = normalizeIranianMobile(body.mobile);
     const count = await prisma.staffAccount.count();
     const staffCode = `STF-${101 + count + 1}`;
@@ -131,6 +136,10 @@ export async function staffRoutes(app: FastifyInstance): Promise<void> {
   app.patch('/api/v1/staff/accounts/:id', { preHandler: [requirePermission('roles')] }, async (request) => {
     const { id } = z.object({ id: z.string() }).parse(request.params);
     const body = patchStaffSchema.parse(request.body);
+    // Privilege-escalation guard: only an OWNER may elevate an account to OWNER.
+    if (body.role === 'OWNER' && request.user.role !== 'OWNER') {
+      throw new AppError(403, 'OWNER_ROLE_FORBIDDEN', 'فقط مالک سالن می‌تواند نقش «مالک» را اعطا کند.');
+    }
 
     const existing = await prisma.staffAccount.findFirst({
       where: { OR: [{ id }, { staffCode: id }, { username: id }] }
@@ -331,17 +340,17 @@ export async function staffRoutes(app: FastifyInstance): Promise<void> {
     });
 
     const headers = ['نام آرتیست', 'شماره شبا (IBAN)', 'مبلغ خالص (تومان)', 'بابت شرح خدمات', 'کد ملی', 'وضعیت'];
-    const csvLines = [headers.map((h) => `"${h}"`).join(',')];
+    const csvLines = [csvRow(headers)];
     for (const r of rows) {
       const net = computeArtistNetCommission(r);
-      csvLines.push([
+      csvLines.push(csvRow([
         r.staff.fullName,
         r.staff.iban || '-',
         String(net),
         `تسویه پورسانت ${r.staff.specialtyLine || r.periodLabel}`,
         r.staff.nationalId || '-',
         r.status
-      ].map((c) => `"${String(c).replace(/"/g, '""')}"`).join(','));
+      ]));
     }
 
     reply.header('Content-Type', 'text/csv; charset=utf-8');

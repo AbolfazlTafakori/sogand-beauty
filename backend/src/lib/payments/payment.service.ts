@@ -332,12 +332,20 @@ class PaymentServiceImpl {
       };
     }
 
+    // Cancellation detection is provider-specific and MUST NOT be conflated:
+    //  - ZarinPal / Mock redirect back with Status=OK on success (anything else = cancel).
+    //  - Zibal redirects back with success=1 on success PLUS a numeric `status`
+    //    (e.g. 1/2) that is NOT "OK"; treating that status as a cancel signal would
+    //    wrongly mark successful Zibal payments CANCELLED and never fulfil the order.
     const statusStr = (params.statusParam || '').trim().toUpperCase();
-    const isCancelledZarinOrMock = Boolean(statusStr && statusStr !== 'OK');
-    const isCancelledZibal =
-      params.successParam !== undefined && String(params.successParam).trim() !== '1';
+    let isCancelled: boolean;
+    if (tx.provider === 'ZIBAL') {
+      isCancelled = params.successParam !== undefined && String(params.successParam).trim() !== '1';
+    } else {
+      isCancelled = Boolean(statusStr && statusStr !== 'OK');
+    }
 
-    if (isCancelledZarinOrMock || isCancelledZibal) {
+    if (isCancelled) {
       const cancelled = await prisma.paymentTransaction.update({
         where: { id: tx.id },
         data: {
