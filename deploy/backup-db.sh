@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Sogand Beauty - Isolated PostgreSQL & Uploads Backup Script (14-day retention)
+
 INSTALL_DIR="${SOGAND_INSTALL_DIR:-/opt/sogand-beauty}"
 if [ -f "$INSTALL_DIR/config/.env.production" ]; then
   ENV_FILE="$INSTALL_DIR/config/.env.production"
@@ -17,7 +19,7 @@ TIMESTAMP="$(date +%Y%m%d_%H%M%S)"
 RETENTION_DAYS="${SOGAND_RETENTION_DAYS:-14}"
 
 if [ ! -f "$ENV_FILE" ]; then
-  echo "ERROR: $ENV_FILE not found."
+  echo "[ERR] Env file not found: $ENV_FILE" >&2
   exit 1
 fi
 
@@ -31,16 +33,16 @@ mkdir -p "$BACKUP_DIR"
 PG_OUT="$BACKUP_DIR/sogand_beauty_db_${TIMESTAMP}.sql.gz"
 UPLOADS_OUT="$BACKUP_DIR/sogand_beauty_uploads_${TIMESTAMP}.tar.gz"
 
-echo "-> Dumping PostgreSQL database (${POSTGRES_DB}) from sogand_beauty_postgres..."
+echo "[INFO] Dumping PostgreSQL database (${POSTGRES_DB}) from sogand_beauty_postgres..."
 docker exec sogand_beauty_postgres pg_dump -U "${POSTGRES_USER}" -d "${POSTGRES_DB}" --clean --if-exists | gzip > "$PG_OUT"
 
 if [ -d "$UPLOADS_DIR" ]; then
-  echo "-> Archiving uploaded files ($UPLOADS_DIR)..."
+  echo "[INFO] Archiving uploaded files (${UPLOADS_DIR})..."
   tar -czf "$UPLOADS_OUT" -C "$(dirname "$UPLOADS_DIR")" "$(basename "$UPLOADS_DIR")"
 fi
 
-echo "-> Cleaning up backups older than ${RETENTION_DAYS} days..."
+echo "[INFO] Pruning backups older than ${RETENTION_DAYS} days..."
 find "$BACKUP_DIR" -type f -name "sogand_beauty_*.gz" -mtime +"$RETENTION_DAYS" -delete
 
-echo "Backup completed successfully:"
+echo "[OK] Backup completed:"
 ls -lh "$PG_OUT" "$UPLOADS_OUT" 2>/dev/null || ls -lh "$PG_OUT"

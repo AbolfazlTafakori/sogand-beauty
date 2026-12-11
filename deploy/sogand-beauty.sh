@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
+export LC_ALL="${LC_ALL:-C.UTF-8}"
 set -euo pipefail
 
 # ==============================================================================
-# Sogand Beauty (Gloss Dream) — Interactive CLI Management Menu
-# Command: sogand  (/usr/local/bin/sogand -> bin/sogand-beauty.sh)
-# Strictly scoped to project `sogand-beauty` — zero impact on sibling apps.
+# Sogand Beauty (Gloss Dream) - Interactive CLI Management Menu
+# Command : sogand  (/usr/local/bin/sogand -> bin/sogand-beauty.sh)
+# Strictly scoped to project `sogand-beauty` - zero impact on sibling apps.
 # ==============================================================================
 
 SELF_PATH="$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || realpath "${BASH_SOURCE[0]}")"
@@ -26,14 +27,55 @@ NGINX_AVAIL="/etc/nginx/sites-available/sogand-beauty.conf"
 NGINX_ENABLED="/etc/nginx/sites-enabled/sogand-beauty.conf"
 CRON_FILE="/etc/cron.d/sogand-beauty"
 
-PINK='\033[38;5;205m'
 CYAN='\033[0;36m'
+MAGENTA='\033[38;5;205m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 RED='\033[0;31m'
 BOLD='\033[1m'
 DIM='\033[2m'
 NC='\033[0m'
+
+BOX_W=64
+box_line() {
+  local char="$1" left="$2" right="$3"
+  local fill
+  printf -v fill '%*s' $((BOX_W - 2)) ''
+  fill="${fill// /$char}"
+  echo -e "${CYAN}${left}${fill}${right}${NC}"
+}
+box_top() { box_line "─" "┌" "┐"; }
+box_mid() { box_line "─" "├" "┤"; }
+box_bot() { box_line "─" "└" "┘"; }
+
+box_center() {
+  local text="$1" color="${2:-$BOLD}"
+  local inner=$((BOX_W - 2))
+  local clean="${text//●/x}"; clean="${clean//✓/x}"; clean="${clean//✗/x}"
+  local len=${#clean}
+  if [[ "$len" -ge "$inner" ]]; then
+    printf "${CYAN}│${NC}${color}%-${inner}s${NC}${CYAN}│${NC}\n" "${text:0:$inner}"
+    return
+  fi
+  local pad_l=$(( (inner - len) / 2 ))
+  local pad_r=$(( inner - len - pad_l ))
+  printf "${CYAN}│${NC}%*s${color}%s${NC}%*s${CYAN}│${NC}\n" "$pad_l" "" "$text" "$pad_r" ""
+}
+
+box_kv() {
+  local key="$1" val="$2" val_color="${3:-$NC}"
+  local inner=$((BOX_W - 2))
+  local prefix
+  prefix="$(printf "  %-13s : " "$key")"
+  local avail=$((inner - ${#prefix}))
+  local clean="${val//●/x}"; clean="${clean//✓/x}"; clean="${clean//✗/x}"
+  if [[ ${#clean} -gt "$avail" ]]; then
+    val="${val:0:$((avail - 3))}..."
+    clean="${val//●/x}"; clean="${clean//✓/x}"; clean="${clean//✗/x}"
+  fi
+  local pad=$((avail - ${#clean}))
+  printf "${CYAN}│${NC}%s${val_color}%s${NC}%*s${CYAN}│${NC}\n" "$prefix" "$val" "$pad" ""
+}
 
 dc() {
   docker compose -p "$PROJECT_NAME" -f "$APP_DIR/docker-compose.prod.yml" --env-file "$ENV_FILE" "$@"
@@ -42,20 +84,20 @@ dc() {
 pause_key() {
   echo ""
   if [[ -t 0 ]]; then
-    read -r -p "برای بازگشت به منو کلید Enter را بزنید..." _ || true
+    read -r -p "  Press Enter to return to menu..." _ || true
   fi
 }
 
 require_root() {
   if [[ "${EUID:-$(id -u)}" -ne 0 ]]; then
-    echo -e "${RED}✖ لطفاً با دسترسی root یا sudo اجرا کنید: sudo sogand${NC}" >&2
+    echo -e "${RED}[ERR]${NC} Please run with root privileges: sudo sogand" >&2
     exit 1
   fi
 }
 
 require_installed() {
   if [[ ! -f "$ENV_FILE" || ! -f "$APP_DIR/docker-compose.prod.yml" ]]; then
-    echo -e "${RED}✖ فایل پیکربندی در ${INSTALL_DIR} یافت نشد.${NC}" >&2
+    echo -e "${RED}[ERR]${NC} Configuration not found in ${INSTALL_DIR}." >&2
     exit 1
   fi
 }
@@ -99,7 +141,7 @@ is_port_free() {
   return 0
 }
 
-get_ssl_summary() {
+get_ssl_plain() {
   local dom="${APP_BASE_URL#https://}"
   dom="${dom#http://}"
   dom="${dom%%/*}"
@@ -112,33 +154,42 @@ get_ssl_summary() {
       end_epoch=$(date -d "$end_date" +%s 2>/dev/null || echo 0)
       now_epoch=$(date +%s)
       days=$(( (end_epoch - now_epoch) / 86400 ))
-      echo -e "${GREEN}Active (${days} روز باقی‌مانده)${NC}"
+      echo "Active (${days}d left)"
       return 0
     fi
   fi
-  echo -e "${YELLOW}Not Configured${NC}"
+  echo "Not Configured"
 }
 
 print_status_header() {
   load_env
   local port="${APP_HOST_PORT:-4000}"
-  local app_state="${RED}STOPPED${NC}"
-  local db_state="${RED}DOWN${NC}"
+  local app_txt="● stopped" app_col="$RED"
+  local db_txt="● down" db_col="$RED"
 
   if docker ps --format '{{.Names}}' 2>/dev/null | grep -qx 'sogand_beauty_app'; then
     if curl -fsS --max-time 2 "http://127.0.0.1:${port}/api/v1/health" >/dev/null 2>&1; then
-      app_state="${GREEN}RUNNING (Healthy)${NC}"
+      app_txt="● running (healthy)"
+      app_col="$GREEN"
     else
-      app_state="${YELLOW}RUNNING (Starting)${NC}"
+      app_txt="● starting"
+      app_col="$YELLOW"
     fi
   fi
 
   local pg_health
   pg_health=$(docker inspect -f '{{.State.Health.Status}}' sogand_beauty_postgres 2>/dev/null || echo "down")
-  [[ "$pg_health" == "healthy" ]] && db_state="${GREEN}HEALTHY${NC}"
+  if [[ "$pg_health" == "healthy" ]]; then
+    db_txt="● healthy"
+    db_col="$GREEN"
+  fi
 
-  local disk_usage="0"
+  local disk_usage
   disk_usage=$(du -sh "$INSTALL_DIR" 2>/dev/null | awk '{print $1}' || echo "-")
+
+  local ssl_txt ssl_col="$YELLOW"
+  ssl_txt="$(get_ssl_plain)"
+  [[ "$ssl_txt" == Active* ]] && ssl_col="$GREEN"
 
   local pay_extra=""
   if [[ "${PAYMENT_PROVIDER:-mock}" == "zarinpal" ]]; then
@@ -147,7 +198,7 @@ print_status_header() {
     [[ "${ZIBAL_MERCHANT:-}" == "zibal" ]] && pay_extra=" (Sandbox)" || pay_extra=" (Live)"
   fi
 
-  local backup_count=0 latest_backup="ندارد"
+  local backup_count=0 latest_backup="none"
   if [[ -d "$BACKUP_DIR" ]]; then
     backup_count=$(find "$BACKUP_DIR" -maxdepth 1 -type f -name "sogand_beauty_db_*.sql.gz" 2>/dev/null | wc -l | tr -d ' ')
     local latest_file
@@ -156,42 +207,46 @@ print_status_header() {
   fi
 
   [[ -t 1 ]] && clear 2>/dev/null || true
-  echo -e "${PINK}╔════════════════════════════════════════════════════════════════════════╗${NC}"
-  echo -e "${PINK}║${NC}  ${BOLD}🌸 Sogand Beauty (Gloss Dream) — پنل مدیریت سرور (دستور: sogand)${NC}     ${PINK}║${NC}"
-  echo -e "${PINK}╠════════════════════════════════════════════════════════════════════════╣${NC}"
-  echo -e "${PINK}║${NC}  App: ${app_state}  |  PostgreSQL: ${db_state}"
-  echo -e "${PINK}║${NC}  URL: ${BOLD}${APP_BASE_URL:-http://127.0.0.1:${port}}${NC}  |  SSL: $(get_ssl_summary)"
-  echo -e "${PINK}║${NC}  Dir: ${INSTALL_DIR} (${disk_usage})  |  Loopback Port: 127.0.0.1:${port}"
-  echo -e "${PINK}║${NC}  SMS: ${CYAN}${SMS_PROVIDER:-console}${NC}  |  Payment: ${CYAN}${PAYMENT_PROVIDER:-mock}${pay_extra}${NC}"
-  echo -e "${PINK}║${NC}  Backups: ${backup_count} عدد (آخرین: ${latest_backup})"
-  echo -e "${PINK}╚════════════════════════════════════════════════════════════════════════╝${NC}"
+  box_top
+  box_center "Sogand Beauty CLI Manager (sogand)" "$MAGENTA$BOLD"
+  box_mid
+  box_kv "App Status"    "$app_txt" "$app_col"
+  box_kv "Database"      "$db_txt" "$db_col"
+  box_kv "Access URL"    "${APP_BASE_URL:-http://127.0.0.1:${port}}" "$BOLD"
+  box_kv "SSL Cert"      "$ssl_txt" "$ssl_col"
+  box_kv "Loopback Port" "127.0.0.1:${port}"
+  box_kv "Install Dir"   "${INSTALL_DIR} (${disk_usage})"
+  box_kv "SMS / Payment" "${SMS_PROVIDER:-console} / ${PAYMENT_PROVIDER:-mock}${pay_extra}" "$CYAN"
+  box_kv "Backups"       "${backup_count} archive(s) (latest: ${latest_backup})"
+  box_bot
 }
 
 cmd_status() {
   load_env
   local port="${APP_HOST_PORT:-4000}"
-  echo -e "\n${CYAN}▶ کانتینرهای ایزوله sogand-beauty:${NC}"
+  echo -e "\n${CYAN}[1/4] Isolated Containers (project: sogand-beauty):${NC}"
   dc ps
-  echo -e "\n${CYAN}▶ سلامت لحظه‌ای API (/api/v1/health):${NC}"
+  echo -e "\n${CYAN}[2/4] Live Health Check (http://127.0.0.1:${port}/api/v1/health):${NC}"
   curl -fsS "http://127.0.0.1:${port}/api/v1/health" 2>/dev/null || echo '{"ok":false,"status":"unreachable"}'
   echo ""
-  echo -e "\n${CYAN}▶ مصرف منابع کانتینرها:${NC}"
+  echo -e "\n${CYAN}[3/4] Container Resource Usage:${NC}"
   docker stats --no-stream sogand_beauty_app sogand_beauty_postgres 2>/dev/null || true
-  echo -e "\n${CYAN}▶ فضای دیسک ایزوله:${NC}"
+  echo -e "\n${CYAN}[4/4] Isolated Disk Footprint:${NC}"
   du -sh "$INSTALL_DIR" "$UPLOADS_DIR" "$BACKUP_DIR" 2>/dev/null || true
 }
 
 cmd_service_control() {
-  echo -e "\n${CYAN}مدیریت سرویس‌های sogand-beauty:${NC}"
-  echo "  1) Start (شروع سرویس‌ها)"
-  echo "  2) Stop (توقف ایمن سرویس‌ها)"
-  echo "  3) Restart (ری‌استارت سرویس‌ها)"
-  echo "  0) بازگشت"
-  read -r -p "انتخاب [0-3]: " c
+  echo ""
+  echo -e "  ${CYAN}${BOLD}Service Control (sogand-beauty)${NC}"
+  echo "  1) Start stack"
+  echo "  2) Stop stack"
+  echo "  3) Restart stack"
+  echo "  0) Back"
+  read -r -p "  Select [0-3]: " c
   case "$c" in
-    1) dc up -d ;;
-    2) dc stop ;;
-    3) dc restart ;;
+    1) dc up -d && echo -e "  ${GREEN}[OK]${NC} Stack started." ;;
+    2) dc stop && echo -e "  ${YELLOW}[OK]${NC} Stack stopped." ;;
+    3) dc restart && echo -e "  ${GREEN}[OK]${NC} Stack restarted." ;;
     *) return 0 ;;
   esac
 }
@@ -199,37 +254,44 @@ cmd_service_control() {
 cmd_update() {
   load_env
   local port="${APP_HOST_PORT:-4000}"
-  echo -e "${CYAN}▶ گرفتن بکاپ احتیاطی پیش از به‌روزرسانی...${NC}"
+  echo -e "\n${CYAN}[1/4]${NC} Creating pre-update backup..."
   SOGAND_INSTALL_DIR="$INSTALL_DIR" bash "$APP_DIR/deploy/backup-db.sh" || true
+
   if [[ -d "$APP_DIR/.git" ]]; then
-    echo -e "${CYAN}▶ دریافت آخرین کد از مخزن Git...${NC}"
+    echo -e "${CYAN}[2/4]${NC} Pulling latest commits..."
     git -C "$APP_DIR" pull --ff-only
+  else
+    echo -e "${CYAN}[2/4]${NC} Non-git directory detected; skipping git pull."
   fi
-  echo -e "${CYAN}▶ بازسازی ایمیج و اعمال مایگریشن‌های Prisma...${NC}"
+
+  echo -e "${CYAN}[3/4]${NC} Rebuilding image & applying Prisma migrations..."
   dc up -d --build
+
+  echo -e "${CYAN}[4/4]${NC} Verifying /api/v1/health..."
   local i=0
   until curl -fsS "http://127.0.0.1:${port}/api/v1/health" >/dev/null 2>&1; do
     i=$((i + 1))
-    [[ "$i" -ge 40 ]] && { echo -e "${RED}✖ تایم‌اوت سلامت پس از آپدیت${NC}"; return 1; }
+    [[ "$i" -ge 45 ]] && { echo -e "  ${RED}[ERR]${NC} Health check timed out after update."; return 1; }
     sleep 2
   done
-  echo -e "${GREEN}✔ سامانه با موفقیت به‌روزرسانی شد و سالم است.${NC}"
+  echo -e "  ${GREEN}[OK]${NC} Sogand Beauty updated and healthy."
 }
 
 cmd_logs() {
   local sub="${1:-menu}"
   if [[ "$sub" == "menu" ]]; then
-    echo -e "\n${CYAN}انتخاب لاگ (برای خروج Ctrl+C بزنید):${NC}"
-    echo "  1) لاگ اپلیکیشن (sogand_beauty_app)"
-    echo "  2) لاگ دیتابیس (sogand_beauty_postgres)"
-    echo "  3) لاگ نصب و بکاپ"
-    echo "  4) لاگ Nginx"
-    echo "  0) بازگشت"
-    read -r -p "انتخاب: " c
+    echo ""
+    echo -e "  ${CYAN}${BOLD}Live Logs (Ctrl+C to exit tail)${NC}"
+    echo "  1) App logs (sogand_beauty_app)"
+    echo "  2) Database logs (sogand_beauty_postgres)"
+    echo "  3) Install & backup logs"
+    echo "  4) Nginx logs"
+    echo "  0) Back"
+    read -r -p "  Select [0-4]: " c
     case "$c" in
       1) dc logs -f --tail=100 app ;;
       2) dc logs -f --tail=100 postgres ;;
-      3) tail -n 80 "$LOG_DIR"/*.log 2>/dev/null || echo "لاگی ثبت نشده است." ;;
+      3) tail -n 80 "$LOG_DIR"/*.log 2>/dev/null || echo "  No log files found yet." ;;
       4) tail -n 80 /var/log/nginx/error.log /var/log/nginx/access.log 2>/dev/null || true ;;
       *) return 0 ;;
     esac
@@ -249,12 +311,13 @@ cmd_backup_restore() {
   fi
 
   if [[ "$action" == "menu" ]]; then
-    echo -e "\n${CYAN}بکاپ و بازیابی اطلاعات:${NC}"
-    echo "  1) تهیه بکاپ فوری (دیتابیس + فایل‌های آپلود)"
-    echo "  2) لیست بکاپ‌ها و بازیابی ایمن دیتابیس (Restore)"
-    echo "  3) مشاهده / تغییر وضعیت بکاپ شبانه (/etc/cron.d/sogand-beauty)"
-    echo "  0) بازگشت"
-    read -r -p "انتخاب: " action
+    echo ""
+    echo -e "  ${CYAN}${BOLD}Backup & Restore${NC}"
+    echo "  1) Run immediate backup (PostgreSQL + Uploads)"
+    echo "  2) List backups & restore database"
+    echo "  3) View / toggle nightly backup cron (/etc/cron.d/sogand-beauty)"
+    echo "  0) Back"
+    read -r -p "  Select [0-3]: " action
   fi
 
   case "$action" in
@@ -265,45 +328,46 @@ cmd_backup_restore() {
       local files=()
       mapfile -t files < <(ls -1t "$BACKUP_DIR"/sogand_beauty_db_*.sql.gz 2>/dev/null || true)
       if [[ ${#files[@]} -eq 0 ]]; then
-        echo -e "${YELLOW}هیچ بکاپی یافت نشد.${NC}"
+        echo -e "  ${YELLOW}[WARN]${NC} No database backups found in ${BACKUP_DIR}."
         return 0
       fi
-      echo -e "${CYAN}بکاپ‌های موجود:${NC}"
+      echo -e "\n  ${CYAN}Available Database Backups:${NC}"
       local idx=1
       for f in "${files[@]}"; do
         echo "  $idx) $(basename "$f") ($(du -h "$f" | awk '{print $1}'))"
         idx=$((idx + 1))
       done
-      read -r -p "شماره فایل بکاپ برای بازیابی (0 برای لغو): " pick
+      read -r -p "  Select backup number to restore (0 to cancel): " pick
       [[ -z "$pick" || "$pick" == "0" ]] && return 0
       local target="${files[$((pick - 1))]:-}"
-      [[ ! -f "$target" ]] && { echo -e "${RED}انتخاب نامعتبر.${NC}"; return 1; }
-      read -r -p "برای جایگزینی دیتابیس فعلی با $(basename "$target") عبارت RESTORE را تایپ کنید: " confirm
-      [[ "$confirm" != "RESTORE" ]] && { echo "لغو شد."; return 0; }
-      echo -e "${CYAN}▶ تهیه بکاپ ایمنی پیش از Restore...${NC}"
+      [[ ! -f "$target" ]] && { echo -e "  ${RED}[ERR]${NC} Invalid selection."; return 1; }
+      read -r -p "  Type RESTORE to overwrite current DB with $(basename "$target"): " confirm
+      [[ "$confirm" != "RESTORE" ]] && { echo "  Cancelled."; return 0; }
+      echo -e "  ${CYAN}[INFO]${NC} Creating pre-restore safety snapshot..."
       SOGAND_INSTALL_DIR="$INSTALL_DIR" bash "$APP_DIR/deploy/backup-db.sh" || true
-      echo -e "${CYAN}▶ بازیابی دیتابیس...${NC}"
+      echo -e "  ${CYAN}[INFO]${NC} Restoring database..."
       gunzip -c "$target" | docker exec -i sogand_beauty_postgres psql -U "${POSTGRES_USER}" -d "${POSTGRES_DB}"
       dc restart app
-      echo -e "${GREEN}✔ بازیابی دیتابیس با موفقیت انجام شد.${NC}"
+      echo -e "  ${GREEN}[OK]${NC} Database restored successfully."
       ;;
     3)
       if [[ -f "$CRON_FILE" ]]; then
-        echo -e "${GREEN}بکاپ شبانه فعال است:${NC}"
+        echo -e "  ${GREEN}[OK]${NC} Nightly cron is currently ENABLED:"
         cat "$CRON_FILE"
-        read -r -p "آیا می‌خواهید غیرفعالش کنید؟ [y/N]: " ans
-        [[ "$ans" =~ ^[Yy]$ ]] && rm -f "$CRON_FILE" && echo "غیرفعال شد."
+        read -r -p "  Disable nightly cron? [y/N]: " ans
+        [[ "$ans" =~ ^[Yy]$ ]] && rm -f "$CRON_FILE" && echo -e "  ${YELLOW}[OK]${NC} Disabled."
       else
-        echo -e "${YELLOW}بکاپ شبانه غیرفعال است.${NC}"
-        read -r -p "آیا ساعت ۰۳:۰۰ بامداد فعال شود؟ [Y/n]: " ans
+        echo -e "  ${YELLOW}[WARN]${NC} Nightly cron is currently DISABLED."
+        read -r -p "  Enable nightly backup at 03:30 AM? [Y/n]: " ans
         if [[ ! "$ans" =~ ^[Nn]$ ]]; then
           cat > "$CRON_FILE" <<EOF
+# Nightly automated backup for Sogand Beauty (PostgreSQL + Uploads at 03:30 AM)
 SHELL=/bin/bash
 PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
-0 3 * * * root SOGAND_INSTALL_DIR=${INSTALL_DIR} ${APP_DIR}/deploy/backup-db.sh >> ${LOG_DIR}/backup.log 2>&1
+30 3 * * * root SOGAND_INSTALL_DIR=${INSTALL_DIR} ${APP_DIR}/deploy/backup-db.sh >> ${LOG_DIR}/backup.log 2>&1
 EOF
           chmod 644 "$CRON_FILE"
-          echo -e "${GREEN}✔ بکاپ شبانه فعال شد.${NC}"
+          echo -e "  ${GREEN}[OK]${NC} Enabled nightly backup at 03:30 AM."
         fi
       fi
       ;;
@@ -312,39 +376,40 @@ EOF
 
 cmd_sms_config() {
   load_env
-  echo -e "\n${CYAN}تنظیمات و تست پنل پیامک (فعال: ${SMS_PROVIDER:-console}):${NC}"
-  echo "  1) Kavenegar (کاوه‌نگار - الگوی خدماتی)"
-  echo "  2) SMS.ir (ایده‌پردازان)"
-  echo "  3) Console (شبیه‌ساز توسعه بدون ارسال واقعی)"
-  echo "  4) ارسال پیامک تست فوری با سرویس فعلی"
-  echo "  0) بازگشت"
-  read -r -p "انتخاب: " c
+  echo ""
+  echo -e "  ${CYAN}${BOLD}SMS Panel Configuration (Active: ${SMS_PROVIDER:-console})${NC}"
+  echo "  1) Kavenegar (Lookup API)"
+  echo "  2) SMS.ir (Verify v1)"
+  echo "  3) Console Simulator (Dev / No carrier cost)"
+  echo "  4) Send live test SMS using current active provider"
+  echo "  0) Back"
+  read -r -p "  Select [0-4]: " c
   case "$c" in
     1)
-      read -r -p "KAVENEGAR_API_KEY: " key
-      read -r -p "نام الگوی OTP [پیش‌فرض: ${SMS_TEMPLATE_OTP:-sogand-otp}]: " tpl_otp
+      read -r -p "  KAVENEGAR_API_KEY: " key
+      read -r -p "  OTP template name [${SMS_TEMPLATE_OTP:-sogand-otp}]: " tpl_otp
       upsert_env "SMS_PROVIDER" "kavenegar"
       [[ -n "$key" ]] && upsert_env "KAVENEGAR_API_KEY" "$key"
       upsert_env "SMS_TEMPLATE_OTP" "${tpl_otp:-${SMS_TEMPLATE_OTP:-sogand-otp}}"
       dc up -d --force-recreate app
-      echo -e "${GREEN}✔ پنل کاوه‌نگار ذخیره و اعمال شد.${NC}"
+      echo -e "  ${GREEN}[OK]${NC} Kavenegar SMS configuration applied."
       ;;
     2)
-      read -r -p "SMSIR_API_KEY: " key
-      read -r -p "شناسه عددی قالب OTP (SMSIR_TEMPLATE_OTP): " tpl_otp
+      read -r -p "  SMSIR_API_KEY: " key
+      read -r -p "  Numeric OTP template ID (SMSIR_TEMPLATE_OTP): " tpl_otp
       upsert_env "SMS_PROVIDER" "smsir"
       [[ -n "$key" ]] && upsert_env "SMSIR_API_KEY" "$key"
       [[ -n "$tpl_otp" ]] && upsert_env "SMSIR_TEMPLATE_OTP" "$tpl_otp"
       dc up -d --force-recreate app
-      echo -e "${GREEN}✔ پنل SMS.ir ذخیره و اعمال شد.${NC}"
+      echo -e "  ${GREEN}[OK]${NC} SMS.ir configuration applied."
       ;;
     3)
       upsert_env "SMS_PROVIDER" "console"
       dc up -d --force-recreate app
-      echo -e "${GREEN}✔ حالت Console فعال شد.${NC}"
+      echo -e "  ${GREEN}[OK]${NC} Console simulator mode active."
       ;;
     4)
-      read -r -p "شماره موبایل تست (مثال 09123456789): " mob
+      read -r -p "  Target Iranian mobile (e.g. 09123456789): " mob
       [[ -z "$mob" ]] && return 0
       dc exec -T app node -e "import('./dist/lib/sms/sms.service.js').then(async ({SmsService})=>{const r=await SmsService.sendTestSms(process.argv[1]); console.log(JSON.stringify(r.result));})" "$mob"
       ;;
@@ -354,33 +419,34 @@ cmd_sms_config() {
 
 cmd_payment_config() {
   load_env
-  echo -e "\n${CYAN}تنظیمات درگاه پرداخت بانکی (فعال: ${PAYMENT_PROVIDER:-mock}):${NC}"
-  echo "  1) ZarinPal (زرین‌پال Live / Sandbox)"
-  echo "  2) Zibal (زیبال)"
-  echo "  3) Mock Shaparak Simulator (آزمایشی لوکال)"
-  echo "  0) بازگشت"
-  read -r -p "انتخاب: " c
+  echo ""
+  echo -e "  ${CYAN}${BOLD}Payment Gateway Configuration (Active: ${PAYMENT_PROVIDER:-mock})${NC}"
+  echo "  1) ZarinPal (REST v4 Live / Sandbox)"
+  echo "  2) Zibal (v1 Live / Sandbox)"
+  echo "  3) Mock Shaparak Simulator (Local test gateway)"
+  echo "  0) Back"
+  read -r -p "  Select [0-3]: " c
   case "$c" in
     1)
-      read -r -p "کد پذیرنده ۳۶ کاراکتری زرین‌پال (ZARINPAL_MERCHANT_ID): " mid
-      read -r -p "حالت Sandbox فعال باشد؟ [y/N]: " sb
+      read -r -p "  ZarinPal Merchant ID (36-char UUID): " mid
+      read -r -p "  Enable Sandbox mode? [y/N]: " sb
       upsert_env "PAYMENT_PROVIDER" "zarinpal"
       [[ -n "$mid" ]] && upsert_env "ZARINPAL_MERCHANT_ID" "$mid"
       [[ "$sb" =~ ^[Yy]$ ]] && upsert_env "ZARINPAL_SANDBOX" "true" || upsert_env "ZARINPAL_SANDBOX" "false"
       dc up -d --force-recreate app
-      echo -e "${GREEN}✔ درگاه زرین‌پال ذخیره و فعال شد.${NC}"
+      echo -e "  ${GREEN}[OK]${NC} ZarinPal gateway configuration applied."
       ;;
     2)
-      read -r -p "مرچنت‌کد زیبال (یا 'zibal' برای تست): " zid
+      read -r -p "  Zibal Merchant code (or 'zibal' for sandbox): " zid
       upsert_env "PAYMENT_PROVIDER" "zibal"
       [[ -n "$zid" ]] && upsert_env "ZIBAL_MERCHANT" "$zid"
       dc up -d --force-recreate app
-      echo -e "${GREEN}✔ درگاه زیبال ذخیره و فعال شد.${NC}"
+      echo -e "  ${GREEN}[OK]${NC} Zibal gateway configuration applied."
       ;;
     3)
       upsert_env "PAYMENT_PROVIDER" "mock"
       dc up -d --force-recreate app
-      echo -e "${GREEN}✔ شبیه‌ساز شاپرک فعال شد.${NC}"
+      echo -e "  ${GREEN}[OK]${NC} Mock Shaparak gateway mode active."
       ;;
     *) return 0 ;;
   esac
@@ -388,30 +454,31 @@ cmd_payment_config() {
 
 cmd_security_menu() {
   load_env
-  echo -e "\n${CYAN}امنیت، رمزهای عبور و لاگ ممیزی:${NC}"
-  echo "  1) تغییر / بازنشانی رمز حساب پرسنلی (پیش‌فرض: director.sogand)"
-  echo "  2) تغییر پین امنیتی تسویه گروهی پایا (PAYA_SETTLE_PIN)"
-  echo "  3) مشاهده ۱۵ لاگ اخیر SecurityAuditLog"
-  echo "  0) بازگشت"
-  read -r -p "انتخاب: " c
+  echo ""
+  echo -e "  ${CYAN}${BOLD}Security, Passwords & Audit Trail${NC}"
+  echo "  1) Reset / rotate staff password (default: director.sogand)"
+  echo "  2) Rotate Paya batch settlement PIN (PAYA_SETTLE_PIN)"
+  echo "  3) View last 15 SecurityAuditLog entries"
+  echo "  0) Back"
+  read -r -p "  Select [0-3]: " c
   case "$c" in
     1)
-      read -r -p "نام کاربری پرسنلی [Enter = director.sogand]: " uname
+      read -r -p "  Staff username [director.sogand]: " uname
       uname="${uname:-director.sogand}"
-      read -r -s -p "رمز جدید (حداقل ۸ کاراکتر): " npass; echo ""
-      [[ ${#npass} -lt 8 ]] && { echo -e "${RED}رمز باید حداقل ۸ کاراکتر باشد.${NC}"; return 1; }
+      read -r -s -p "  New password (min 8 chars): " npass; echo ""
+      [[ ${#npass} -lt 8 ]] && { echo -e "  ${RED}[ERR]${NC} Password must be at least 8 characters."; return 1; }
       dc exec -T app npx tsx scripts/reset-admin-password.ts "$uname" "$npass"
       ;;
     2)
-      read -r -p "پین جدید تسویه پایا (مثال: ۶ رقمی): " npin
+      read -r -p "  New Paya PIN (e.g. 6 digits): " npin
       [[ -z "$npin" ]] && return 0
       upsert_env "PAYA_SETTLE_PIN" "$npin"
       dc up -d --force-recreate app
-      echo -e "${GREEN}✔ پین پایا به‌روزرسانی شد.${NC}"
+      echo -e "  ${GREEN}[OK]${NC} PAYA_SETTLE_PIN updated."
       ;;
     3)
       docker exec sogand_beauty_postgres psql -U "${POSTGRES_USER}" -d "${POSTGRES_DB}" -c \
-        "SELECT \"createdAt\"::timestamp(0), \"actorName\", \"target\", left(\"action\", 65) AS action FROM \"SecurityAuditLog\" ORDER BY \"createdAt\" DESC LIMIT 15;"
+        "SELECT \"createdAt\"::timestamp(0) AS at, \"actorName\" AS actor, \"target\", left(\"action\", 60) AS summary FROM \"SecurityAuditLog\" ORDER BY \"createdAt\" DESC LIMIT 15;"
       ;;
     *) return 0 ;;
   esac
@@ -426,7 +493,7 @@ write_isolated_nginx() {
       [[ -e "$f" ]] || continue
       [[ "$(basename "$f")" == "sogand-beauty.conf" ]] && continue
       if grep -E "^\s*server_name\b" "$f" 2>/dev/null | grep -qE "(^|[[:space:]])${dom//./\\.}([[:space:]]|;|$)"; then
-        echo -e "${RED}✖ دامنه ${dom} در ${f} استفاده شده است.${NC}"
+        echo -e "  ${RED}[ERR]${NC} Domain collision: ${dom} is already used in ${f}."
         return 1
       fi
     done
@@ -473,7 +540,7 @@ EOF
   ln -sfn "$NGINX_AVAIL" "$NGINX_ENABLED"
   if ! nginx -t >/dev/null 2>&1; then
     [[ -n "$bak" && -f "$bak" ]] && mv "$bak" "$NGINX_AVAIL" || rm -f "$NGINX_ENABLED" "$NGINX_AVAIL"
-    echo -e "${RED}✖ خطا در nginx -t؛ فایل قبلی برگردانده شد.${NC}"
+    echo -e "  ${RED}[ERR]${NC} nginx -t failed; rolled back sogand-beauty.conf safely."
     return 1
   fi
   [[ -n "$bak" ]] && rm -f "$bak"
@@ -488,23 +555,24 @@ cmd_ssl_domain_menu() {
   if [[ "$mode" == "issue_ssl" ]]; then
     mode="1"
   else
-    echo -e "\n${CYAN}تنظیمات دامنه، پورت و گواهی SSL:${NC}"
-    echo "  1) صدور گواهی جدید Let's Encrypt SSL (با بررسی پیش‌نیاز DNS)"
-    echo "  2) تمدید / آزمایش تمدید خودکار SSL (certbot renew --dry-run)"
-    echo "  3) تغییر دامنه و تنظیم ایزوله Nginx"
-    echo "  4) تغییر پورت لوپ‌بک داخلی (فعلی: ${port})"
-    echo "  0) بازگشت"
-    read -r -p "انتخاب: " mode
+    echo ""
+    echo -e "  ${CYAN}${BOLD}Domain, Loopback Port & SSL (Current port: ${port})${NC}"
+    echo "  1) Issue Let's Encrypt SSL certificate (with DNS check)"
+    echo "  2) Renew / dry-run SSL auto-renewal & inspect expiry"
+    echo "  3) Change domain & write isolated Nginx vhost"
+    echo "  4) Change internal loopback port (ss -tln check)"
+    echo "  0) Back"
+    read -r -p "  Select [0-4]: " mode
   fi
 
   case "$mode" in
     1)
       local def_dom="${APP_BASE_URL#https://}"; def_dom="${def_dom#http://}"; def_dom="${def_dom%%/*}"; def_dom="${def_dom%%:*}"
       [[ "$def_dom" == "127.0.0.1" ]] && def_dom=""
-      read -r -p "نام دامنه [${def_dom}]: " dom
+      read -r -p "  Domain name [${def_dom}]: " dom
       dom="${dom:-$def_dom}"
       dom="${dom#https://}"; dom="${dom#http://}"; dom="${dom%%/*}"
-      [[ -z "$dom" ]] && { echo -e "${RED}دامنه نامعتبر است.${NC}"; return 1; }
+      [[ -z "$dom" ]] && { echo -e "  ${RED}[ERR]${NC} Invalid domain."; return 1; }
 
       if ! command -v nginx >/dev/null 2>&1; then
         apt-get update -qq && apt-get install -y -qq nginx && systemctl enable --now nginx
@@ -520,12 +588,12 @@ cmd_ssl_domain_menu() {
       srv_ip=$(curl -4fsSL --max-time 5 https://api.ipify.org 2>/dev/null || true)
       dom_ips=$(getent ahostsv4 "$dom" 2>/dev/null | awk '{print $1}' | sort -u | tr '\n' ' ' || true)
       if [[ -n "$srv_ip" ]] && ! echo "$dom_ips" | grep -qw "$srv_ip"; then
-        echo -e "${YELLOW}⚠ رکورد DNS دامنه (${dom_ips:-نامشخص}) با IP سرور (${srv_ip}) منطبق نیست.${NC}"
-        read -r -p "ادامه با وجود عدم تطابق DNS؟ [y/N]: " ans
+        echo -e "  ${YELLOW}[WARN]${NC} DNS A record (${dom_ips:-none}) does not match server IP (${srv_ip})."
+        read -r -p "  Continue Certbot anyway? [y/N]: " ans
         [[ "$ans" =~ ^[Yy]$ ]] || return 0
       fi
 
-      read -r -p "ایمیل اعلان Let's Encrypt (Enter برای بدون ایمیل): " em
+      read -r -p "  SSL renewal email (Enter to skip): " em
       local email_args=(--register-unsafely-without-email)
       [[ -n "$em" ]] && email_args=(--email "$em")
       certbot --nginx -d "$dom" --redirect --non-interactive --agree-tos "${email_args[@]}"
@@ -533,7 +601,7 @@ cmd_ssl_domain_menu() {
       upsert_env "APP_BASE_URL" "https://${dom}"
       upsert_env "ALLOWED_ORIGINS" "https://${dom}"
       dc up -d --force-recreate app
-      echo -e "${GREEN}✔ گواهی SSL صادر و APP_BASE_URL به https://${dom} به‌روزرسانی شد.${NC}"
+      echo -e "  ${GREEN}[OK]${NC} SSL enabled and APP_BASE_URL updated to https://${dom}."
       ;;
     2)
       certbot renew --dry-run
@@ -541,26 +609,26 @@ cmd_ssl_domain_menu() {
       [[ -f "/etc/letsencrypt/live/${dom}/fullchain.pem" ]] && openssl x509 -dates -noout -in "/etc/letsencrypt/live/${dom}/fullchain.pem"
       ;;
     3)
-      read -r -p "دامنه جدید (مثال: sogand-beauty.ir): " ndom
+      read -r -p "  New domain (e.g. beauty.example.com): " ndom
       ndom="${ndom#https://}"; ndom="${ndom#http://}"; ndom="${ndom%%/*}"
       [[ -z "$ndom" ]] && return 0
       write_isolated_nginx "$ndom" "$port" || return 1
       upsert_env "APP_BASE_URL" "http://${ndom}"
       upsert_env "ALLOWED_ORIGINS" "https://${ndom},http://${ndom}"
       dc up -d --force-recreate app
-      echo -e "${GREEN}✔ دامنه Nginx تنظیم شد؛ برای HTTPS گزینه ۱ (صدور SSL) را اجرا کنید.${NC}"
+      echo -e "  ${GREEN}[OK]${NC} Nginx updated for ${ndom}. Run option 1 to issue SSL."
       ;;
     4)
-      read -r -p "پورت لوپ‌بک جدید (4000-4999): " nport
-      [[ ! "$nport" =~ ^[0-9]+$ ]] && { echo -e "${RED}پورت نامعتبر است.${NC}"; return 1; }
-      is_port_free "$nport" || { echo -e "${RED}پورت ${nport} توسط سرویس دیگری اشغال است!${NC}"; return 1; }
+      read -r -p "  New loopback port (4000-4999): " nport
+      [[ ! "$nport" =~ ^[0-9]+$ ]] && { echo -e "  ${RED}[ERR]${NC} Invalid port."; return 1; }
+      is_port_free "$nport" || { echo -e "  ${RED}[ERR]${NC} Port ${nport} is already occupied."; return 1; }
       upsert_env "APP_HOST_PORT" "$nport"
       if [[ -f "$NGINX_AVAIL" ]]; then
         sed -i -E "s|proxy_pass http://127\.0\.0\.1:[0-9]+;|proxy_pass http://127.0.0.1:${nport};|g" "$NGINX_AVAIL"
         nginx -t && systemctl reload nginx
       fi
       dc up -d --force-recreate app
-      echo -e "${GREEN}✔ پورت به 127.0.0.1:${nport} تغییر یافت.${NC}"
+      echo -e "  ${GREEN}[OK]${NC} Loopback port switched to 127.0.0.1:${nport}."
       ;;
     *) return 0 ;;
   esac
@@ -568,27 +636,28 @@ cmd_ssl_domain_menu() {
 
 cmd_show_summary() {
   if [[ ! -f "$RESULT_FILE" ]]; then
-    echo -e "${YELLOW}فایل خلاصه نصب یافت نشد.${NC}"
+    echo -e "  ${YELLOW}[WARN]${NC} Summary file not found (${RESULT_FILE})."
     return 0
   fi
-  echo -e "\n${CYAN}خلاصه اطلاعات نصب (${RESULT_FILE}):${NC}"
-  grep -v -E "^(ADMIN_PASSWORD|PAYA_SETTLE_PIN)=" "$RESULT_FILE"
-  echo "ADMIN_PASSWORD=********"
-  echo "PAYA_SETTLE_PIN=******"
-  read -r -p "آیا رمز و پین ذخیره شده نمایش داده شود؟ [y/N]: " rev
+  echo -e "\n  ${CYAN}${BOLD}Install Summary (${RESULT_FILE}):${NC}"
+  grep -v -E "^(ADMIN_PASSWORD|PAYA_SETTLE_PIN)=" "$RESULT_FILE" | sed 's/^/  /'
+  echo "  ADMIN_PASSWORD=********"
+  echo "  PAYA_SETTLE_PIN=******"
+  read -r -p "  Reveal stored password and PIN? [y/N]: " rev
   if [[ "$rev" =~ ^[Yy]$ ]]; then
-    echo -e "${YELLOW}--- اطلاعات محرمانه ---${NC}"
-    grep -E "^(ADMIN_PASSWORD|PAYA_SETTLE_PIN)=" "$RESULT_FILE"
+    echo -e "  ${YELLOW}--- Credentials ---${NC}"
+    grep -E "^(ADMIN_PASSWORD|PAYA_SETTLE_PIN)=" "$RESULT_FILE" | sed 's/^/  /'
   fi
 }
 
 cmd_uninstall() {
-  echo -e "\n${RED}${BOLD}⚠ هشدار حذف کامل و ایزوله سامانه Sogand Beauty${NC}"
-  echo "سایر پروژه‌ها، کانتینرها و سایت‌های Nginx سرور دست‌نخورده باقی خواهند ماند."
-  read -r -p "برای تایید دقیقاً عبارت «DELETE SOGAND-BEAUTY» را تایپ کنید: " confirm
-  [[ "$confirm" != "DELETE SOGAND-BEAUTY" ]] && { echo "حذف لغو شد."; return 0; }
+  echo ""
+  echo -e "  ${RED}${BOLD}WARNING: Surgical Isolated Uninstall (sogand-beauty)${NC}"
+  echo "  Sibling projects, containers, and unrelated Nginx sites will NOT be touched."
+  read -r -p "  Type 'DELETE SOGAND-BEAUTY' to confirm: " confirm
+  [[ "$confirm" != "DELETE SOGAND-BEAUTY" ]] && { echo "  Uninstall cancelled."; return 0; }
 
-  read -r -p "آیا والیوم دیتابیس (sogand_beauty_pg_data) و بکاپ‌ها هم حذف شوند؟ [y/N]: " del_data
+  read -r -p "  Also delete PostgreSQL volume (sogand_beauty_pg_data) and backups? [y/N]: " del_data
 
   if [[ -f "$APP_DIR/docker-compose.prod.yml" && -f "$ENV_FILE" ]]; then
     if [[ "$del_data" =~ ^[Yy]$ ]]; then
@@ -608,9 +677,9 @@ cmd_uninstall() {
     rm -rf "$INSTALL_DIR"
   else
     rm -rf "$APP_DIR" "$INSTALL_DIR/config" "$INSTALL_DIR/bin" "$LOG_DIR"
-    echo -e "${YELLOW}بکاپ‌ها و فایل‌های آپلود در ${INSTALL_DIR} حفظ شدند.${NC}"
+    echo -e "  ${YELLOW}[OK]${NC} Preserved backups & uploads in ${INSTALL_DIR}."
   fi
-  echo -e "${GREEN}✔ سامانه Sogand Beauty به صورت کامل و بدون هیچ اثری روی پروژه‌های دیگر حذف شد.${NC}"
+  echo -e "  ${GREEN}[OK]${NC} Sogand Beauty completely removed."
   exit 0
 }
 
@@ -619,7 +688,7 @@ show_cli_help() {
 Sogand Beauty CLI Manager (sogand)
 
 Usage:
-  sudo sogand              Launch interactive menu
+  sudo sogand              Launch interactive management menu
   sudo sogand <command>
 
 Commands:
@@ -634,27 +703,31 @@ Commands:
   update        Backup DB, pull updates, rebuild & run migrations
   ssl           Launch SSL / Certbot issuance wizard
   uninstall     Surgical isolated uninstall
-  --help        Show this help
+  --help        Show this help message
 EOF
 }
 
 interactive_loop() {
   while true; do
     print_status_header
-    echo "  1) وضعیت کامل سرویس‌ها و مصرف منابع (Status & Health)"
-    echo "  2) مدیریت سرویس‌ها (Start / Stop / Restart)"
-    echo "  3) به‌روزرسانی سامانه (Safe Update & Migrate)"
-    echo "  4) مشاهده لاگ‌های زنده (Live Logs)"
-    echo "  5) بکاپ و بازیابی اطلاعات (Backup & Restore)"
-    echo "  6) تنظیمات و تست پنل پیامک (SMS Panel Config & Test)"
-    echo "  7) تنظیمات درگاه پرداخت (Payment Gateway Config)"
-    echo "  8) امنیت، تغییر رمز مالک و پین پایا (Security & Passwords)"
-    echo "  9) تنظیمات دامنه، پورت و گواهی SSL (Domain, Port, Nginx & SSL)"
-    echo " 10) مشاهده خلاصه اطلاعات نصب (Show Install Summary)"
-    echo -e " 11) ${RED}حذف کامل و ایزوله سامانه (Clean Surgical Uninstall)${NC}"
-    echo "  0) خروج (Exit)"
+    box_top
+    box_center "Management Menu" "$BOLD"
+    box_mid
+    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 1) Status & Resource Health"
+    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 2) Service Control (Start / Stop / Restart)"
+    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 3) Safe Update (Backup -> Pull -> Rebuild -> Migrate)"
+    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 4) Live Logs (App / Postgres / System / Nginx)"
+    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 5) Backup & Restore"
+    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 6) SMS Panel Config & Test (Kavenegar / SMS.ir / Console)"
+    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 7) Payment Gateway Config (ZarinPal / Zibal / Mock)"
+    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 8) Security, Passwords, Paya PIN & Audit Logs"
+    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 9) Domain, Loopback Port, Nginx & Let's Encrypt SSL"
+    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" "10) Show Install Summary"
+    printf "${CYAN}│${NC}  ${RED}%-60s${NC}${CYAN}│${NC}\n" "11) Clean Surgical Uninstall"
+    printf "${CYAN}│${NC}  %-60s${CYAN}│${NC}\n" " 0) Exit"
+    box_bot
     echo ""
-    read -r -p "شماره عملیات [0-11]: " choice || break
+    read -r -p "  Select option [0-11]: " choice || break
     case "$choice" in
       1)  cmd_status; pause_key ;;
       2)  cmd_service_control; pause_key ;;
@@ -668,7 +741,7 @@ interactive_loop() {
       10) cmd_show_summary; pause_key ;;
       11) cmd_uninstall ;;
       0)  exit 0 ;;
-      *)  echo -e "${RED}گزینه نامعتبر.${NC}"; sleep 1 ;;
+      *)  echo -e "  ${RED}[ERR]${NC} Invalid selection."; sleep 1 ;;
     esac
   done
 }
@@ -695,7 +768,7 @@ main() {
     update)      cmd_update ;;
     ssl)         cmd_ssl_domain_menu issue_ssl ;;
     uninstall)   cmd_uninstall ;;
-    *)           echo -e "${RED}دستور نامعتبر: ${sub}${NC}"; show_cli_help; exit 1 ;;
+    *)           echo -e "${RED}[ERR]${NC} Unknown command: ${sub}"; show_cli_help; exit 1 ;;
   esac
 }
 

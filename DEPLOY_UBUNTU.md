@@ -55,7 +55,7 @@ sudo sogand
 
 1. **ایزوله‌سازی Docker:** پروژه با نام Compose اختصاصی `sogand-beauty`، شبکه `sogand_beauty_net`، والیوم `sogand_beauty_pg_data` و کانتینرهای `sogand_beauty_postgres` / `sogand_beauty_app` اجرا می‌شود. دیتابیس هیچ پورتی روی `0.0.0.0` باز نمی‌کند و اپلیکیشن تنها روی `127.0.0.1:<port>` گوش می‌دهد.
 2. **ایزوله‌سازی Nginx:** پیش از ساخت `/etc/nginx/sites-available/sogand-beauty.conf`، تمام سایت‌های دیگر در `/etc/nginx/sites-enabled/` از نظر تداخل `server_name` بررسی می‌شوند. تغییرات با `nginx -t` اعتبارسنجی شده و با `systemctl reload nginx` (بدون قطع ارتباط سایر سایت‌ها) اعمال می‌گردند.
-3. **بکاپ زمان‌بندی‌شده اختصاصی:** کران‌جاب فقط در فایل `/etc/cron.d/sogand-beauty` (ساعت ۰۳:۰۰ بامداد، نگهداری ۱۴ روزه در `/opt/sogand-beauty/backups`) ثبت می‌شود و به crontab شخصی روت دست زده نمی‌شود.
+3. **بکاپ زمان‌بندی‌شده اختصاصی:** کران‌جاب فقط در فایل `/etc/cron.d/sogand-beauty` (ساعت ۰۳:۳۰ بامداد، نگهداری ۱۴ روزه در `/opt/sogand-beauty/backups`) ثبت می‌شود و به crontab شخصی روت دست زده نمی‌شود.
 
 ---
 
